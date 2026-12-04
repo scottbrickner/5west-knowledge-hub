@@ -162,6 +162,109 @@ INJECT_RELATED = [
 ]
 
 
+
+# --- Text corrections to Dataverse-built cards --------------------------------
+# (slug, secCode or field name, old, new). Idempotent: skipped when `new` is
+# already present; warns if `old` is missing (Dataverse text changed upstream).
+#
+# Dec 2026 — NTG "graft protection": scoped to RADIAL-ARTERY grafts. The radial
+# is the spasm-prone conduit (Shapira 2000 RCT used 24 h IV NTG vs diltiazem in
+# radial patients; RADIAL pooled analysis 2019 supports oral CCB after). LIMA can
+# spasm but there is no outcome evidence for routine post-op NTG infusion in
+# LIMA-only / LIMA + SVG cases; SVGs don't need antispasmodic infusion.
+TEXT_PATCHES = [
+    ("hemodynamic_goals_protocol", "S01327",
+     f'<strong {RED}>NTG 5–20 μg/min × 24 h</strong> for graft protection.',
+     f'<strong {RED}>Radial-artery graft: NTG 5–20 μg/min × ~24 h</strong> for spasm prophylaxis (or diltiazem, per surgeon). LIMA/SVG only: no routine graft-protection NTG; NTG only for BP/ischemia per order.'),
+    ("hemodynamic_goals_protocol", "S01327",
+     'Prevent graft spasm; protect distal anastomoses.',
+     'Radial artery is the most spasm-prone conduit; protect distal anastomoses.'),
+    ("hemodynamic_goals_protocol", "S01327",
+     'Incomplete revascularization is common; graft protection still applies.',
+     'Incomplete revascularization is common; radial-graft spasm prophylaxis still applies if a radial was used.'),
+    ("hemodynamic_goals_protocol", "S01329",
+     'Venodilation &gt; arterial; graft-protective</td>',
+     'Venodilation &gt; arterial; arterial-conduit antispasmodic (radial)</td>'),
+    ("hemodynamic_goals_protocol", "S01329",
+     'Post-CABG routine × 24 h; selective hypertension control',
+     'Post-CABG × ~24 h when a radial-artery graft is used; selective hypertension control'),
+    ("hemodynamic_goals_protocol", "S01333",
+     'The new vein graft is vulnerable to spasm in the first 24 h post-op. NTG infusion (5–20 μg/min) is graft-protective and given routinely.',
+     f'The <strong {RED}>radial-artery graft</strong> is the conduit most prone to spasm in the first 24 h post-op (muscular wall, strong vasoconstrictor response). When a radial is used, a low-dose NTG infusion (5–20 μg/min × ~24 h) is the usual spasm prophylaxis (some surgeons use diltiazem instead), followed by an oral calcium-channel blocker (± nitrate) after discharge. <strong {RED}>LIMA:</strong> can spasm (mostly the distal segment, usually intra-op) and NTG does increase IMA flow, but there is no outcome evidence that a routine post-op NTG infusion is needed for a LIMA-only or LIMA + SVG case; spasm is handled intra-op (topical vasodilators) and, if suspected post-op (new ischemia), treated as an emergency. <strong {RED}>SVG:</strong> vein grafts do not need antispasmodic infusion. Always check which conduits were used before assuming the NTG is "for grafts."'),
+    ("hemodynamic_goals_protocol", "S01335",
+     'produce predominantly preload reduction and graft-protective effect via reducing graft spasm and afterload.',
+     f'produce predominantly preload reduction plus arterial-conduit vasodilation — the basis for its use as <strong {RED}>radial-artery graft</strong> spasm prophylaxis.'),
+    ("hemodynamic_goals_protocol", "S01335",
+     'which is why NTG post-CABG is time-limited (typically 24 h).',
+     'which is why radial-graft NTG is time-limited (typically ~24 h) before transition to an oral calcium-channel blocker.'),
+    ("hemodynamic_goals_protocol", "S01335",
+     'non-dihydropyridine CCB agonist produces',
+     'dihydropyridine calcium-channel blocker; produces'),
+    ("hemodynamic_goals_protocol", "S01337",
+     'NTG × 24 h post-CABG is under-discontinued.</strong> Chart the order; most stop at 24 h. NTG running on POD 2 is usually leftover by mistake.',
+     'Radial-graft NTG × 24 h is under-discontinued.</strong> Chart the order; most stop at ~24 h. NTG still running on POD 2 is usually leftover by mistake. And if there is no radial graft, ask what the NTG is for (BP? ischemia?) rather than assuming "graft protection."'),
+    ("cabg_surgery_deep", "quickAnswer",
+     'Low-dose NTG × 24 h protects grafts;',
+     'Low-dose NTG × ~24 h if a radial-artery graft was used (spasm prophylaxis);'),
+    ("cabg_surgery_deep", "quickAnswerHtml",
+     'Low-dose NTG × 24 h protects grafts;',
+     'Low-dose NTG × ~24 h if a radial-artery graft was used (spasm prophylaxis);'),
+    ("cabg_surgery_deep", "S00489",
+     f'<strong {RED}>Low-dose NTG running × 24 h for graft protection</strong> (prevents radial/SVG spasm, protects grafts)',
+     f'<strong {RED}>Radial-artery graft: low-dose NTG running × ~24 h</strong> for spasm prophylaxis (LIMA/SVG-only cases do not routinely need it)'),
+    ("cabg_surgery_deep", "S00492",
+     f'<strong {RED}>NTG for graft protection</strong></td> <td style="border:1px solid #E0DDD7;padding:6px 8px;vertical-align:top">Low-dose NTG (0.5–1 mcg/kg/min) running × 24 h to prevent radial/SVG spasm',
+     f'<strong {RED}>NTG for radial-graft protection</strong></td> <td style="border:1px solid #E0DDD7;padding:6px 8px;vertical-align:top">If a radial-artery graft was used: low-dose NTG running × ~24 h to prevent radial spasm. Not routine for LIMA/SVG-only'),
+    ("hypertension_postop_scenario", "S01476",
+     'NTG provides afterload reduction + graft protection; synergistic drop likely',
+     'NTG provides afterload/preload reduction (+ radial-graft spasm prophylaxis if a radial was used); synergistic drop likely'),
+    ("hypertension_postop_scenario", "S01480",
+     'already running for graft protection;',
+     'if already running (e.g., radial-graft spasm prophylaxis with concomitant CABG);'),
+    ("maze_surgery_lighter", "S01744",
+     '(NTG ×24 h for graft protection,',
+     '(NTG ×24 h if a radial-artery graft was used,'),
+]
+
+INJECT_REFERENCES = [
+    ("hemodynamic_goals_protocol", {"refCode": "RX0101", "type": "research",
+     "citation": "Shapira, O. M., Alkon, J. D., Macron, D. S. F., et al. (2000). Nitroglycerin is preferable to diltiazem for prevention of coronary bypass conduit spasm. *Annals of Thoracic Surgery, 70*(3), 883–888. https://doi.org/10.1016/S0003-4975(00)01588-5"}),
+    ("hemodynamic_goals_protocol", {"refCode": "RX0102", "type": "research",
+     "citation": "Gaudino, M., Benedetto, U., Fremes, S. E., et al. (2019). Effect of calcium-channel blocker therapy on radial artery grafts after coronary bypass surgery. *Journal of the American College of Cardiology, 73*(18), 2299–2306. https://doi.org/10.1016/j.jacc.2019.02.054"}),
+    ("hemodynamic_goals_protocol", {"refCode": "RX0103", "type": "research",
+     "citation": "Hu, Y., Yang, X., Zhang, L., et al. (2018). Perioperative diltiazem or nitroglycerin in on-pump coronary artery bypass: A systematic review and network meta-analysis. *PLoS ONE, 13*(8), e0203315. https://doi.org/10.1371/journal.pone.0203315"}),
+]
+
+
+def apply_text_patches(by_slug):
+    n = 0
+    for slug, where, old, new in TEXT_PATCHES:
+        card = by_slug.get(slug)
+        if not card:
+            print(f"overlay: card {slug} not found, skipped text patch"); continue
+        if where.startswith("S"):
+            holder = next((s for s in card["sections"] if s["secCode"] == where), None)
+            key = "bodyHtml"
+        else:
+            holder, key = card, where
+        if holder is None:
+            print(f"overlay: {slug} section {where} not found, skipped"); continue
+        text = holder.get(key) or ""
+        if new in text:
+            continue
+        if old not in text:
+            print(f"overlay: WARNING {slug}/{where}: target text not found (upstream changed?)"); continue
+        holder[key] = text.replace(old, new, 1); n += 1
+    for slug, ref in INJECT_REFERENCES:
+        card = by_slug.get(slug)
+        if not card:
+            continue
+        refs = [r for r in card.get("references", []) if r["refCode"] != ref["refCode"]]
+        so = max((r.get("sortOrder", 0) for r in refs), default=-1) + 1
+        card["references"] = refs + [dict(ref, sortOrder=so)]
+    return n
+
+
 def apply_overlay(out):
     cards = out["cards"]
     by_slug = {c["slug"]: c for c in cards}
@@ -188,7 +291,9 @@ def apply_overlay(out):
             continue
         card["related"] = [r for r in card["related"] if r["relCode"] != rel["relCode"]] + [rel]
 
-    print(f"overlay: applied ({len(INJECT_SECTIONS)} sections, {len(INJECT_RELATED)} related links, 1 card)")
+    patched = apply_text_patches(by_slug)
+
+    print(f"overlay: applied ({patched} text patches, {len(INJECT_SECTIONS)} sections, {len(INJECT_RELATED)} related links, 1 card)")
     return out
 
 
