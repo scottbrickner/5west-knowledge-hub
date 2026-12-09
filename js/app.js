@@ -8,8 +8,17 @@
   const RECENT_KEY = "5west.recentlyViewed";
   const RECENT_MAX = 8;
 
+  // Anonymous view ping. Empty string = off. Paste the Power Automate
+  // "When an HTTP request is received" URL here to turn it on. Sends page,
+  // slug, pathway, track and week only -- never who is viewing.
+  const PING_URL = "";
+  const DEFAULT_PATHWAY = "ct"; // short links like #/pathway/newgrad resolve here
+
   let DATA = null;          // { cardTypes, acuities, cards }
   let CARDS_BY_SLUG = null; // Map slug -> card
+  let PATHWAYS = [];        // data/pathways.json .pathways
+  let CONCEPTS = new Map(); // concept id -> concept (data/precept.json)
+  let BRING_TO_CLASS = "";
 
   const state = {
     query: "",
@@ -82,6 +91,68 @@
     const res = await fetch("data/cards.json");
     DATA = await res.json();
     CARDS_BY_SLUG = new Map(DATA.cards.map((c) => [c.slug, c]));
+    // pathway data is optional: if it fails, the library still works
+    try {
+      const [pw, pr] = await Promise.all([
+        fetch("data/pathways.json").then((r) => r.json()),
+        fetch("data/precept.json").then((r) => r.json()),
+      ]);
+      PATHWAYS = pw.pathways || [];
+      CONCEPTS = new Map((pr.concepts || []).map((c) => [c.id, c]));
+      BRING_TO_CLASS = pr.bringToClass || "";
+    } catch (e) {
+      console.warn("Pathway data unavailable", e);
+    }
+  }
+
+  // ---------- anonymous view ping ----------
+
+  function ping(payload) {
+    if (!PING_URL) return;
+    if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) return;
+    try {
+      // text/plain + no-cors = no preflight; the flow parses the JSON string
+      fetch(PING_URL, {
+        method: "POST",
+        mode: "no-cors",
+        keepalive: true,
+        body: JSON.stringify({ hub: "5w", ts: new Date().toISOString(), ...payload }),
+      }).catch(() => {});
+    } catch (e) {
+      /* never let analytics break the page */
+    }
+  }
+
+  // ---------- pathway helpers ----------
+
+  function getPathway(id) {
+    return PATHWAYS.find((p) => p.id === id);
+  }
+
+  function getTrack(pathway, trackId) {
+    return pathway && (pathway.tracks || []).find((t) => t.id === trackId);
+  }
+
+  function trackLink(pathway, track, n) {
+    const base = `#/pathway/${pathway.id}/${track.id}`;
+    return n ? `${base}/${track.unitName}/${n}` : base;
+  }
+
+  // every pathway track/unit that teaches a given card slug
+  function pathwayRefsForSlug(slug) {
+    const refs = [];
+    for (const concept of CONCEPTS.values()) {
+      if (concept.slug !== slug && !(concept.alsoSee || []).includes(slug)) continue;
+      const pathway = getPathway(concept.pathway);
+      if (!pathway) continue;
+      const stops = [];
+      for (const track of pathway.tracks || []) {
+        const unit = (track.units || []).find((u) => (u.concepts || []).includes(concept.id));
+        if (unit) stops.push({ track, n: unit.n });
+      }
+      refs.push({ concept, pathway, stops, primary: concept.slug === slug });
+    }
+    return refs;
   }
 
   // ---------- search + filter ----------
@@ -354,6 +425,7 @@
                 <div class="qa-callout-body">${c.quickAnswerHtml}</div>
               </div>
             ` : ""}
+            ${renderCardPathwayBox(slug)}
           </div>
 
           <div class="sections">
@@ -393,6 +465,182 @@
     });
   }
 
+  // cards show the Ask only; Listen for / depth / cue live on the
+  // preceptor pathway pages (Phase 2 decision)
+  function renderCardPathwayBox(slug) {
+    const refs = pathwayRefsForSlug(slug).filter((r) => r.primary);
+    if (!refs.length) return "";
+    return refs.map(({ concept, pathway, stops }) => `
+      <div class="pw-cardbox">
+        <div class="pw-cardbox-head">
+          <span class="pw-eyebrow">${esc(pathway.title)}</span>
+          <span class="pw-cardbox-concept">${esc(concept.title)}</span>
+        </div>
+        <p class="pw-cardbox-ask"><span>Your preceptor will ask</span>${esc(concept.ask)}</p>
+        ${stops.length ? `<div class="pw-cardbox-stops">
+          ${stops.map(({ track, n }) => `<a href="${trackLink(pathway, track, n)}">${esc(track.label)} · ${esc(track.unitShort)} ${n}</a>`).join("")}
+        </div>` : ""}
+        ${BRING_TO_CLASS ? `<p class="pw-cardbox-bring">${esc(BRING_TO_CLASS)}</p>` : ""}
+      </div>`).join("");
+  }
+
+  // ---------- rendering: pathways ----------
+
+  function renderPathwayIndex() {
+    appEl.innerHTML = `
+      <a class="back-to-library" href="#/">&larr; Back to Library</a>
+      <div class="pw-index">
+        <span class="pw-eyebrow">Pathways</span>
+        <h1 class="pw-title">Orientation pathways</h1>
+        <p class="pw-lede">Week-by-week (or shift-by-shift) views for preceptors: what class covers, what to ask at the bedside, and the recovery milestones.</p>
+        ${PATHWAYS.length ? PATHWAYS.map((p) => `
+          <section class="pw-index-block">
+            <h2>${esc(p.title)} <span class="pw-unit">${esc(p.unit || "")}</span></h2>
+            ${p.status === "draft" ? `<span class="pw-flag">Draft</span>` : ""}
+            <div class="pw-index-tracks">
+              ${(p.tracks || []).map((t) => `
+                <a class="pw-index-track" href="${trackLink(p, t)}">
+                  <strong>${esc(t.longLabel || t.label)}</strong>
+                  <span>${t.length} ${esc(t.unitName)}s · ${esc(t.benner)}</span>
+                </a>`).join("")}
+            </div>
+          </section>`).join("") : `<div class="empty-state"><p>No pathways published yet.</p></div>`}
+      </div>`;
+  }
+
+  function renderConceptBlock(concept, track, pathway) {
+    if (!concept) return "";
+    const card = concept.slug ? CARDS_BY_SLUG.get(concept.slug) : null;
+    const cardHref = card ? `#/card/${esc(card.slug)}?from=${esc(track.id)}` : null;
+    const also = (concept.alsoSee || []).map((s) => CARDS_BY_SLUG.get(s)).filter(Boolean);
+    const depth = concept.depth && concept.depth[track.id];
+    return `
+      <article class="pw-concept">
+        <header class="pw-concept-head">
+          <h4>${esc(concept.title)}</h4>
+          ${cardHref ? `<a class="pw-cardlink" href="${cardHref}">Open card →</a>` : `<span class="pw-nocard">${esc(concept.slugNote || "No card yet")}</span>`}
+        </header>
+        ${concept.held ? `<div class="pw-held"><strong>On hold.</strong> ${esc(concept.held)}</div>` : ""}
+        <p class="pw-why">${esc(concept.why)}</p>
+        <dl class="pw-prompts">
+          <div><dt>Ask</dt><dd>${esc(concept.ask)}</dd></div>
+          <div><dt>Listen for</dt><dd>${esc(concept.listenFor)}</dd></div>
+          ${depth ? `<div class="pw-depth"><dt>Enough for ${esc(track.label.toLowerCase())}</dt><dd>${esc(depth)}</dd></div>` : ""}
+          <div><dt>If stuck, cue</dt><dd>${esc(concept.cue)}</dd></div>
+        </dl>
+        ${also.length ? `<div class="pw-also">Also see: ${also.map((c) => `<a href="#/card/${esc(c.slug)}?from=${esc(track.id)}">${esc(c.title)}</a>`).join(" · ")}</div>` : ""}
+        ${(concept.unverified || []).length ? `
+          <details class="pw-unverified">
+            <summary>Unverified (${concept.unverified.length})</summary>
+            <ul>${concept.unverified.map((u) => `<li>${esc(u)}</li>`).join("")}</ul>
+          </details>` : ""}
+      </article>`;
+  }
+
+  function renderPathway(pathway, track, focusN) {
+    const phases = new Map((pathway.phases || []).map((p) => [p.id, p]));
+    const L = track.length;
+    const pct = (n) => ((n - 1) / L) * 100;
+
+    // phase spine: one shared order of phases, positioned on this track's own scale
+    const spine = `
+      <div class="pw-spine" style="--units:${L}">
+        <div class="pw-spine-ticks">
+          ${Array.from({ length: L }, (_, i) => `<a href="${trackLink(pathway, track, i + 1)}" class="pw-tick ${focusN === i + 1 ? "on" : ""}">${i + 1}</a>`).join("")}
+        </div>
+        <div class="pw-spine-bars">
+          ${(track.phaseSpans || []).map((s) => {
+            const ph = phases.get(s.phase) || { label: s.phase };
+            return `<div class="pw-bar pw-bar-${esc(s.phase)}" style="left:${pct(s.from)}%;width:${((s.to - s.from + 1) / L) * 100}%" title="${esc(ph.role || "")}">
+              <span>${esc(ph.label)}</span><em>${esc(s.label)}</em>
+            </div>`;
+          }).join("")}
+        </div>
+      </div>`;
+
+    const phaseFor = (n) => (track.phaseSpans || []).find((s) => n >= s.from && n <= s.to);
+
+    const rows = (track.units || []).map((u) => {
+      const span = phaseFor(u.n);
+      const ph = span && phases.get(span.phase);
+      const concepts = (u.concepts || []).map((id) => CONCEPTS.get(id)).filter(Boolean);
+      return `
+        <section class="pw-week ${focusN === u.n ? "focus" : ""}" id="pw-${esc(track.unitName)}-${u.n}">
+          <div class="pw-week-num">
+            <span>${esc(track.unitShort)}</span><strong>${u.n}</strong>
+            ${ph ? `<em class="pw-phase-tag pw-bar-${esc(span.phase)}">${esc(ph.label)}</em>` : ""}
+          </div>
+          <div class="pw-week-body">
+            ${u.milestone ? `<div class="pw-week-milestone"><span class="pw-week-label">Recovery milestone</span><p>${esc(u.milestone)}</p></div>` : ""}
+            ${u.note ? `<p class="pw-week-note">${esc(u.note)}</p>` : ""}
+            ${concepts.length ? `
+              <div class="pw-week-label">Class covers, then precept at the bedside</div>
+              ${concepts.map((c) => renderConceptBlock(c, track, pathway)).join("")}
+            ` : `<p class="pw-week-empty">No new concepts. Keep rating what class has covered.</p>`}
+          </div>
+        </section>`;
+    }).join("");
+
+    appEl.innerHTML = `
+      <a class="back-to-library" href="#/pathways">&larr; All pathways</a>
+      <nav class="crumb-bar">
+        <a href="#/">Library</a><span class="crumb-sep">›</span>
+        <a href="#/pathways">Pathways</a><span class="crumb-sep">›</span>
+        <span class="crumb-current">${esc(pathway.title)} · ${esc(track.label)}</span>
+      </nav>
+
+      <header class="pw-head">
+        <div>
+          <span class="pw-eyebrow">${esc(pathway.audience || "Preceptor view")} · ${esc(pathway.unit || "")}</span>
+          <h1 class="pw-title">${esc(pathway.title)}: ${esc(track.longLabel || track.label)}</h1>
+          <div class="pw-tracks">
+            ${(pathway.tracks || []).map((t) => `<a href="${trackLink(pathway, t)}" class="${t.id === track.id ? "on" : ""}">${esc(t.label)}</a>`).join("")}
+          </div>
+        </div>
+        <dl class="pw-facts">
+          <div><dt>Benner level</dt><dd>${esc(track.benner)}</dd></div>
+          <div><dt>Length</dt><dd>${track.length} ${esc(track.unitName)}s on 5 West</dd></div>
+          <div><dt>Focus</dt><dd>${esc(track.focus)}</dd></div>
+          <div><dt>Rating</dt><dd>${esc(track.ratingRule || "")}</dd></div>
+        </dl>
+      </header>
+
+      ${pathway.status === "draft" ? `<div class="pw-draft"><strong>Draft.</strong> ${esc(pathway.draftNote || "")}</div>` : ""}
+
+      <div class="pw-section-label">Fresh post-op recovery</div>
+      ${spine}
+
+      <div class="pw-layout">
+        <div class="pw-weeks">${rows}</div>
+        <aside class="pw-side">
+          <div class="pw-sidebox">
+            <h3>How to use this page</h3>
+            <ul>${(pathway.principles || []).map((p) => `<li>${esc(p)}</li>`).join("")}</ul>
+          </div>
+          <div class="pw-sidebox">
+            <h3>Recovery roles</h3>
+            <dl class="pw-roles">${(pathway.phases || []).map((p) => `<div><dt>${esc(p.label)}</dt><dd>${esc(p.role)}</dd></div>`).join("")}</dl>
+          </div>
+          ${pathway.release ? `
+            <div class="pw-sidebox">
+              <h3>${esc(pathway.release.title)}</h3>
+              <ul>${pathway.release.items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>
+              <p class="pw-side-note">${esc(pathway.release.note)}</p>
+            </div>` : ""}
+          ${BRING_TO_CLASS ? `<div class="pw-sidebox"><h3>Every concept</h3><p class="pw-side-note">${esc(BRING_TO_CLASS)}</p></div>` : ""}
+        </aside>
+      </div>`;
+
+    if (focusN) {
+      requestAnimationFrame(() => {
+        const el = document.getElementById(`pw-${track.unitName}-${focusN}`);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }
+
   function renderSection(s, isFirst) {
     // collapsible flag from the data, but always force the first section
     // open on arrival so a card never opens as a wall of chevrons
@@ -430,7 +678,36 @@
     const { path, params } = parseHash();
     const cardMatch = path.match(/^\/card\/([^/]+)(?:\/section\/([^/]+))?$/);
 
+    if (path === "/pathways" || path === "/pathway") {
+      renderPathwayIndex();
+      window.scrollTo(0, 0);
+      ping({ page: "pathways" });
+      return;
+    }
+
+    // #/pathway/<pathway>/<track>[/<week|shift>/<n>]
+    // alias: #/pathway/<track>[/<unit>/<n>] resolves to DEFAULT_PATHWAY
+    const pwMatch = path.match(/^\/pathway\/([^/]+)(?:\/([^/]+))?(?:\/(?:week|shift)\/(\d+))?$/);
+    if (pwMatch) {
+      let pathway = getPathway(pwMatch[1]);
+      let trackId = pwMatch[2];
+      if (!pathway) {
+        pathway = getPathway(DEFAULT_PATHWAY);
+        trackId = pwMatch[1];
+      }
+      const unitN = pwMatch[3] ? parseInt(pwMatch[3], 10) : null;
+      const track = pathway && (getTrack(pathway, trackId) || (!trackId && pathway.tracks && pathway.tracks[0]));
+      if (pathway && track) {
+        renderPathway(pathway, track, unitN);
+        ping({ page: "pathway", pathway: pathway.id, track: track.id, unit: unitN });
+      } else {
+        appEl.innerHTML = `<div class="empty-state"><p>That pathway isn't in the Hub yet.</p><a class="clear-filters-btn" href="#/pathways">All pathways</a></div>`;
+      }
+      return;
+    }
+
     if (cardMatch) {
+      ping({ page: "card", slug: decodeURIComponent(cardMatch[1]), track: params.get("from") || null });
       renderCardDetail(decodeURIComponent(cardMatch[1]));
       if (cardMatch[2]) {
         requestAnimationFrame(() => {

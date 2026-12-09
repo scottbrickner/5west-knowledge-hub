@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "_note": "Pathway pattern v1. One entry per pathway; each track is a timeline of units (week or shift) on a shared phase spine. Concepts live in data/precept.json and are referenced by id. Add a pathway (CRRT, IABP, a Float Pool ICU unit) by adding an entry here and its concepts in precept.json; no app.js change needed.",
+  "pathways": [
+    {
+      "id": "ct",
+      "title": "CT Surgery Pathway",
+      "unit": "5 West CTICU",
+      "audience": "Preceptor view",
+      "status": "draft",
+      "draftNote": "Draft for the Spring 2027 cohort. New grad weeks follow the March 2026 journal and will move when the residency content refresh lands. Policy numbers and goals are unverified until checked against current policy and order sets.",
+      "principles": [
+        "Class first, then the bedside. Preview any concept anytime; rate it only after class covers it.",
+        "Use the Ask, then listen. Give the cue only if they're stuck.",
+        "Debrief after the shift: what they said, what you heard, what's next."
+      ],
+      "release": {
+        "title": "Release from orientation",
+        "items": [
+          "Two fresh post-op recoveries as primary RN, ideally with different preceptors",
+          "Emergency walkthrough completed",
+          "CALS pathway completed"
+        ],
+        "note": "The huddle decides. The app and the hub never release anyone."
+      },
+      "phases": [
+        { "id": "watch", "label": "Watch", "role": "Observes a fresh post-op recovery from arrival through the first hour." },
+        { "id": "help", "label": "Second nurse", "role": "Helps the primary RN. Second-nurse task splits are suggestions, not rules." },
+        { "id": "lead1", "label": "Primary RN, 1st", "role": "Owns the recovery. Directing the second nurse counts." },
+        { "id": "lead2", "label": "Primary RN, 2nd", "role": "Second recovery as primary, ideally with a different preceptor." },
+        { "id": "grace", "label": "Grace", "role": "Buffer for a missed case or a repeat. 5 West runs 2–4 cases a day, Monday to Friday." }
+      ],
+      "tracks": [
+        {
+          "id": "newgrad",
+          "label": "New grad",
+          "longLabel": "New grad (RN residency)",
+          "unitName": "week",
+          "unitShort": "Wk",
+          "length": 16,
+          "benner": "Novice → advanced beginner",
+          "focus": "Full concept depth, ICU basics, and the why behind each step.",
+          "ratingRule": "Rate a concept only after class has covered it.",
+          "phaseSpans": [
+            { "phase": "watch", "from": 1, "to": 4, "label": "by wk 4" },
+            { "phase": "help", "from": 8, "to": 10, "label": "wk 8–10" },
+            { "phase": "lead1", "from": 11, "to": 12, "label": "wk 11–12" },
+            { "phase": "lead2", "from": 13, "to": 14, "label": "by wk 14" },
+            { "phase": "grace", "from": 15, "to": 16, "label": "wk 15–16" }
+          ],
+          "units": [
+            { "n": 1, "concepts": ["icu_basics"], "note": "Room safety routine before anything else." },
+            { "n": 2, "concepts": ["icu_basics"] },
+            { "n": 3, "concepts": ["icu_basics"] },
+            { "n": 4, "concepts": ["renal_lytes_glucose"], "milestone": "Watch a fresh post-op recovery by the end of this week." },
+            { "n": 5, "concepts": ["bleeding_chest_tubes"] },
+            { "n": 6, "concepts": ["bleeding_chest_tubes"] },
+            { "n": 7, "concepts": ["bypass"] },
+            { "n": 8, "concepts": ["co_pa_cath", "early_extubation"], "milestone": "Second nurse on recoveries starts (wk 8–10)." },
+            { "n": 9, "concepts": ["vasoactive_drips", "arrhythmias_arrest", "neuro_pain_sedation"] },
+            { "n": 10, "concepts": ["hypotension", "epicardial_pacing"] },
+            { "n": 11, "concepts": ["procedure_specific"], "milestone": "First recovery as primary RN (wk 11–12)." },
+            { "n": 12, "concepts": ["procedure_specific"] },
+            { "n": 13, "concepts": [] },
+            { "n": 14, "concepts": [], "milestone": "Second recovery as primary RN by the end of this week." },
+            { "n": 15, "concepts": [], "milestone": "Grace: make up a missed case or repeat." },
+            { "n": 16, "concepts": [], "milestone": "Grace. Release huddle." }
+          ]
+        }
+      ]
+    }
+  ]
+}
