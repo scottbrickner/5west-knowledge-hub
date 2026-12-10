@@ -39,7 +39,8 @@
       "depth": {
         "newgrad": "Finds the goals in the orders and names the rhythm link. Trending urine output is a bonus at this point.",
         "core": "Adds urine output and creatinine trend to the picture without being asked.",
-        "newhire": "Knows the 5 West replacement protocol and glucose order set, and where they differ from their last ICU."
+        "newhire": "Knows the 5 West replacement protocol and glucose order set, and where they differ from their last ICU.",
+        "newhire-ct": "Confirm they're using the Keck replacement protocol and glucose order set, not their last unit's thresholds."
       },
       "cue": "What rhythm problem do low potassium and magnesium set up?",
       "unverified": [
@@ -62,7 +63,8 @@
       "depth": {
         "newgrad": "Says tamponade (with or without the cue) and says they'd call. Doesn't need the full differential yet.",
         "core": "Gets there without the cue and checks patency, the drainage trend and hemodynamics together.",
-        "newhire": "Never-skip items: chest tubes on the 5 West drainage system (patency without stripping) and the rapid infuser. Knows who to call here."
+        "newhire": "Never-skip items: chest tubes on the 5 West drainage system (patency without stripping) and the rapid infuser. Knows who to call here.",
+        "newhire-ct": "Confirm on the 5 West drainage system and the rapid infuser. Ask what their last unit did differently about patency and call thresholds."
       },
       "cue": "What was the output an hour ago?",
       "unverified": []
@@ -83,7 +85,8 @@
       "depth": {
         "newgrad": "Connects a long run to at least one of bleeding, low tone or a slow wake-up.",
         "core": "Names all three and says what they'll watch for first.",
-        "newhire": "Already knows bypass physiology. Listen for where they find pump and cross-clamp times in the 5 West handoff."
+        "newhire": "Already knows bypass physiology. Listen for where they find pump and cross-clamp times in the 5 West handoff.",
+        "newhire-ct": "Confirm, don't teach. Check they can find pump and cross-clamp times in the 5 West handoff."
       },
       "cue": "What does bypass do to the blood and the blood vessels?",
       "unverified": []
@@ -104,7 +107,8 @@
       "depth": {
         "newgrad": "Sorts the change into volume, squeeze or tone, even if the reasoning is rough.",
         "core": "Uses filling pressures, output and SVR together and proposes a first move.",
-        "newhire": "Never-skip item: HemoSphere CCO and FloTrac and PA catheter CO on 5 West equipment, even if they ran PA catheters elsewhere."
+        "newhire": "Never-skip item: HemoSphere CCO and FloTrac and PA catheter CO on 5 West equipment, even if they ran PA catheters elsewhere.",
+        "newhire-ct": "Confirm on HemoSphere and FloTrac, even if they've used other platforms. One clean demonstration signs it off."
       },
       "cue": "Is this a volume, squeeze or tone problem?",
       "unverified": []
@@ -125,7 +129,8 @@
       "depth": {
         "newgrad": "Names most of the list. Doesn't have to drive the timeline yet.",
         "core": "Names what's in the way for this patient and who they'd talk to about it.",
-        "newhire": "Knows the 5 West fast-track expectations and the respiratory therapy partnership here."
+        "newhire": "Knows the 5 West fast-track expectations and the respiratory therapy partnership here.",
+        "newhire-ct": "Confirm 5 West's fast-track expectations and who drives the breathing trial here."
       },
       "cue": "What is keeping them on the ventilator right now?",
       "unverified": [
@@ -149,7 +154,8 @@
       "depth": {
         "newgrad": "Says the ordered goal and what the drip does. Titrates with you at their side.",
         "core": "Says all four before titrating, starting week 5.",
-        "newhire": "Knows CP 4-156 titration rules and the 5 West drip reference, including what's different from their last unit."
+        "newhire": "Knows CP 4-156 titration rules and the 5 West drip reference, including what's different from their last unit.",
+        "newhire-ct": "Confirm CP 4-156 titration rules. Habits from another CT unit may not match Keck's order limits."
       },
       "cue": "What is the MAP doing, and what does the order say?",
       "unverified": [
@@ -173,7 +179,8 @@
       "depth": {
         "newgrad": "Knows their job, the first calls and where the cart is.",
         "core": "Adds the CALS differences they'd expect a provider to order.",
-        "newhire": "Never-skip items: crash cart and defibrillator on 5 West. Walks through the sternotomy cart."
+        "newhire": "Never-skip items: crash cart and defibrillator on 5 West. Walks through the sternotomy cart.",
+        "newhire-ct": "Confirm 5 West roles, the crash cart and defibrillator, and the default here: ACLS unless a provider at the bedside orders CALS. Their last unit may have run CALS by default."
       },
       "cue": "Where is the sternotomy cart?",
       "unverified": [
@@ -202,7 +209,8 @@
       "depth": {
         "newgrad": "Names the scale and today's goal.",
         "core": "Links sedation level to the extubation plan.",
-        "newhire": "Knows which scales 5 West documents and how to call a stroke code here."
+        "newhire": "Knows which scales 5 West documents and how to call a stroke code here.",
+        "newhire-ct": "Confirm the scales 5 West documents and how to call a stroke code here."
       },
       "cue": "Which scale are you using, and what does it show?",
       "unverified": [
@@ -225,7 +233,8 @@
       "depth": {
         "newgrad": "Names at least three causes and one check that tells them apart.",
         "core": "Sorts the causes with the data on the monitor without the cue.",
-        "newhire": "Sorts fast. Listen for 5 West escalation: who they call and in what order."
+        "newhire": "Sorts fast. Listen for 5 West escalation: who they call and in what order.",
+        "newhire-ct": "Confirm escalation: who they call on 5 West, and in what order."
       },
       "cue": "Is the tank empty, the pump weak or the pipes wide open?",
       "unverified": []
@@ -246,7 +255,8 @@
       "depth": {
         "newgrad": "Uses the arterial line to confirm capture, with you at the box.",
         "core": "Checks sensing and capture on their own and knows the wire setup.",
-        "newhire": "Never-skip item: epicardial wires on the 5 West pacemaker, even if they've paced before."
+        "newhire": "Never-skip item: epicardial wires on the 5 West pacemaker, even if they've paced before.",
+        "newhire-ct": "Confirm on the 5 West pacemaker. One clean demonstration signs it off."
       },
       "cue": "Look at the arterial line. What do you see?",
       "unverified": []
@@ -267,7 +277,8 @@
       "depth": {
         "newgrad": "Gives the target from the orders and names the operation.",
         "core": "Says what the surgeon is protecting (graft, valve, suture line).",
-        "newhire": "Knows 5 West's case mix and the surgeon-specific goals they'll see here."
+        "newhire": "Knows 5 West's case mix and the surgeon-specific goals they'll see here.",
+        "newhire-ct": "Confirm 5 West's case mix and the surgeon-specific goals they'll see here."
       },
       "cue": "What is the surgeon protecting?",
       "unverified": [

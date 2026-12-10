@@ -310,8 +310,8 @@
         },
         {
           "id": "newhire",
-          "label": "New hire",
-          "longLabel": "New hire (experienced ICU)",
+          "label": "New hire · ICU",
+          "longLabel": "New hire (experienced ICU, limited CT surgery experience)",
           "layout": "checklist",
           "unitName": "shift",
           "unitShort": "Shift",
@@ -438,6 +438,169 @@
             "Use the Ask, then listen. Give the cue only if they're stuck.",
             "Skip the ICU baseline they already own. Spend the time on what's different here.",
             "Debrief after the shift: what they said, what you heard, what's next."
+          ],
+          "depthLabel": "Enough for ICU new hire"
+        },
+        {
+          "id": "newhire-ct",
+          "label": "New hire · CT ICU",
+          "longLabel": "New hire (experienced CT ICU)",
+          "layout": "checklist",
+          "unitName": "shift",
+          "unitShort": "Shift",
+          "unitShortPlural": "Shifts",
+          "unitPrefix": "Usually ",
+          "length": 11,
+          "benner": "Proficient or expert in CT ICU, new to 5 West",
+          "focus": "Confirm, don't teach. Keck equipment, policy and order sets, and how 5 West runs.",
+          "ratingRule": "Rate concepts as they come up. One clean demonstration signs off what they already own; the never-skip items still get a real demonstration.",
+          "conceptLabel": "Confirm when it comes up",
+          "emptyLabel": "No new concepts here. Rate anything still open as it comes up.",
+          "signOffRule": "Sign off basics on the first good demonstration. These CT items get a real demonstration on 5 West equipment every time.",
+          "neverSkip": [
+            {
+              "item": "Epicardial wires",
+              "concept": "epicardial_pacing"
+            },
+            {
+              "item": "HemoSphere CCO and FloTrac",
+              "concept": "co_pa_cath"
+            },
+            {
+              "item": "PA catheter cardiac output",
+              "concept": "co_pa_cath"
+            },
+            {
+              "item": "Chest tubes",
+              "concept": "bleeding_chest_tubes"
+            },
+            {
+              "item": "Rapid infuser",
+              "concept": "bleeding_chest_tubes"
+            },
+            {
+              "item": "Crash cart and defibrillator",
+              "concept": "arrhythmias_arrest"
+            }
+          ],
+          "phaseSpans": [
+            {
+              "phase": "watch",
+              "from": 2,
+              "to": 2,
+              "label": "shift 2"
+            },
+            {
+              "phase": "help",
+              "from": 3,
+              "to": 5,
+              "label": "shifts 3–5"
+            },
+            {
+              "phase": "lead1",
+              "from": 6,
+              "to": 6,
+              "label": "by shift 6"
+            },
+            {
+              "phase": "lead2",
+              "from": 7,
+              "to": 8,
+              "label": "by shift 8"
+            },
+            {
+              "phase": "grace",
+              "from": 9,
+              "to": 11,
+              "label": "shifts 9–11"
+            }
+          ],
+          "units": [
+            {
+              "n": 1,
+              "concepts": [],
+              "note": "How 5 West works: the unit, the people, where things are, who to call. This is most of what's new for them. That page is coming in a later wave."
+            },
+            {
+              "n": 2,
+              "concepts": [
+                "bypass",
+                "procedure_specific"
+              ],
+              "milestone": "Watch a fresh post-op recovery."
+            },
+            {
+              "n": 3,
+              "to": 5,
+              "concepts": [
+                "co_pa_cath",
+                "bleeding_chest_tubes",
+                "hypotension"
+              ],
+              "milestone": "Second nurse on recoveries."
+            },
+            {
+              "n": 6,
+              "concepts": [
+                "vasoactive_drips",
+                "epicardial_pacing"
+              ],
+              "milestone": "First recovery as primary RN by this shift."
+            },
+            {
+              "n": 7,
+              "to": 8,
+              "concepts": [
+                "early_extubation",
+                "renal_lytes_glucose",
+                "neuro_pain_sedation"
+              ],
+              "milestone": "Second recovery as primary RN by shift 8."
+            },
+            {
+              "n": 9,
+              "to": 11,
+              "concepts": [
+                "arrhythmias_arrest"
+              ],
+              "milestone": "Grace: make up a missed case or repeat. Release huddle."
+            }
+          ],
+          "principles": [
+            "No class gate. Confirm each concept when it comes up on shift.",
+            "Confirm, don't teach: one clean demonstration signs off what they already own.",
+            "The risk is habit, not knowledge. Watch for practices from their last CT unit that don't match Keck policy.",
+            "Debrief after the shift: what they said, what you heard, what's next."
+          ],
+          "depthLabel": "Confirm for CT ICU new hire",
+          "boxes": [
+            {
+              "title": "Keck policy and order sets: where other CT units differ",
+              "style": "policy",
+              "items": [
+                {
+                  "item": "IV titration (CP 4-156)",
+                  "concept": "vasoactive_drips"
+                },
+                {
+                  "item": "Arrest after cardiac surgery (SCU 10-214, CALS pathway)",
+                  "concept": "arrhythmias_arrest"
+                },
+                {
+                  "item": "Electrolyte replacement and glucose order sets",
+                  "concept": "renal_lytes_glucose"
+                },
+                {
+                  "item": "Hemodynamic goals by procedure",
+                  "concept": "procedure_specific"
+                },
+                {
+                  "item": "Pain and sedation scales",
+                  "concept": "neuro_pain_sedation"
+                }
+              ],
+              "note": "Policy numbers and goals are unverified until checked against current policy. With experienced CT nurses, the risk is an old unit's habit, not a knowledge gap."
+            }
           ]
         }
       ]

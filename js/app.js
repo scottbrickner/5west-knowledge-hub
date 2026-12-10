@@ -526,7 +526,7 @@
         <dl class="pw-prompts">
           <div><dt>Ask</dt><dd>${esc(concept.ask)}</dd></div>
           <div><dt>Listen for</dt><dd>${esc(concept.listenFor)}</dd></div>
-          ${depth ? `<div class="pw-depth"><dt>Enough for ${esc(track.label.toLowerCase())}</dt><dd>${esc(depth)}</dd></div>` : ""}
+          ${depth ? `<div class="pw-depth"><dt>${esc(track.depthLabel || `Enough for ${track.label.toLowerCase()}`)}</dt><dd>${esc(depth)}</dd></div>` : ""}
           <div><dt>If stuck, cue</dt><dd>${esc(concept.cue)}</dd></div>
         </dl>
         ${also.length ? `<div class="pw-also">Also see: ${also.map((c) => `<a href="#/card/${esc(c.slug)}?from=${esc(track.id)}">${esc(c.title)}</a>`).join(" · ")}</div>` : ""}
@@ -566,6 +566,16 @@
     const emptyLabel = track.emptyLabel || "No new concepts. Keep rating what class has covered.";
 
     // checklist tracks (new hire): pinned never-skip items, linked to their concept
+    const extraBoxes = (track.boxes || []).map((bx) => `
+      <div class="pw-neverskip pw-box-${esc(bx.style || "plain")}">
+        <span class="pw-week-label">${esc(bx.title)}</span>
+        <ul>${(bx.items || []).map((n) => {
+          const c = CONCEPTS.get(n.concept);
+          const u = c && (track.units || []).find((x) => (x.concepts || []).includes(c.id));
+          return `<li><strong>${esc(n.item)}</strong>${c ? ` <a href="${trackLink(pathway, track, u ? u.n : null)}">${esc(c.title)}</a>` : ""}</li>`;
+        }).join("")}</ul>
+        ${bx.note ? `<p class="pw-side-note">${esc(bx.note)}</p>` : ""}
+      </div>`).join("");
     const neverSkipBox = (track.neverSkip || []).length ? `
       <div class="pw-neverskip">
         <span class="pw-week-label">Never skip on 5 West, whatever they've done before</span>
@@ -628,7 +638,7 @@
       ${spine}
 
       <div class="pw-layout">
-        <div class="pw-weeks">${neverSkipBox}${rows}</div>
+        <div class="pw-weeks">${neverSkipBox}${extraBoxes}${rows}</div>
         <aside class="pw-side">
           <div class="pw-sidebox">
             <h3>How to use this page</h3>
