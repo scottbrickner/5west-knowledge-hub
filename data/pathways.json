@@ -453,7 +453,7 @@
           "length": 11,
           "benner": "Proficient or expert in CT ICU, new to 5 West",
           "focus": "Confirm, don't teach. Keck equipment, policy and order sets, and how 5 West runs.",
-          "ratingRule": "Rate concepts as they come up. One clean demonstration signs off what they already own; the never-skip items still get a real demonstration.",
+          "ratingRule": "Rate concepts as they come up. One clean demonstration signs off what they already own; the never-skip items still get a real demonstration. Recoveries run on a compressed timeline: they lead sooner, and the release rule is unchanged.",
           "conceptLabel": "Confirm when it comes up",
           "emptyLabel": "No new concepts here. Rate anything still open as it comes up.",
           "signOffRule": "Sign off basics on the first good demonstration. These CT items get a real demonstration on 5 West equipment every time.",
@@ -486,40 +486,41 @@
           "phaseSpans": [
             {
               "phase": "watch",
-              "from": 2,
-              "to": 2,
-              "label": "shift 2"
+              "from": 1,
+              "to": 1,
+              "label": "shifts 1–2"
             },
             {
               "phase": "help",
-              "from": 3,
-              "to": 5,
-              "label": "shifts 3–5"
+              "from": 2,
+              "to": 3,
+              "label": "shifts 2–3"
             },
             {
               "phase": "lead1",
-              "from": 6,
+              "from": 4,
+              "to": 4,
+              "label": "by shift 4"
+            },
+            {
+              "phase": "lead2",
+              "from": 5,
               "to": 6,
               "label": "by shift 6"
             },
             {
-              "phase": "lead2",
-              "from": 7,
-              "to": 8,
-              "label": "by shift 8"
-            },
-            {
               "phase": "grace",
-              "from": 9,
+              "from": 7,
               "to": 11,
-              "label": "shifts 9–11"
+              "label": "shifts 7–11"
             }
           ],
           "units": [
             {
               "n": 1,
               "concepts": [],
-              "note": "How 5 West works: the unit, the people, where things are, who to call. This is most of what's new for them. That page is coming in a later wave."
+              "note": "How 5 West works: the unit, the people, where things are, who to call. This is most of what's new for them. That page is coming in a later wave.",
+              "milestone": "Watch one fresh post-op recovery on 5 West (shift 1–2): the room, Keck's equipment, who does what."
             },
             {
               "n": 2,
@@ -527,20 +528,18 @@
                 "bypass",
                 "procedure_specific"
               ],
-              "milestone": "Watch a fresh post-op recovery."
+              "milestone": "Second nurse on recoveries (shifts 2–3)."
             },
             {
               "n": 3,
-              "to": 5,
               "concepts": [
                 "co_pa_cath",
                 "bleeding_chest_tubes",
                 "hypotension"
-              ],
-              "milestone": "Second nurse on recoveries."
+              ]
             },
             {
-              "n": 6,
+              "n": 4,
               "concepts": [
                 "vasoactive_drips",
                 "epicardial_pacing"
@@ -548,22 +547,22 @@
               "milestone": "First recovery as primary RN by this shift."
             },
             {
-              "n": 7,
-              "to": 8,
+              "n": 5,
+              "to": 6,
               "concepts": [
                 "early_extubation",
                 "renal_lytes_glucose",
                 "neuro_pain_sedation"
               ],
-              "milestone": "Second recovery as primary RN by shift 8."
+              "milestone": "Second recovery as primary RN by shift 6."
             },
             {
-              "n": 9,
+              "n": 7,
               "to": 11,
               "concepts": [
                 "arrhythmias_arrest"
               ],
-              "milestone": "Grace: make up a missed case or repeat. Release huddle."
+              "milestone": "Grace: make up a missed case or repeat. Release huddle when the criteria are met."
             }
           ],
           "principles": [
