@@ -8,7 +8,7 @@
       "unit": "5 West CTICU",
       "audience": "Preceptor view",
       "status": "draft",
-      "draftNote": "Draft for the Spring 2027 cohort. New grad weeks follow the March 2026 journal and will move when the residency content refresh lands. Policy numbers and goals are unverified until checked against current policy and order sets.",
+      "draftNote": "Draft for the Spring 2027 cohort. New grad weeks follow the March 2026 journal and Core weeks follow the current Core schedule; both will move when class content is refreshed. Policy numbers and goals are unverified until checked against current policy and order sets.",
       "principles": [
         "Class first, then the bedside. Preview any concept anytime; rate it only after class covers it.",
         "Use the Ask, then listen. Give the cue only if they're stuck.",
@@ -24,11 +24,31 @@
         "note": "The huddle decides. The app and the hub never release anyone."
       },
       "phases": [
-        { "id": "watch", "label": "Watch", "role": "Observes a fresh post-op recovery from arrival through the first hour." },
-        { "id": "help", "label": "Second nurse", "role": "Helps the primary RN. Second-nurse task splits are suggestions, not rules." },
-        { "id": "lead1", "label": "Primary RN, 1st", "role": "Owns the recovery. Directing the second nurse counts." },
-        { "id": "lead2", "label": "Primary RN, 2nd", "role": "Second recovery as primary, ideally with a different preceptor." },
-        { "id": "grace", "label": "Grace", "role": "Buffer for a missed case or a repeat. 5 West runs 2–4 cases a day, Monday to Friday." }
+        {
+          "id": "watch",
+          "label": "Watch",
+          "role": "Observes a fresh post-op recovery from arrival through the first hour."
+        },
+        {
+          "id": "help",
+          "label": "Second nurse",
+          "role": "Helps the primary RN. Second-nurse task splits are suggestions, not rules."
+        },
+        {
+          "id": "lead1",
+          "label": "Primary RN, 1st",
+          "role": "Owns the recovery. Directing the second nurse counts."
+        },
+        {
+          "id": "lead2",
+          "label": "Primary RN, 2nd",
+          "role": "Second recovery as primary, ideally with a different preceptor."
+        },
+        {
+          "id": "grace",
+          "label": "Grace",
+          "role": "Buffer for a missed case or a repeat. 5 West runs 2–4 cases a day, Monday to Friday."
+        }
       ],
       "tracks": [
         {
@@ -42,29 +62,250 @@
           "focus": "Full concept depth, ICU basics, and the why behind each step.",
           "ratingRule": "Rate a concept only after class has covered it.",
           "phaseSpans": [
-            { "phase": "watch", "from": 1, "to": 4, "label": "by wk 4" },
-            { "phase": "help", "from": 8, "to": 10, "label": "wk 8–10" },
-            { "phase": "lead1", "from": 11, "to": 12, "label": "wk 11–12" },
-            { "phase": "lead2", "from": 13, "to": 14, "label": "by wk 14" },
-            { "phase": "grace", "from": 15, "to": 16, "label": "wk 15–16" }
+            {
+              "phase": "watch",
+              "from": 1,
+              "to": 4,
+              "label": "by wk 4"
+            },
+            {
+              "phase": "help",
+              "from": 8,
+              "to": 10,
+              "label": "wk 8–10"
+            },
+            {
+              "phase": "lead1",
+              "from": 11,
+              "to": 12,
+              "label": "wk 11–12"
+            },
+            {
+              "phase": "lead2",
+              "from": 13,
+              "to": 14,
+              "label": "by wk 14"
+            },
+            {
+              "phase": "grace",
+              "from": 15,
+              "to": 16,
+              "label": "wk 15–16"
+            }
           ],
           "units": [
-            { "n": 1, "concepts": ["icu_basics"], "note": "Room safety routine before anything else." },
-            { "n": 2, "concepts": ["icu_basics"] },
-            { "n": 3, "concepts": ["icu_basics"] },
-            { "n": 4, "concepts": ["renal_lytes_glucose"], "milestone": "Watch a fresh post-op recovery by the end of this week." },
-            { "n": 5, "concepts": ["bleeding_chest_tubes"] },
-            { "n": 6, "concepts": ["bleeding_chest_tubes"] },
-            { "n": 7, "concepts": ["bypass"] },
-            { "n": 8, "concepts": ["co_pa_cath", "early_extubation"], "milestone": "Second nurse on recoveries starts (wk 8–10)." },
-            { "n": 9, "concepts": ["vasoactive_drips", "arrhythmias_arrest", "neuro_pain_sedation"] },
-            { "n": 10, "concepts": ["hypotension", "epicardial_pacing"] },
-            { "n": 11, "concepts": ["procedure_specific"], "milestone": "First recovery as primary RN (wk 11–12)." },
-            { "n": 12, "concepts": ["procedure_specific"] },
-            { "n": 13, "concepts": [] },
-            { "n": 14, "concepts": [], "milestone": "Second recovery as primary RN by the end of this week." },
-            { "n": 15, "concepts": [], "milestone": "Grace: make up a missed case or repeat." },
-            { "n": 16, "concepts": [], "milestone": "Grace. Release huddle." }
+            {
+              "n": 1,
+              "concepts": [
+                "icu_basics"
+              ],
+              "note": "Room safety routine before anything else."
+            },
+            {
+              "n": 2,
+              "concepts": [
+                "icu_basics"
+              ]
+            },
+            {
+              "n": 3,
+              "concepts": [
+                "icu_basics"
+              ]
+            },
+            {
+              "n": 4,
+              "concepts": [
+                "renal_lytes_glucose"
+              ],
+              "milestone": "Watch a fresh post-op recovery by the end of this week."
+            },
+            {
+              "n": 5,
+              "concepts": [
+                "bleeding_chest_tubes"
+              ]
+            },
+            {
+              "n": 6,
+              "concepts": [
+                "bleeding_chest_tubes"
+              ]
+            },
+            {
+              "n": 7,
+              "concepts": [
+                "bypass"
+              ]
+            },
+            {
+              "n": 8,
+              "concepts": [
+                "co_pa_cath",
+                "early_extubation"
+              ],
+              "milestone": "Second nurse on recoveries starts (wk 8–10)."
+            },
+            {
+              "n": 9,
+              "concepts": [
+                "vasoactive_drips",
+                "arrhythmias_arrest",
+                "neuro_pain_sedation"
+              ]
+            },
+            {
+              "n": 10,
+              "concepts": [
+                "hypotension",
+                "epicardial_pacing"
+              ]
+            },
+            {
+              "n": 11,
+              "concepts": [
+                "procedure_specific"
+              ],
+              "milestone": "First recovery as primary RN (wk 11–12)."
+            },
+            {
+              "n": 12,
+              "concepts": [
+                "procedure_specific"
+              ]
+            },
+            {
+              "n": 13,
+              "concepts": []
+            },
+            {
+              "n": 14,
+              "concepts": [],
+              "milestone": "Second recovery as primary RN by the end of this week."
+            },
+            {
+              "n": 15,
+              "concepts": [],
+              "milestone": "Grace: make up a missed case or repeat."
+            },
+            {
+              "n": 16,
+              "concepts": [],
+              "milestone": "Grace. Release huddle."
+            }
+          ]
+        },
+        {
+          "id": "core",
+          "label": "Core",
+          "longLabel": "Critical Care Core (internal transfer to ICU)",
+          "unitName": "week",
+          "unitShort": "Wk",
+          "length": 10,
+          "benner": "Competent elsewhere, advanced beginner in the ICU",
+          "focus": "CT-specific application, drips and invasive lines. They bring nursing judgment; the ICU and CT layer is new.",
+          "ratingRule": "Rate a concept only after class has covered it.",
+          "phaseSpans": [
+            {
+              "phase": "watch",
+              "from": 1,
+              "to": 3,
+              "label": "by wk 3"
+            },
+            {
+              "phase": "help",
+              "from": 4,
+              "to": 6,
+              "label": "wk 4–6"
+            },
+            {
+              "phase": "lead1",
+              "from": 7,
+              "to": 7,
+              "label": "wk 7"
+            },
+            {
+              "phase": "lead2",
+              "from": 8,
+              "to": 8,
+              "label": "by wk 8"
+            },
+            {
+              "phase": "grace",
+              "from": 9,
+              "to": 10,
+              "label": "wk 9–10"
+            }
+          ],
+          "units": [
+            {
+              "n": 1,
+              "concepts": [
+                "icu_basics",
+                "bypass"
+              ],
+              "note": "ICU basics is a refresher. Spend the time on what's new to them, not what they already do well."
+            },
+            {
+              "n": 2,
+              "concepts": [
+                "co_pa_cath",
+                "early_extubation",
+                "neuro_pain_sedation"
+              ]
+            },
+            {
+              "n": 3,
+              "concepts": [
+                "bleeding_chest_tubes",
+                "vasoactive_drips"
+              ],
+              "milestone": "Watch a fresh post-op recovery by the end of this week."
+            },
+            {
+              "n": 4,
+              "concepts": [
+                "hypotension",
+                "epicardial_pacing"
+              ],
+              "milestone": "Second nurse on recoveries starts (wk 4–6)."
+            },
+            {
+              "n": 5,
+              "concepts": [
+                "renal_lytes_glucose",
+                "vasoactive_drips"
+              ],
+              "note": "Vasoactive drips again: titrating starts this week, within the order."
+            },
+            {
+              "n": 6,
+              "concepts": [
+                "arrhythmias_arrest"
+              ]
+            },
+            {
+              "n": 7,
+              "concepts": [
+                "procedure_specific"
+              ],
+              "milestone": "First recovery as primary RN."
+            },
+            {
+              "n": 8,
+              "concepts": [],
+              "milestone": "Second recovery as primary RN by the end of this week."
+            },
+            {
+              "n": 9,
+              "concepts": [],
+              "milestone": "Grace: make up a missed case or repeat."
+            },
+            {
+              "n": 10,
+              "concepts": [],
+              "milestone": "Grace. Release huddle."
+            }
           ]
         }
       ]

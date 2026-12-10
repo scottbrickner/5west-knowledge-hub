@@ -738,3 +738,6 @@ button { font-family: inherit; cursor: pointer; }
   .pw-spine-bars { display: none; }
   .pw-prompts div { grid-template-columns: 1fr; gap: 2px; }
 }
+
+/* hide the browser's own clear button; the hub has its own ✕ */
+input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; display: none; }
