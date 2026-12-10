@@ -9,7 +9,10 @@
       "title": "ICU basics",
       "slug": null,
       "slugNote": "No card yet. Source is the 5 West room standard, not literature.",
-      "timing": { "newgrad": "wk 1–3", "core": "wk 1 refresher" },
+      "timing": {
+        "newgrad": "wk 1–3",
+        "core": "wk 1 refresher"
+      },
       "why": "A safe, repeatable routine frees attention for the patient.",
       "ask": "Walk me through your safety checks for this room.",
       "listenFor": "Checks every line, drip, alarm and piece of equipment before reading the prior chart.",
@@ -25,7 +28,11 @@
       "pathway": "ct",
       "title": "Renal, electrolytes and glucose",
       "slug": "electrolyte_replacement_protocol",
-      "timing": { "newgrad": "wk 4", "core": "wk 5", "newhire": "shifts 7–8" },
+      "timing": {
+        "newgrad": "wk 4",
+        "core": "wk 5",
+        "newhire": "shifts 7–8"
+      },
       "why": "Bypass raises the risk of kidney injury. Low potassium and magnesium set up arrhythmias. Glucose is managed tightly.",
       "ask": "What are today's potassium, magnesium and glucose goals, and why do they matter after heart surgery?",
       "listenFor": "States the goals from the orders and links low potassium and magnesium to rhythm problems.",
@@ -35,21 +42,27 @@
         "newhire": "Knows the 5 West replacement protocol and glucose order set, and where they differ from their last ICU."
       },
       "cue": "What rhythm problem do low potassium and magnesium set up?",
-      "unverified": ["Electrolyte and glucose goals: confirm against the current order set."]
+      "unverified": [
+        "Electrolyte and glucose goals: confirm against the current order set."
+      ]
     },
     {
       "id": "bleeding_chest_tubes",
       "pathway": "ct",
       "title": "Bleeding and chest tubes",
       "slug": "chest_tube_routine_protocol",
-      "timing": { "newgrad": "wk 5–6", "core": "wk 3", "newhire": "shifts 3–5" },
+      "timing": {
+        "newgrad": "wk 5–6",
+        "core": "wk 3",
+        "newhire": "shifts 3–5"
+      },
       "why": "The trend matters more than one number. A tube that suddenly goes quiet is not always good news.",
       "ask": "The chest tube suddenly goes quiet and the CVP rises. What is it?",
       "listenFor": "Possible tamponade from a clotted tube. Call now.",
       "depth": {
         "newgrad": "Says tamponade (with or without the cue) and says they'd call. Doesn't need the full differential yet.",
         "core": "Gets there without the cue and checks patency, the drainage trend and hemodynamics together.",
-        "newhire": "Knows the 5 West drainage system and patency practice (no stripping), and who to call here."
+        "newhire": "Never-skip items: chest tubes on the 5 West drainage system (patency without stripping) and the rapid infuser. Knows who to call here."
       },
       "cue": "What was the output an hour ago?",
       "unverified": []
@@ -59,7 +72,11 @@
       "pathway": "ct",
       "title": "Bypass and its aftermath",
       "slug": "cpb_glossary",
-      "timing": { "newgrad": "wk 7", "core": "wk 1", "newhire": "shift 2" },
+      "timing": {
+        "newgrad": "wk 7",
+        "core": "wk 1",
+        "newhire": "shift 2"
+      },
       "why": "Inflammation, vasoplegia, hemodilution, coagulopathy, hypothermia and fluid shifts explain most early instability.",
       "ask": "How long was the pump run, and what does that tell you about tonight?",
       "listenFor": "Longer runs mean more bleeding risk, more vasoplegia and a slower wake-up.",
@@ -76,7 +93,11 @@
       "pathway": "ct",
       "title": "Cardiac output and PA catheter data",
       "slug": "cardiac_output_index_glossary",
-      "timing": { "newgrad": "wk 8", "core": "wk 2", "newhire": "shifts 3–5" },
+      "timing": {
+        "newgrad": "wk 8",
+        "core": "wk 2",
+        "newhire": "shifts 3–5"
+      },
       "why": "No single number tells you what to do. Together they show whether volume, squeeze or vessel tone is off.",
       "ask": "What hemodynamic trends concern you?",
       "listenFor": "Reads the numbers together and says what they think is causing the change.",
@@ -93,7 +114,11 @@
       "pathway": "ct",
       "title": "Early extubation",
       "slug": "atelectasis_scenario",
-      "timing": { "newgrad": "wk 8", "core": "wk 2", "newhire": "shifts 7–8" },
+      "timing": {
+        "newgrad": "wk 8",
+        "core": "wk 2",
+        "newhire": "shifts 7–8"
+      },
       "why": "The goal is about 4–6 hours after a routine CABG or valve. Sedation that runs longer than planned is a common, fixable cause of delay.",
       "ask": "What needs to be true before this patient comes off the ventilator?",
       "listenFor": "Awake, warm, not bleeding, stable, an acceptable gas, and a breathing trial with respiratory therapy.",
@@ -103,14 +128,21 @@
         "newhire": "Knows the 5 West fast-track expectations and the respiratory therapy partnership here."
       },
       "cue": "What is keeping them on the ventilator right now?",
-      "unverified": ["4–6 hour goal: confirm against the 5 West fast-track standard (ERAS Cardiac says within 6 h).", "Cause of delay: softened from an unsourced claim; cite or keep soft."]
+      "unverified": [
+        "4–6 hour goal: confirm against the 5 West fast-track standard (ERAS Cardiac says within 6 h).",
+        "Cause of delay: softened from an unsourced claim; cite or keep soft."
+      ]
     },
     {
       "id": "vasoactive_drips",
       "pathway": "ct",
       "title": "Vasoactive drips",
       "slug": "inotrope_pressor_inodilator_glossary",
-      "timing": { "newgrad": "wk 9", "core": "wk 3, titrating wk 5", "newhire": "shift 6" },
+      "timing": {
+        "newgrad": "wk 9",
+        "core": "wk 3, titrating wk 5",
+        "newhire": "shift 6"
+      },
       "why": "Each drip changes heart rate, squeeze or vessel tone. Titration stays within the order (CP 4-156).",
       "ask": "What do you need to know before you touch the pump?",
       "listenFor": "The ordered goal, the trend, what this drip does and when they will reassess.",
@@ -120,7 +152,9 @@
         "newhire": "Knows CP 4-156 titration rules and the 5 West drip reference, including what's different from their last unit."
       },
       "cue": "What is the MAP doing, and what does the order say?",
-      "unverified": ["CP 4-156: confirm it is the current titration policy number."]
+      "unverified": [
+        "CP 4-156: confirm it is the current titration policy number."
+      ]
     },
     {
       "id": "arrhythmias_arrest",
@@ -128,25 +162,40 @@
       "title": "Arrhythmias and arrest",
       "slug": "poaf_scenario",
       "held": "Arrest-after-sternotomy content is on hold until it's checked against SCU 10-214. Hub arrest cards aren't linked from this pathway yet.",
-      "timing": { "newgrad": "wk 9", "core": "wk 6", "newhire": "shifts 9–11" },
+      "timing": {
+        "newgrad": "wk 9",
+        "core": "wk 6",
+        "newhire": "shifts 9–11"
+      },
       "why": "Post-op atrial fibrillation, heart block and VT/VF are common. An arrest after sternotomy is run differently, and the chest may be reopened at the bedside.",
       "ask": "What is different about an arrest in a fresh post-op?",
       "listenFor": "Knows the first calls, where the sternotomy cart is and their own job. Starts standard ACLS unless a provider at the bedside verbally orders CALS.",
       "depth": {
         "newgrad": "Knows their job, the first calls and where the cart is.",
         "core": "Adds the CALS differences they'd expect a provider to order.",
-        "newhire": "Never-skip items: rapid infuser, crash cart and defibrillator on 5 West. Walks through the sternotomy cart."
+        "newhire": "Never-skip items: crash cart and defibrillator on 5 West. Walks through the sternotomy cart."
       },
       "cue": "Where is the sternotomy cart?",
-      "unverified": ["ACLS default / CALS only on a provider's verbal order: Scott's rule, to cite against SCU 10-214.", "SCU 10-214: confirm the current policy number."]
+      "unverified": [
+        "ACLS default / CALS only on a provider's verbal order: Scott's rule, to cite against SCU 10-214.",
+        "SCU 10-214: confirm the current policy number."
+      ]
     },
     {
       "id": "neuro_pain_sedation",
       "pathway": "ct",
       "title": "Neuro, pain and sedation (on trial)",
       "slug": "opioid_sparing_multimodal_pain_protocol",
-      "alsoSee": ["rass_glossary", "delirium_scenario", "acute_stroke_scenario"],
-      "timing": { "newgrad": "wk 9", "core": "wk 2", "newhire": "shifts 7–8" },
+      "alsoSee": [
+        "rass_glossary",
+        "delirium_scenario",
+        "acute_stroke_scenario"
+      ],
+      "timing": {
+        "newgrad": "wk 9",
+        "core": "wk 2",
+        "newhire": "shifts 7–8"
+      },
       "why": "Pain and sedation drive extubation and recovery. A new focal deficit is a stroke code.",
       "ask": "How do you know their pain is controlled, and what is the sedation goal?",
       "listenFor": "Uses the unit's pain and sedation scales, and gives the goal from the orders.",
@@ -156,14 +205,20 @@
         "newhire": "Knows which scales 5 West documents and how to call a stroke code here."
       },
       "cue": "Which scale are you using, and what does it show?",
-      "unverified": ["Pain and sedation scales: confirm which ones 5 West documents."]
+      "unverified": [
+        "Pain and sedation scales: confirm which ones 5 West documents."
+      ]
     },
     {
       "id": "hypotension",
       "pathway": "ct",
       "title": "Post-op hypotension",
       "slug": "hypotension_differential_scenario",
-      "timing": { "newgrad": "wk 10", "core": "wk 4", "newhire": "shifts 3–5" },
+      "timing": {
+        "newgrad": "wk 10",
+        "core": "wk 4",
+        "newhire": "shifts 3–5"
+      },
       "why": "Low volume, bleeding, vasoplegia, a weak ventricle, tamponade and arrhythmia each need a different first move.",
       "ask": "The pressure drops. What could cause it, and what do you check first?",
       "listenFor": "Names several causes and sorts them with filling pressures, cardiac output, chest tube output and rhythm.",
@@ -180,7 +235,11 @@
       "pathway": "ct",
       "title": "Epicardial pacing",
       "slug": "pacer_wire_routine_protocol",
-      "timing": { "newgrad": "wk 10", "core": "wk 4", "newhire": "shift 6" },
+      "timing": {
+        "newgrad": "wk 10",
+        "core": "wk 4",
+        "newhire": "shift 6"
+      },
       "why": "The wires are the backup rhythm for the first few days.",
       "ask": "How do you know the pacer is capturing?",
       "listenFor": "A beat follows each spike, and the arterial line shows a pulse with it. Checks sensing, then capture.",
@@ -197,7 +256,11 @@
       "pathway": "ct",
       "title": "Procedure-specific care",
       "slug": "hemodynamic_goals_protocol",
-      "timing": { "newgrad": "wk 11–12", "core": "wk 7", "newhire": "shift 2" },
+      "timing": {
+        "newgrad": "wk 11–12",
+        "core": "wk 7",
+        "newhire": "shift 2"
+      },
       "why": "CABG, valve and aortic surgery each change the first 24 hours. Blood pressure limits after aortic surgery are tighter.",
       "ask": "What operation was actually done, and what is this patient's blood pressure goal?",
       "listenFor": "Gives the target from the orders and knows what the surgeon is protecting.",
@@ -207,7 +270,9 @@
         "newhire": "Knows 5 West's case mix and the surgeon-specific goals they'll see here."
       },
       "cue": "What is the surgeon protecting?",
-      "unverified": ["Blood pressure goals: confirm against the current order sets."]
+      "unverified": [
+        "Blood pressure goals: confirm against the current order sets."
+      ]
     }
   ]
 }
