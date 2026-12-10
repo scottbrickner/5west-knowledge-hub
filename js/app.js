@@ -11,7 +11,7 @@
   // Anonymous view ping. Empty string = off. Paste the Power Automate
   // "When an HTTP request is received" URL here to turn it on. Sends page,
   // slug, pathway, track and week only -- never who is viewing.
-  const PING_URL = "";
+  const PING_URL = "https://07d2d1382fcae951a4c91c6e7ca2f2.05.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/26/workflows/c97421defbf9453fb5c28fb7bf10fe75/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=uen6-rFlfv4ZYdlSP5fwqQEghTE91SACPGc5WWeJbdQ";
   const DEFAULT_PATHWAY = "ct"; // short links like #/pathway/newgrad resolve here
 
   let DATA = null;          // { cardTypes, acuities, cards }
