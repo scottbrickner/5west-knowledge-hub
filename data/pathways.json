@@ -307,6 +307,138 @@
               "milestone": "Grace. Release huddle."
             }
           ]
+        },
+        {
+          "id": "newhire",
+          "label": "New hire",
+          "longLabel": "New hire (experienced ICU)",
+          "layout": "checklist",
+          "unitName": "shift",
+          "unitShort": "Shift",
+          "unitShortPlural": "Shifts",
+          "unitPrefix": "Usually ",
+          "length": 11,
+          "benner": "Competent or proficient in the ICU, new to CT surgery",
+          "focus": "Cross-training only: what's different on 5 West. Don't reteach the ICU baseline.",
+          "ratingRule": "Rate concepts as they come up, not by shift. Sign off basics on the first good demonstration.",
+          "conceptLabel": "Rate when it comes up",
+          "emptyLabel": "No new concepts here. Rate anything still open as it comes up.",
+          "signOffRule": "Sign off basics on the first good demonstration. These CT items get a real demonstration on 5 West equipment every time.",
+          "neverSkip": [
+            {
+              "item": "Epicardial wires",
+              "concept": "epicardial_pacing"
+            },
+            {
+              "item": "HemoSphere CCO and FloTrac",
+              "concept": "co_pa_cath"
+            },
+            {
+              "item": "PA catheter cardiac output",
+              "concept": "co_pa_cath"
+            },
+            {
+              "item": "Chest tubes",
+              "concept": "bleeding_chest_tubes"
+            },
+            {
+              "item": "Rapid infuser",
+              "concept": "arrhythmias_arrest"
+            },
+            {
+              "item": "Crash cart and defibrillator",
+              "concept": "arrhythmias_arrest"
+            }
+          ],
+          "phaseSpans": [
+            {
+              "phase": "watch",
+              "from": 2,
+              "to": 2,
+              "label": "shift 2"
+            },
+            {
+              "phase": "help",
+              "from": 3,
+              "to": 5,
+              "label": "shifts 3–5"
+            },
+            {
+              "phase": "lead1",
+              "from": 6,
+              "to": 6,
+              "label": "by shift 6"
+            },
+            {
+              "phase": "lead2",
+              "from": 7,
+              "to": 8,
+              "label": "by shift 8"
+            },
+            {
+              "phase": "grace",
+              "from": 9,
+              "to": 11,
+              "label": "shifts 9–11"
+            }
+          ],
+          "units": [
+            {
+              "n": 1,
+              "concepts": [],
+              "note": "How 5 West works: the unit, the people, where things are. That page is coming in a later wave."
+            },
+            {
+              "n": 2,
+              "concepts": [
+                "bypass",
+                "procedure_specific"
+              ],
+              "milestone": "Watch a fresh post-op recovery."
+            },
+            {
+              "n": 3,
+              "to": 5,
+              "concepts": [
+                "co_pa_cath",
+                "bleeding_chest_tubes",
+                "hypotension"
+              ],
+              "milestone": "Second nurse on recoveries."
+            },
+            {
+              "n": 6,
+              "concepts": [
+                "vasoactive_drips",
+                "epicardial_pacing"
+              ],
+              "milestone": "First recovery as primary RN by this shift."
+            },
+            {
+              "n": 7,
+              "to": 8,
+              "concepts": [
+                "early_extubation",
+                "renal_lytes_glucose",
+                "neuro_pain_sedation"
+              ],
+              "milestone": "Second recovery as primary RN by shift 8."
+            },
+            {
+              "n": 9,
+              "to": 11,
+              "concepts": [
+                "arrhythmias_arrest"
+              ],
+              "milestone": "Grace: make up a missed case or repeat. Release huddle."
+            }
+          ],
+          "principles": [
+            "No class gate for new hires. Rate a concept when it comes up on shift.",
+            "Use the Ask, then listen. Give the cue only if they're stuck.",
+            "Skip the ICU baseline they already own. Spend the time on what's different here.",
+            "Debrief after the shift: what they said, what you heard, what's next."
+          ]
         }
       ]
     }

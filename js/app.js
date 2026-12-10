@@ -510,6 +510,7 @@
 
   function renderConceptBlock(concept, track, pathway) {
     if (!concept) return "";
+    const neverSkip = (track.neverSkip || []).some((n) => n.concept === concept.id);
     const card = concept.slug ? CARDS_BY_SLUG.get(concept.slug) : null;
     const cardHref = card ? `#/card/${esc(card.slug)}?from=${esc(track.id)}` : null;
     const also = (concept.alsoSee || []).map((s) => CARDS_BY_SLUG.get(s)).filter(Boolean);
@@ -517,7 +518,7 @@
     return `
       <article class="pw-concept">
         <header class="pw-concept-head">
-          <h4>${esc(concept.title)}</h4>
+          <h4>${esc(concept.title)}${neverSkip ? ` <span class="pw-ns-tag">Never skip</span>` : ""}</h4>
           ${cardHref ? `<a class="pw-cardlink" href="${cardHref}">Open card →</a>` : `<span class="pw-nocard">${esc(concept.slugNote || "No card yet")}</span>`}
         </header>
         ${concept.held ? `<div class="pw-held"><strong>On hold.</strong> ${esc(concept.held)}</div>` : ""}
@@ -559,24 +560,40 @@
       </div>`;
 
     const phaseFor = (n) => (track.phaseSpans || []).find((s) => n >= s.from && n <= s.to);
+    const unitFor = (n) => n && (track.units || []).find((u) => n >= u.n && n <= (u.to || u.n));
+    const focusUnit = unitFor(focusN);
+    const conceptLabel = track.conceptLabel || "Class covers, then precept at the bedside";
+    const emptyLabel = track.emptyLabel || "No new concepts. Keep rating what class has covered.";
+
+    // checklist tracks (new hire): pinned never-skip items, linked to their concept
+    const neverSkipBox = (track.neverSkip || []).length ? `
+      <div class="pw-neverskip">
+        <span class="pw-week-label">Never skip on 5 West, whatever they've done before</span>
+        <ul>${track.neverSkip.map((n) => {
+          const c = CONCEPTS.get(n.concept);
+          const u = c && (track.units || []).find((x) => (x.concepts || []).includes(c.id));
+          return `<li><strong>${esc(n.item)}</strong>${c ? ` <a href="${trackLink(pathway, track, u ? u.n : null)}">${esc(c.title)}</a>` : ""}</li>`;
+        }).join("")}</ul>
+        ${track.signOffRule ? `<p class="pw-side-note">${esc(track.signOffRule)}</p>` : ""}
+      </div>` : "";
 
     const rows = (track.units || []).map((u) => {
       const span = phaseFor(u.n);
       const ph = span && phases.get(span.phase);
       const concepts = (u.concepts || []).map((id) => CONCEPTS.get(id)).filter(Boolean);
       return `
-        <section class="pw-week ${focusN === u.n ? "focus" : ""}" id="pw-${esc(track.unitName)}-${u.n}">
+        <section class="pw-week ${focusUnit === u ? "focus" : ""}" id="pw-${esc(track.unitName)}-${u.n}">
           <div class="pw-week-num">
-            <span>${esc(track.unitShort)}</span><strong>${u.n}</strong>
+            <span>${esc(track.unitPrefix || "")}${esc(u.to ? (track.unitShortPlural || track.unitShort) : track.unitShort)}</span><strong>${u.to ? `${u.n}–${u.to}` : u.n}</strong>
             ${ph ? `<em class="pw-phase-tag pw-bar-${esc(span.phase)}">${esc(ph.label)}</em>` : ""}
           </div>
           <div class="pw-week-body">
             ${u.milestone ? `<div class="pw-week-milestone"><span class="pw-week-label">Recovery milestone</span><p>${esc(u.milestone)}</p></div>` : ""}
             ${u.note ? `<p class="pw-week-note">${esc(u.note)}</p>` : ""}
             ${concepts.length ? `
-              <div class="pw-week-label">Class covers, then precept at the bedside</div>
+              <div class="pw-week-label">${esc(conceptLabel)}</div>
               ${concepts.map((c) => renderConceptBlock(c, track, pathway)).join("")}
-            ` : `<p class="pw-week-empty">No new concepts. Keep rating what class has covered.</p>`}
+            ` : `<p class="pw-week-empty">${esc(emptyLabel)}</p>`}
           </div>
         </section>`;
     }).join("");
@@ -611,11 +628,11 @@
       ${spine}
 
       <div class="pw-layout">
-        <div class="pw-weeks">${rows}</div>
+        <div class="pw-weeks">${neverSkipBox}${rows}</div>
         <aside class="pw-side">
           <div class="pw-sidebox">
             <h3>How to use this page</h3>
-            <ul>${(pathway.principles || []).map((p) => `<li>${esc(p)}</li>`).join("")}</ul>
+            <ul>${(track.principles || pathway.principles || []).map((p) => `<li>${esc(p)}</li>`).join("")}</ul>
           </div>
           <div class="pw-sidebox">
             <h3>Recovery roles</h3>
@@ -633,7 +650,7 @@
 
     if (focusN) {
       requestAnimationFrame(() => {
-        const el = document.getElementById(`pw-${track.unitName}-${focusN}`);
+        const el = focusUnit && document.getElementById(`pw-${track.unitName}-${focusUnit.n}`);
         if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
       });
     } else {
