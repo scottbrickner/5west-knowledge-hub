@@ -19,6 +19,7 @@
   let PATHWAYS = [];        // data/pathways.json .pathways
   let CONCEPTS = new Map(); // concept id -> concept (data/precept.json)
   let BRING_TO_CLASS = "";
+  let RECOVERY = null;      // data/recovery.json
 
   const state = {
     query: "",
@@ -100,6 +101,7 @@
       PATHWAYS = pw.pathways || [];
       CONCEPTS = new Map((pr.concepts || []).map((c) => [c.id, c]));
       BRING_TO_CLASS = pr.bringToClass || "";
+      RECOVERY = await fetch("data/recovery.json").then((r) => r.json()).catch(() => null);
     } catch (e) {
       console.warn("Pathway data unavailable", e);
     }
@@ -497,6 +499,7 @@
           <section class="pw-index-block">
             <h2>${esc(p.title)} <span class="pw-unit">${esc(p.unit || "")}</span></h2>
             ${p.status === "draft" ? `<span class="pw-flag">Draft</span>` : ""}
+            ${RECOVERY ? `<a class="pw-index-recovery" href="#/recovery"><strong>${esc(RECOVERY.title)}</strong><span>The 5 West standard: primary RN and second nurse, what counts, the emergency walkthrough</span></a>` : ""}
             <div class="pw-index-tracks">
               ${(p.tracks || []).map((t) => `
                 <a class="pw-index-track" href="${trackLink(p, t)}">
@@ -634,7 +637,7 @@
 
       ${pathway.status === "draft" ? `<div class="pw-draft"><strong>Draft.</strong> ${esc(pathway.draftNote || "")}</div>` : ""}
 
-      <div class="pw-section-label">Fresh post-op recovery</div>
+      <div class="pw-section-label">Fresh post-op recovery <a class="pw-label-link" href="#/recovery">How to run one →</a></div>
       ${spine}
 
       <div class="pw-layout">
@@ -645,7 +648,7 @@
             <ul>${(track.principles || pathway.principles || []).map((p) => `<li>${esc(p)}</li>`).join("")}</ul>
           </div>
           <div class="pw-sidebox">
-            <h3>Recovery roles</h3>
+            <h3>Recovery roles <a class="pw-label-link" href="#/recovery">Full standard →</a></h3>
             <dl class="pw-roles">${(pathway.phases || []).map((p) => `<div><dt>${esc(p.label)}</dt><dd>${esc(p.role)}</dd></div>`).join("")}</dl>
           </div>
           ${pathway.release ? `
@@ -666,6 +669,136 @@
     } else {
       window.scrollTo(0, 0);
     }
+  }
+
+  function renderRecovery() {
+    const R = RECOVERY;
+    if (!R) {
+      appEl.innerHTML = `<div class="empty-state"><p>The recovery standard isn't loaded.</p><a class="clear-filters-btn" href="#/pathways">All pathways</a></div>`;
+      return;
+    }
+    const item = (it, i) => {
+      const card = it.card && CARDS_BY_SLUG.get(it.card);
+      return `<li class="rc-item ${it.star ? "star" : ""}">
+        <span class="rc-mark">${it.star ? "★" : ""}</span>
+        <div>
+          <p>${esc(it.text)}</p>
+          <div class="rc-meta">
+            ${it.often ? `<span class="rc-often">Often handed to the second nurse</span>` : ""}
+            ${it.draft ? `<span class="rc-draft">Draft: check with preceptors</span>` : ""}
+            ${card ? `<a href="#/card/${esc(card.slug)}">${esc(card.title)} →</a>` : ""}
+          </div>
+        </div>
+      </li>`;
+    };
+    let n = 0;
+    const phases = R.phases.map((ph) => {
+      const prim = ph.primary.filter((it) => R.showUnstarred || it.star);
+      n += 1;
+      return `
+        <section class="rc-phase" id="rc-${esc(ph.id)}">
+          <header class="rc-phase-head"><span class="rc-num">${n}</span><h2>${esc(ph.title)}</h2></header>
+          <div class="rc-cols">
+            <div class="rc-col">
+              <span class="pw-week-label">Primary RN</span>
+              <ul class="rc-list">${prim.map(item).join("")}</ul>
+            </div>
+            <div class="rc-col rc-col-second">
+              <span class="pw-week-label">Second nurse (suggested)</span>
+              <ul class="rc-list">${ph.second.map(item).join("")}</ul>
+            </div>
+          </div>
+          ${(ph.evidence || []).length ? `
+            <details class="rc-evidence"><summary>Why this step</summary>
+              <ul>${ph.evidence.map((e) => `<li>${esc(e)}</li>`).join("")}</ul>
+            </details>` : ""}
+        </section>`;
+    }).join("");
+
+    // recovery timeline, read live from every pathway track
+    const timeline = PATHWAYS.flatMap((p) => (p.tracks || []).map((t) => {
+      const span = (id) => (t.phaseSpans || []).find((s) => s.phase === id);
+      const cell = (id) => { const s = span(id); return s ? esc(s.label) : "–"; };
+      return `<tr><th><a href="${trackLink(p, t)}">${esc(t.longLabel || t.label)}</a></th><td>${cell("watch")}</td><td>${cell("help")}</td><td>${cell("lead1")}</td><td>${cell("lead2")}</td><td>${cell("grace")}</td></tr>`;
+    })).join("");
+
+    const starCount = R.phases.reduce((a, ph) => a + ph.primary.filter((i) => i.star).length, 0);
+    const allCount = R.phases.reduce((a, ph) => a + ph.primary.length, 0);
+
+    appEl.innerHTML = `
+      <a class="back-to-library" href="#/pathways">&larr; All pathways</a>
+      <nav class="crumb-bar">
+        <a href="#/">Library</a><span class="crumb-sep">›</span>
+        <a href="#/pathways">Pathways</a><span class="crumb-sep">›</span>
+        <span class="crumb-current">${esc(R.title)}</span>
+      </nav>
+      <header class="pw-head rc-head">
+        <div>
+          <span class="pw-eyebrow">The 5 West standard · ${esc(R.unit)}</span>
+          <h1 class="pw-title">${esc(R.title)}</h1>
+          <p class="rc-lede">${esc(R.lede)}</p>
+        </div>
+        <dl class="pw-facts">
+          <div><dt>Routine</dt><dd>${esc(R.routine)}</dd></div>
+          <div><dt>Checklist</dt><dd>${allCount} items, ${starCount} starred (★). Every ★ must happen without direction.</dd></div>
+          <div><dt>Release</dt><dd>${esc(R.release)}</dd></div>
+        </dl>
+      </header>
+      ${R.status === "draft" ? `<div class="pw-draft"><strong>Draft.</strong> ${esc(R.draftNote)}</div>` : ""}
+
+      <div class="rc-layout">
+        <div class="rc-main">
+          <nav class="rc-jump">${R.phases.map((ph, i) => `<a href="#/recovery" data-jump="rc-${esc(ph.id)}">${i + 1}. ${esc(ph.title)}</a>`).join("")}</nav>
+          ${phases}
+          <p class="pw-side-note">${esc(R.oftenNote)}</p>
+
+          <section class="rc-block">
+            <h2>Where each recovery fits</h2>
+            <div class="rc-table-wrap"><table class="rc-table">
+              <thead><tr><th>Track</th><th>Watch</th><th>Second nurse</th><th>Primary RN, 1st</th><th>Primary RN, 2nd</th><th>Grace</th></tr></thead>
+              <tbody>${timeline}</tbody>
+            </table></div>
+            <p class="pw-side-note">${esc(R.scheduling)} Read live from the pathway pages.</p>
+          </section>
+
+          <section class="rc-block">
+            <h2>${esc(R.walkthrough.title)}</h2>
+            <p class="rc-sub">${esc(R.walkthrough.intro)}</p>
+            <ul class="rc-checks">${R.walkthrough.items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>
+            <p class="pw-side-note">${esc(R.walkthrough.policy)}</p>
+          </section>
+
+          <section class="rc-block">
+            <h2>Sources</h2>
+            <ol class="rc-refs">${R.references.map((r) => `<li>${esc(r)}</li>`).join("")}</ol>
+          </section>
+        </div>
+
+        <aside class="pw-side">
+          <div class="pw-sidebox">
+            <h3>${esc(R.counts.title)}</h3>
+            <ul>${R.counts.items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>
+            <p class="pw-side-note">${esc(R.counts.ifNot)}</p>
+          </div>
+          <div class="pw-sidebox">
+            <h3>How much help did they need?</h3>
+            <dl class="rc-levels">${R.levels.map((l) => `<div><dt>${l.n}</dt><dd>${esc(l.text)}</dd></div>`).join("")}</dl>
+          </div>
+          <div class="pw-sidebox">
+            <h3>As second nurse</h3>
+            <p class="pw-side-note" style="margin-top:0">${esc(R.secondNurse.intro)}</p>
+            <p class="rc-debrief">${esc(R.secondNurse.debrief)}</p>
+            <p class="pw-side-note">${esc(R.secondNurse.draftNote)}</p>
+          </div>
+        </aside>
+      </div>`;
+
+    appEl.querySelectorAll("[data-jump]").forEach((a) => a.addEventListener("click", (e) => {
+      e.preventDefault();
+      const el = document.getElementById(a.dataset.jump);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }));
+    window.scrollTo(0, 0);
   }
 
   function renderSection(s, isFirst) {
@@ -704,6 +837,12 @@
   function route() {
     const { path, params } = parseHash();
     const cardMatch = path.match(/^\/card\/([^/]+)(?:\/section\/([^/]+))?$/);
+
+    if (path === "/recovery") {
+      renderRecovery();
+      ping({ page: "recovery" });
+      return;
+    }
 
     if (path === "/pathways" || path === "/pathway") {
       renderPathwayIndex();

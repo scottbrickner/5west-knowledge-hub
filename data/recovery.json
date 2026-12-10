@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "_note": "Fresh post-op recovery page. Source of truth: 5West_Fresh_Postop_Recovery_Standard.docx (Scott). Items and wording follow that document. showUnstarred=false hides the 5 unstarred first-hour items.",
+  "title": "Running a fresh post-op recovery",
+  "unit": "5 West CTICU",
+  "showUnstarred": true,
+  "status": "draft",
+  "draftNote": "Draft definitions and targets (what counts as routine, the 3–4 overall rating): confirm against the Keck order set with the manager and the CT surgery team before use.",
+  "lede": "The primary RN owns the recovery. Doing a task or directing the second nurse to do it both count, and a cue is fine. If you, the preceptor, had to direct it or step in, that item doesn't count.",
+  "routine": "Routine means an expected, stable arrival after a CABG or single valve. Arch or dissection repair, transplant, mechanical support, an open chest or active major bleeding is not routine.",
+  "phases": [
+    {
+      "id": "before",
+      "title": "Before arrival",
+      "primary": [
+        {
+          "text": "Room ready: ventilator checked with RT, transducers set up and leveled, drips, suction and pacer box ready."
+        }
+      ],
+      "second": [
+        {
+          "text": "Helped set up the room: suction, pressure bag and transducers, pacer box, lab tubes.",
+          "draft": true
+        }
+      ],
+      "evidence": [
+        "STS OR-to-ICU handoff consensus (Chatterjee 2019): the receiving room and equipment are ready before the patient arrives.",
+        "A validated nursing checklist for the immediate post-op period (Batistini 2020) underlies the first-hour items."
+      ]
+    },
+    {
+      "id": "equipment",
+      "title": "Equipment first, before report starts",
+      "primary": [
+        {
+          "text": "Confirms the airway with RT: tube depth, breath sounds, settings. Tube resecured, chest film ordered to confirm position.",
+          "star": true
+        },
+        {
+          "text": "Levels and zeroes every transducer before trusting a number.",
+          "star": true
+        },
+        {
+          "text": "Chest tubes to suction, starting output marked with the time. Kept patent without stripping or breaking the sterile field.",
+          "star": true,
+          "often": true,
+          "card": "chest_tube_routine_protocol"
+        },
+        {
+          "text": "Checks the underlying rhythm, pacer settings, then sensing and capture.",
+          "star": true,
+          "card": "pacer_wire_routine_protocol"
+        },
+        {
+          "text": "Traces every drip from pump to site against the order and the concentration. Checks compatibility, keeps a line free for volume or blood, alarms on with limits set.",
+          "star": true,
+          "card": "inotrope_pressor_inodilator_glossary"
+        }
+      ],
+      "second": [
+        {
+          "text": "Put chest tubes to suction and marked the starting output with the time."
+        },
+        {
+          "text": "Secured the pacer wires, lines and drains so nothing pulls during the move.",
+          "draft": true
+        },
+        {
+          "text": "Checked the running drips against the orders with the primary RN."
+        },
+        {
+          "text": "Converted the central line to the 5 West setup and labeled every line."
+        }
+      ],
+      "evidence": [
+        "Transfer the monitoring and equipment before the verbal report starts, so nobody talks over a patient who isn't stable yet (Chatterjee 2019).",
+        "Resecuring the tube and setting a clear extubation plan at handoff was linked to fewer unplanned extubations (Kaufman 2013).",
+        "Cardiac ERAS guidance: keep chest tubes patent without stripping (Engelman 2019; Grant 2024)."
+      ]
+    },
+    {
+      "id": "handoff",
+      "title": "Quiet report and read-back",
+      "primary": [
+        {
+          "text": "Listens and takes notes while the OR team manages the patient, then asks questions before they leave."
+        },
+        {
+          "text": "Reads back the plan: the operation done, goals from the orders, the sedation and extubation plan, and what would make them call.",
+          "star": true,
+          "card": "hemodynamic_goals_protocol"
+        }
+      ],
+      "second": [
+        {
+          "text": "Stayed hands-off during report unless the patient needed it, and closed the loop on every task."
+        }
+      ],
+      "evidence": [
+        "One person manages the patient so the receiving RN can listen; report is quiet and ends with a read-back (Chatterjee 2019).",
+        "Structured OR-to-ICU handoff protocols, some borrowed from pit-stop and aviation models, are linked to better handoff quality and teamwork (Catchpole 2007; Petrovic 2012; Gleicher 2017; Prasad 2020).",
+        "A nurse-led adult CTICU handoff with a primary/second nurse split (Kirk 2025) is one unit's model, the basis for the role split here."
+      ]
+    },
+    {
+      "id": "firsthour",
+      "title": "First hour",
+      "primary": [
+        {
+          "text": "Sends the first labs, ECG and other tests per the order set. Checks glucose and temperature and acts on results within orders.",
+          "often": true,
+          "card": "electrolyte_replacement_protocol"
+        },
+        {
+          "text": "Trends chest tube output and hemodynamics together, titrates within orders and reassesses.",
+          "star": true,
+          "card": "postop_bleeding_scenario"
+        },
+        {
+          "text": "Safety basics: ID band, rails up, head of bed raised, pressure points relieved."
+        },
+        {
+          "text": "Gives the family a first update, or arranges one."
+        }
+      ],
+      "second": [
+        {
+          "text": "Sent the first labs, ECG and other tests per the order set, and gave results to the primary RN."
+        }
+      ],
+      "evidence": [
+        "Cardiac ERAS guidance covers glucose control, normothermia and extubation within about 6 hours (Engelman 2019; Grant 2024).",
+        "5 West teaching: the trend matters more than any single chest tube number, so read output and hemodynamics together."
+      ]
+    }
+  ],
+  "oftenNote": "\"Often handed to the second nurse\" is a suggestion from a published CTICU role map, not a rule. Split the work however the bedside needs.",
+  "secondNurse": {
+    "intro": "A recovery as second nurse counts as helping with one. No rating. These are suggested tasks; the primary RN decides the split.",
+    "debrief": "Afterward, ask: \"What would you have done differently as primary?\"",
+    "draftNote": "Draft tasks: room setup and securing wires, lines and drains. Check them with preceptors."
+  },
+  "counts": {
+    "title": "A recovery counts when",
+    "items": [
+      "Every ★ item happened without direction, and",
+      "You rated the recovery as a whole 3 or 4."
+    ],
+    "ifNot": "If not, it's still good practice. Pick one thing to work on and have them run another."
+  },
+  "levels": [
+    {
+      "n": 1,
+      "text": "I did it or directed it step by step"
+    },
+    {
+      "n": 2,
+      "text": "They did it with frequent prompts"
+    },
+    {
+      "n": 3,
+      "text": "They did it with occasional cues"
+    },
+    {
+      "n": 4,
+      "text": "They did it on their own, I only monitored"
+    }
+  ],
+  "release": "Two recoveries as primary RN, ideally with different preceptors. The huddle makes the release decision.",
+  "walkthrough": {
+    "title": "Emergency walkthrough: once, before release",
+    "intro": "The CT surgery class covers this in depth, 3–6 months after onboarding. This gets them safely to the class.",
+    "items": [
+      "Finds the sternotomy cart, crash cart, defibrillator and head lamp",
+      "Knows the first calls: Code Blue, then the CT surgeon on call, STAT",
+      "Says what their own job is in the first few minutes",
+      "Names the tamponade signs that mean call now, before the code",
+      "Has worked through the CALS pathway on the hub"
+    ],
+    "policy": "Keck policy: SCU 10-214. The preceptor and orientee open it together."
+  },
+  "scheduling": "Cases run 2–4 a day, Monday to Friday: book day shifts on purpose.",
+  "references": [
+    "Batistini HC, Sant'Anna ALGG, Giovanazzi RSD, Freitas VR, Costa SACM, Machado RC. Checklist validation for care provided to patients in the immediate postoperative period of cardiac surgery. J Clin Nurs. 2020;29(21-22):4171-4179. doi:10.1111/jocn.15446",
+    "Catchpole KR, de Leval MR, McEwan A, et al. Patient handover from surgery to intensive care: using Formula 1 pit-stop and aviation models to improve safety and quality. Paediatr Anaesth. 2007;17(5):470-478. doi:10.1111/j.1460-9592.2007.02239.x",
+    "Chatterjee S, Shake JG, Arora RC, et al. Handoffs from the operating room to the intensive care unit after cardiothoracic surgery: from the Society of Thoracic Surgeons Workforce on Critical Care. Ann Thorac Surg. 2019;107(2):619-630. doi:10.1016/j.athoracsur.2018.11.010",
+    "Engelman DT, Ben Ali W, Williams JB, et al. Guidelines for perioperative care in cardiac surgery: Enhanced Recovery After Surgery Society recommendations. JAMA Surg. 2019;154(8):755-766. doi:10.1001/jamasurg.2019.1153",
+    "Gleicher Y, Mosko JD, McGhee I. Improving cardiac operating room to intensive care unit handover using a standardised handover process. BMJ Open Qual. 2017;6(2):e000076. doi:10.1136/bmjoq-2017-000076",
+    "Grant MC, Crisafi C, Alvarez A, et al. Perioperative care in cardiac surgery: a joint consensus statement by the ERAS Cardiac Society, ERAS International Society, and The Society of Thoracic Surgeons. Ann Thorac Surg. 2024;117:669-689. doi:10.1016/j.athoracsur.2023.12.006",
+    "Kaufman J, Twite M, Barrett C, et al. A handoff protocol from the cardiovascular operating room to cardiac ICU is associated with improvements in care beyond the immediate postoperative period. Jt Comm J Qual Patient Saf. 2013;39(7):306-311.",
+    "Kirk S, Coffey A, Duffy M, dos Reis R, Zavotsky KE, Jan T. An operating room to intensive care unit handoff that is more than a handshake: a quality improvement project. Crit Care Nurs Q. 2025;48(4):441-450.",
+    "Petrovic MA, Aboumatar H, Baumgartner WA, et al. Pilot implementation of a perioperative protocol to guide operating room-to-intensive care unit patient handoffs. J Cardiothorac Vasc Anesth. 2012;26(1):11-16. doi:10.1053/j.jvca.2011.07.009",
+    "Prasad A, et al. Standardization improves postoperative patient handoff experience for junior clinicians. Am J Manag Care. 2020;26(6):e184-e190. doi:10.37765/ajmc.2020.43494"
+  ]
+}
