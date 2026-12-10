@@ -284,6 +284,202 @@
       "unverified": [
         "Blood pressure goals: confirm against the current order sets."
       ]
+    },
+    {
+      "id": "iabp_counterpulsation",
+      "pathway": "iabp",
+      "title": "Counterpulsation and timing",
+      "slug": "iabp_glossary",
+      "slugNote": "Policy: SCU 10-208",
+      "why": "Inflation feeds the coronaries; deflation unloads the ventricle. Bad timing can do the opposite.",
+      "ask": "When should the balloon inflate and deflate, and what does each do?",
+      "listenFor": "Inflates at the dicrotic notch (aortic valve closure) to push blood to the coronaries; deflates just before systole to drop afterload. Checks it on 1:2.",
+      "depth": {
+        "new": "Explains supply versus demand and finds the notch on a 1:2 tracing.",
+        "exp": "Confirm they read timing on the Cardiosave display, and that Auto mode manages it unless something is off."
+      },
+      "cue": "Find the dicrotic notch. What should happen there?",
+      "unverified": []
+    },
+    {
+      "id": "iabp_trigger",
+      "pathway": "iabp",
+      "title": "Trigger and operating mode",
+      "slug": null,
+      "slugNote": "Policy: SCU 10-208",
+      "why": "The pump has to see each beat start to time itself.",
+      "ask": "What's triggering the pump right now, and what would you switch to if the ECG fails?",
+      "listenFor": "ECG R wave first, even when paced. Pressure if ECG fails. Pacer trigger only if 100% paced, in Semi-Auto. Internal only if pressure doesn't work.",
+      "depth": {
+        "new": "Names the trigger on screen and the order of fallbacks.",
+        "exp": "Confirm Cardiosave's Auto/Semi-Auto split: trigger keys only work in Semi-Auto."
+      },
+      "cue": "What does the pump need to see to know a beat started?",
+      "unverified": []
+    },
+    {
+      "id": "iabp_fiberoptic",
+      "pathway": "iabp",
+      "title": "Fiber-optic catheter and inner lumen",
+      "slug": null,
+      "slugNote": "Policy: SCU 10-208",
+      "why": "Keck's fiber-optic catheter is the pressure source. The central lumen is mostly for patency.",
+      "ask": "Do you level and zero the IABP's arterial line?",
+      "listenFor": "No. The fiber-optic sensor calibrates itself at start, every 2 hours and with big changes. The central lumen is patency only unless the fiber-optic fails. No blood draws from it without an emergency order. Damped: aspirate 3 mL; nothing back, cap it and use another source.",
+      "depth": {
+        "new": "States the fiber-optic exception and the damped-lumen steps.",
+        "exp": "Highest-risk habit: other units level and zero the central lumen or draw from it. Confirm Keck's fiber-optic rules."
+      },
+      "cue": "Where is the arterial pressure on this console coming from?",
+      "unverified": []
+    },
+    {
+      "id": "iabp_limb_site",
+      "pathway": "iabp",
+      "title": "Leg, site and balloon position",
+      "slug": null,
+      "slugNote": "Policy: SCU 10-208",
+      "why": "Limb ischemia, bleeding and migration are the complications nurses catch first.",
+      "ask": "Show me your hourly leg check. What would make you call?",
+      "listenFor": "Site, distal pulses (Doppler if needed), color, warmth, sensation; leg straight, head of bed 30° or lower, foot visible, tubing on top of the sheets, log-roll every 2 hours. Lost left radial pulse: balloon too high. Sudden drop in urine output: balloon too low.",
+      "depth": {
+        "new": "Does the full check and names both migration signs.",
+        "exp": "Confirm Keck specifics: ABI every 12 hours if comatose or paralyzed, every 6 hours if compartment syndrome is suspected."
+      },
+      "cue": "Which pulse tells you the balloon moved up?",
+      "unverified": []
+    },
+    {
+      "id": "iabp_axillary",
+      "pathway": "iabp",
+      "title": "Axillary IABP",
+      "slug": null,
+      "slugNote": "Policy: SCU 10-208",
+      "why": "Axillary balloons let the patient mobilize, but they migrate and alarm more.",
+      "ask": "What changes when the balloon goes in through the axillary artery?",
+      "listenFor": "Left arm checks every hour (every 30 minutes if compromised); patient can mobilize on a transport monitor; check position before and after ambulating; more alarms and damped lines, usually fixed by repositioning the left arm.",
+      "depth": {
+        "new": "Names the left arm checks and the migration risk with walking.",
+        "exp": "Confirm Keck's ambulation monitoring and arm checks; habits vary between centers."
+      },
+      "cue": "Which arm do you watch, and why?",
+      "unverified": [
+        "Axillary care follows SCU 10-208; published evidence is thin (Murks 2016)."
+      ]
+    },
+    {
+      "id": "iabp_documentation",
+      "pathway": "iabp",
+      "title": "Hourly documentation",
+      "slug": null,
+      "slugNote": "Policy: SCU 10-208",
+      "why": "The numbers show whether the balloon is helping, and the chart is the audit trail.",
+      "ask": "What do you document every hour?",
+      "listenFor": "On 1:2: augmented diastolic pressure, assisted and unassisted systolic, MAP, assisted and unassisted end-diastolic, HR, and unloading (unassisted minus assisted EDP). Limb and site checks. Augmentation ratio once a shift and with any change.",
+      "depth": {
+        "new": "Lists the hourly set and reads them off the console.",
+        "exp": "Confirm the Keck flowsheet fields and that pressures for SVR come from the console."
+      },
+      "cue": "Put it on 1:2. What can you read now?",
+      "unverified": []
+    },
+    {
+      "id": "iabp_alarms",
+      "pathway": "iabp",
+      "title": "Alarms and troubleshooting",
+      "slug": null,
+      "slugNote": "Policy: SCU 10-208",
+      "why": "Most alarms are connections, helium or signal, not the patient.",
+      "ask": "Autofill failure. Walk me through it.",
+      "listenFor": "Catheter connected? Helium tank open and not empty? Only one extender tubing? Then restart. Aug alarm set about 10 mmHg below the augmented diastolic pressure.",
+      "depth": {
+        "new": "Works the autofill checklist and knows where the helium is.",
+        "exp": "Confirm Cardiosave alarm names and the helium tank change; they differ from other consoles."
+      },
+      "cue": "Where does the helium come from?",
+      "unverified": []
+    },
+    {
+      "id": "iabp_weaning",
+      "pathway": "iabp",
+      "title": "Weaning",
+      "slug": null,
+      "slugNote": "Policy: SCU 10-208",
+      "why": "Weaning tests whether the heart can carry the load.",
+      "ask": "The provider wants to wean. How do you do it, and what tells you it isn't working?",
+      "listenFor": "1:1 to 1:2 to 1:3, holding 30–60 minutes each or per order, reassessing within 15–30 minutes of each step. By volume, never below two-thirds of balloon capacity. Call for change in LOC, chest pain, arrhythmias or falling urine output.",
+      "depth": {
+        "new": "Describes the steps and the reassessment window.",
+        "exp": "Confirm Keck's 30–60 minute steps; Lippincott says hold 1:2 for an hour or more."
+      },
+      "cue": "What do you check 15 minutes after each step?",
+      "unverified": [
+        "Weaning step length: Keck 30–60 min vs Lippincott ≥1 hour. Follow the order."
+      ]
+    },
+    {
+      "id": "iabp_blood",
+      "pathway": "iabp",
+      "title": "Blood in the helium tubing",
+      "slug": null,
+      "slugNote": "Policy: SCU 10-208",
+      "why": "Possible balloon leak or rupture: a gas embolism and clot risk.",
+      "ask": "You see brown flakes in the helium tubing. Now what?",
+      "listenFor": "Possible leak. Stop pumping, standby, don't hand-inflate, call the provider, prepare for removal within 30 minutes. Save the balloon in a red biohazard bag for the manufacturer and notify Risk Management.",
+      "depth": {
+        "new": "Recognizes that blood in helium isn't bright red and acts fast.",
+        "exp": "Confirm the Keck steps after removal: save the balloon, Risk Management."
+      },
+      "cue": "What color is blood after it's sat in helium?",
+      "unverified": []
+    },
+    {
+      "id": "iabp_pump_failure",
+      "pathway": "iabp",
+      "title": "Pump failure and manual inflation",
+      "slug": null,
+      "slugNote": "Policy: SCU 10-208",
+      "why": "A balloon that stops moving starts clotting.",
+      "ask": "The console dies. What's your clock?",
+      "listenFor": "30 minutes. Get another console; meanwhile hand-inflate per Appendix B every 5 minutes: extender off, stopcock and syringe on, aspirate first, inflate and immediately aspirate. Never with a suspected leak, and never inject air into the inner lumen.",
+      "depth": {
+        "new": "Knows the 30-minute limit and where Appendix B is.",
+        "exp": "Confirm where the backup console lives and who brings it."
+      },
+      "cue": "What happens to a balloon that sits still?",
+      "unverified": []
+    },
+    {
+      "id": "iabp_arrest",
+      "pathway": "iabp",
+      "title": "Arrest with a balloon in",
+      "slug": null,
+      "slugNote": "Policy: SCU 10-208",
+      "why": "The pump can keep up through an arrest if the trigger changes.",
+      "ask": "Your balloon patient goes into VF, then PEA. What happens to the pump?",
+      "listenFor": "Defibrillate with the balloon in place and pumping. During compressions the pump switches to pressure trigger; switch to internal (Semi-Auto) only if pressure doesn't work.",
+      "depth": {
+        "new": "Knows the balloon stays in and pumping for defibrillation.",
+        "exp": "Confirm the Cardiosave trigger behavior in an arrest."
+      },
+      "cue": "Which trigger can still see compressions?",
+      "unverified": []
+    },
+    {
+      "id": "iabp_removal",
+      "pathway": "iabp",
+      "title": "Removal and after",
+      "slug": null,
+      "slugNote": "Policy: SCU 10-208",
+      "why": "Nurses don't pull it, but the hours after are on the nurse.",
+      "ask": "The balloon's coming out. What's your job?",
+      "listenFor": "Provider removes it. Heparin off at least 2 hours before, per order; PTT or ACT checked. After: site and pulses every 15 minutes ×4, then every 30 minutes ×2; head of bed 30° or lower and leg immobilized about 4–6 hours; heparin restart per order.",
+      "depth": {
+        "new": "Lists the pre-removal checks and the post-removal schedule.",
+        "exp": "Confirm Keck's post-removal check schedule and hemostasis device."
+      },
+      "cue": "What are you watching for in the first hour after it's out?",
+      "unverified": []
     }
   ]
 }

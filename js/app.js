@@ -148,9 +148,11 @@
       const pathway = getPathway(concept.pathway);
       if (!pathway) continue;
       const stops = [];
+      const stage = (pathway.stages || []).find((st) => (st.concepts || []).includes(concept.id));
       for (const track of pathway.tracks || []) {
         const unit = (track.units || []).find((u) => (u.concepts || []).includes(concept.id));
-        if (unit) stops.push({ track, n: unit.n });
+        if (unit) stops.push({ track, n: unit.n, label: `${track.label} · ${track.unitShort} ${unit.n}`, href: trackLink(pathway, track, unit.n) });
+        else if (stage) stops.push({ track, label: `${track.label} · ${stage.label}`, href: trackLink(pathway, track) });
       }
       refs.push({ concept, pathway, stops, primary: concept.slug === slug });
     }
@@ -480,7 +482,7 @@
         </div>
         <p class="pw-cardbox-ask"><span>Your preceptor will ask</span>${esc(concept.ask)}</p>
         ${stops.length ? `<div class="pw-cardbox-stops">
-          ${stops.map(({ track, n }) => `<a href="${trackLink(pathway, track, n)}">${esc(track.label)} · ${esc(track.unitShort)} ${n}</a>`).join("")}
+          ${stops.map((st) => `<a href="${st.href}">${esc(st.label)}</a>`).join("")}
         </div>` : ""}
         ${BRING_TO_CLASS ? `<p class="pw-cardbox-bring">${esc(BRING_TO_CLASS)}</p>` : ""}
       </div>`).join("");
@@ -493,21 +495,29 @@
       <a class="back-to-library" href="#/">&larr; Back to Library</a>
       <div class="pw-index">
         <span class="pw-eyebrow">Pathways</span>
-        <h1 class="pw-title">Orientation pathways</h1>
-        <p class="pw-lede">Week-by-week (or shift-by-shift) views for preceptors: what class covers, what to ask at the bedside, and the recovery milestones.</p>
-        ${PATHWAYS.length ? PATHWAYS.map((p) => `
+        <h1 class="pw-title">Pathways</h1>
+        <p class="pw-lede">Preceptor views. Orientation pathways run by week or shift; skill pathways run by stage. Each one says what to ask at the bedside and what counts.</p>
+        ${(() => {
+          const shelf = (list) => list.map((p) => `
           <section class="pw-index-block">
-            <h2>${esc(p.title)} <span class="pw-unit">${esc(p.unit || "")}</span></h2>
+            <h2>${esc(p.title)} <span class="pw-unit">${esc(p.longTitle || p.unit || "")}</span></h2>
             ${p.status === "draft" ? `<span class="pw-flag">Draft</span>` : ""}
-            ${RECOVERY ? `<a class="pw-index-recovery" href="#/recovery"><strong>${esc(RECOVERY.title)}</strong><span>The 5 West standard: primary RN and second nurse, what counts, the emergency walkthrough</span></a>` : ""}
+            ${p.id === "ct" && RECOVERY ? `<a class="pw-index-recovery" href="#/recovery"><strong>${esc(RECOVERY.title)}</strong><span>The 5 West standard: primary RN and second nurse, what counts, the emergency walkthrough</span></a>` : ""}
+            ${p.refresh ? `<a class="pw-index-recovery" href="#/refresh/${esc(p.id)}"><strong>Before your next balloon</strong><span>5-minute refresh: timing, never-skip items, pump failure</span></a>` : ""}
             <div class="pw-index-tracks">
               ${(p.tracks || []).map((t) => `
                 <a class="pw-index-track" href="${trackLink(p, t)}">
                   <strong>${esc(t.longLabel || t.label)}</strong>
-                  <span>${t.length} ${esc(t.unitName)}s · ${esc(t.benner)}</span>
+                  <span>${p.type === "skill" ? esc(t.benner) : `${t.length} ${esc(t.unitName)}s · ${esc(t.benner)}`}</span>
                 </a>`).join("")}
             </div>
-          </section>`).join("") : `<div class="empty-state"><p>No pathways published yet.</p></div>`}
+          </section>`).join("");
+          const orient = PATHWAYS.filter((p) => p.type !== "skill");
+          const skills = PATHWAYS.filter((p) => p.type === "skill");
+          if (!PATHWAYS.length) return `<div class="empty-state"><p>No pathways published yet.</p></div>`;
+          return `${orient.length ? `<div class="pw-shelf-label">Orientation pathways</div>${shelf(orient)}` : ""}
+                  ${skills.length ? `<div class="pw-shelf-label">Skill pathways</div><p class="pw-lede" style="margin-bottom:0">One skill at any point in a career: Learn → See → Assist → Do with a preceptor → Validated.</p>${shelf(skills)}` : ""}`;
+        })()}
       </div>`;
   }
 
@@ -669,6 +679,184 @@
     } else {
       window.scrollTo(0, 0);
     }
+  }
+
+  // ---------- skill pathways ----------
+
+  // teaching waveform for IABP timing on 1:2: three beats, the first diastole augmented
+  function iabpWave(mode) {
+    const B = [[0,60],[0.06,64],[0.12,108],[0.18,120],[0.26,108],[0.33,92],[0.35,86]];
+    const runoff = (t0) => [[t0 + 0.02, 90], [t0 + 0.2, 80], [t0 + 0.45, 70], [t0 + 0.65, 62]];
+    let aug, inflT, deflT;
+    if (mode === "early-inflation") {
+      aug = [[0,60],[0.06,64],[0.12,108],[0.18,120],[0.24,121],[0.29,134],[0.4,133],[0.6,124],[0.85,110],[0.93,62],[0.97,52]];
+      inflT = 0.24; deflT = 0.97;
+    } else if (mode === "late-inflation") {
+      aug = [...B,[0.38,90],[0.43,82],[0.47,84],[0.53,122],[0.65,118],[0.85,106],[0.93,60],[0.97,52]];
+      inflT = 0.47; deflT = 0.97;
+    } else if (mode === "early-deflation") {
+      aug = [...B,[0.37,124],[0.42,134],[0.55,128],[0.66,120],[0.71,56],[0.78,54],[0.9,58],[0.97,60]];
+      inflT = 0.35; deflT = 0.73;
+    } else if (mode === "late-deflation") {
+      aug = [...B,[0.37,124],[0.42,134],[0.6,126],[0.85,114],[0.98,100],[1.02,86]];
+      inflT = 0.35; deflT = 1.02;
+    } else {
+      aug = [...B,[0.37,124],[0.42,134],[0.6,126],[0.85,112],[0.93,62],[0.97,52]];
+      inflT = 0.35; deflT = 0.97;
+    }
+    const shift = (pts, dt) => pts.map(([t, v]) => [t + dt, v]);
+    const lateDef = mode === "late-deflation";
+    const eDef = mode === "early-deflation";
+    const assistedSys = lateDef
+      ? [[1.06,96],[1.14,108],[1.2,114],[1.28,108],[1.34,92],[1.36,86]]
+      : [[1.06,eDef ? 70 : 62],[1.12,eDef ? 112 : 100],[1.18,eDef ? 122 : 110],[1.26,100],[1.33,88],[1.35,84]];
+    const pts = [...aug, ...assistedSys, ...runoff(1.35).slice(0, 4), ...shift(B, 2), ...runoff(2.35)];
+    const W = 640, H = 230, x0 = 34, x1 = W - 10, y = (v) => H - 24 - (v - 40) * ((H - 44) / 100);
+    const X = (t) => x0 + (t / 3) * (x1 - x0);
+    // Catmull-Rom to Bezier
+    const P = pts.map(([t, v]) => [X(t), y(v)]);
+    let d = `M${P[0][0].toFixed(1)},${P[0][1].toFixed(1)}`;
+    for (let i = 0; i < P.length - 1; i++) {
+      const p0 = P[i - 1] || P[i], p1 = P[i], p2 = P[i + 1], p3 = P[i + 2] || p2;
+      const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+      const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+      d += ` C${c1[0].toFixed(1)},${c1[1].toFixed(1)} ${c2[0].toFixed(1)},${c2[1].toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`;
+    }
+    const valAt = (t) => { let best = pts[0]; for (const q of pts) if (Math.abs(q[0] - t) < Math.abs(best[0] - t)) best = q; return best[1]; };
+    const ref = (v, label, below) => `<line x1="${x0}" x2="${x1}" y1="${y(v)}" y2="${y(v)}" class="iw-ref"/><text x="${x1}" y="${y(v) + (below ? 13 : -4)}" class="iw-reflabel" text-anchor="end">${label}</text>`;
+    return `<svg viewBox="0 0 ${W} ${H}" class="iw-svg" role="img" aria-label="Arterial waveform on 1:2, ${mode.replace("-", " ")}">
+      ${ref(120, "unassisted systole")}${ref(60, "unassisted end-diastolic", true)}
+      <rect x="${X(0.3)}" y="12" width="${X(1.05) - X(0.3)}" height="${H - 36}" class="iw-band"/>
+      <text x="${X(0.32)}" y="24" class="iw-bandlabel">balloon cycle (1:2)</text>
+      <path d="${d}" class="iw-line"/>
+      <circle cx="${X(inflT)}" cy="${y(valAt(inflT))}" r="5" class="iw-infl"/>
+      <circle cx="${X(deflT)}" cy="${y(valAt(deflT))}" r="5" class="iw-defl"/>
+      <text x="${X(0.06)}" y="${H - 6}" class="iw-axis">unassisted beat</text>
+      <text x="${X(1.08)}" y="${H - 6}" class="iw-axis">assisted beat</text>
+      <text x="${X(2.06)}" y="${H - 6}" class="iw-axis">unassisted beat</text>
+    </svg>`;
+  }
+
+  function mountTimingWidget(root, timing) {
+    const box = root.querySelector("[data-iabp-timing]");
+    if (!box || !timing) return;
+    const show = (id) => {
+      const m = timing.modes.find((x) => x.id === id) || timing.modes[0];
+      box.querySelectorAll("[data-mode]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === m.id)));
+      box.querySelector(".iw-fig").innerHTML = iabpWave(m.id);
+      box.querySelector(".iw-info").innerHTML = `
+        <div><span class="pw-week-label">What you see</span><ul>${m.see.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
+        <div><span class="pw-week-label">What it does</span><p>${esc(m.does)}</p></div>
+        <div><span class="pw-week-label">Fix</span><p>${esc(m.fix)}</p></div>`;
+    };
+    box.querySelectorAll("[data-mode]").forEach((b) => b.addEventListener("click", () => show(b.dataset.mode)));
+    show("normal");
+  }
+
+  function timingWidgetHtml(timing) {
+    if (!timing) return "";
+    return `
+      <div class="iw" data-iabp-timing>
+        <div class="iw-head"><span class="pw-week-label">Timing on 1:2</span><p>${esc(timing.intro)}</p></div>
+        <div class="iw-modes">${timing.modes.map((m) => `<button type="button" data-mode="${esc(m.id)}">${esc(m.label)}</button>`).join("")}</div>
+        <div class="iw-fig"></div>
+        <div class="iw-key"><span class="iw-dot infl"></span>inflation <span class="iw-dot defl"></span>deflation</div>
+        <div class="iw-info"></div>
+        <p class="pw-side-note">${esc(timing.source)}</p>
+      </div>`;
+  }
+
+  function renderSkill(pathway, track) {
+    const nsBox = (track.neverSkip || []).length ? `
+      <div class="pw-neverskip">
+        <span class="pw-week-label">Never skip</span>
+        <ul>${track.neverSkip.map((n) => {
+          const c = CONCEPTS.get(n.concept);
+          return `<li><strong>${esc(n.item)}</strong>${c ? ` <a href="#/pathway/${esc(pathway.id)}/${esc(track.id)}" data-jump="sk-${esc(c.id)}">${esc(c.title)}</a>` : ""}</li>`;
+        }).join("")}</ul>
+      </div>` : "";
+
+    const stageBox = (bx) => bx ? `
+      <div class="pw-neverskip pw-box-policy">
+        <span class="pw-week-label">${esc(bx.title)}</span>
+        <ul>${bx.items.map((i) => `<li><strong>${esc(i.item)}</strong></li>`).join("")}</ul>
+        ${bx.note ? `<p class="pw-side-note">${esc(bx.note)}</p>` : ""}
+      </div>` : "";
+
+    const stages = (pathway.stages || []).map((st, i) => `
+      <section class="sk-stage" id="sk-stage-${esc(st.id)}">
+        <div class="pw-week-num"><span>Stage</span><strong>${i + 1}</strong><em class="pw-phase-tag sk-tag-${esc(st.id)}">${esc(st.label)}</em></div>
+        <div class="pw-week-body">
+          <dl class="sk-counts">
+            <div><dt>Counts when</dt><dd>${esc(st.counts)}</dd></div>
+            <div><dt>Where</dt><dd>${esc(st.where)}</dd></div>
+          </dl>
+          ${st.widget === "waveform" ? timingWidgetHtml(pathway.timing) : ""}
+          ${st.watchFor ? `<div class="pw-neverskip pw-box-draft"><span class="pw-week-label">${esc(st.watchFor.title)}</span><ul>${st.watchFor.items.map((x) => `<li><strong>${esc(x)}</strong></li>`).join("")}</ul></div>` : ""}
+          ${stageBox(st.box)}
+          ${(st.concepts || []).map((id) => {
+            const c = CONCEPTS.get(id);
+            return c ? `<div id="sk-${esc(c.id)}" class="sk-anchor">${renderConceptBlock(c, track, pathway)}</div>` : "";
+          }).join("")}
+        </div>
+      </section>`).join("");
+
+    appEl.innerHTML = `
+      <a class="back-to-library" href="#/pathways">&larr; All pathways</a>
+      <nav class="crumb-bar">
+        <a href="#/">Library</a><span class="crumb-sep">›</span>
+        <a href="#/pathways">Pathways</a><span class="crumb-sep">›</span>
+        <span class="crumb-current">${esc(pathway.title)} · ${esc(track.label)}</span>
+      </nav>
+      <header class="pw-head">
+        <div>
+          <span class="pw-eyebrow">${esc(pathway.audience)} · ${esc(pathway.unit)}</span>
+          <h1 class="pw-title">${esc(pathway.longTitle || pathway.title)}</h1>
+          <div class="pw-tracks">${pathway.tracks.map((t) => `<a href="${trackLink(pathway, t)}" class="${t.id === track.id ? "on" : ""}">${esc(t.label)}</a>`).join("")}</div>
+          <p class="rc-lede" style="margin-top:12px">${esc(pathway.intro)}</p>
+        </div>
+        <dl class="pw-facts">
+          <div><dt>Benner level</dt><dd>${esc(track.benner)}</dd></div>
+          <div><dt>Focus</dt><dd>${esc(track.focus)}</dd></div>
+          <div><dt>Policy</dt><dd>${esc(pathway.policy)}</dd></div>
+        </dl>
+      </header>
+      ${pathway.status === "draft" ? `<div class="pw-draft"><strong>Draft.</strong> ${esc(pathway.draftNote)}</div>` : ""}
+
+      <div class="pw-section-label">Stages ${pathway.refresh ? `<a class="pw-label-link" href="#/refresh/${esc(pathway.id)}">Before your next balloon →</a>` : ""}</div>
+      <div class="sk-spine">${pathway.stages.map((st, i) => `<a href="#/pathway/${esc(pathway.id)}/${esc(track.id)}" data-jump="sk-stage-${esc(st.id)}" class="sk-step sk-tag-${esc(st.id)}"><span>${i + 1}</span>${esc(st.label)}</a>`).join("")}</div>
+
+      <div class="pw-layout">
+        <div class="pw-weeks">${nsBox}${stages}</div>
+        <aside class="pw-side">
+          <div class="pw-sidebox"><h3>How to use this page</h3><ul>${(track.principles || pathway.principles || []).map((p) => `<li>${esc(p)}</li>`).join("")}</ul></div>
+          ${pathway.evidenceNote ? `<div class="pw-sidebox"><h3>Context</h3><p class="pw-side-note" style="margin-top:0">${esc(pathway.evidenceNote)}</p></div>` : ""}
+          <div class="pw-sidebox"><h3>Sources</h3><ol class="rc-refs">${(pathway.references || []).map((r) => `<li>${esc(r)}</li>`).join("")}</ol></div>
+        </aside>
+      </div>`;
+
+    appEl.querySelectorAll("[data-jump]").forEach((a) => a.addEventListener("click", (e) => {
+      e.preventDefault();
+      const el = document.getElementById(a.dataset.jump);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }));
+    mountTimingWidget(appEl, pathway.timing);
+    window.scrollTo(0, 0);
+  }
+
+  function renderRefresh(pathway) {
+    appEl.innerHTML = `
+      <a class="back-to-library" href="${trackLink(pathway, pathway.tracks[0])}">&larr; ${esc(pathway.title)} pathway</a>
+      <div class="pw-index">
+        <span class="pw-eyebrow">Just in time · ${esc(pathway.title)}</span>
+        <h1 class="pw-title">Before your next balloon</h1>
+        <p class="pw-lede">Five minutes before you take a balloon patient. ${esc(pathway.policy.split(",")[0])} is the source.</p>
+        <div class="jt-grid">${(pathway.refreshItems || []).map((r, i) => `
+          <div class="jt-item"><span class="rc-num">${i + 1}</span><div><h3>${esc(r.title)}</h3><p>${esc(r.text)}</p></div></div>`).join("")}</div>
+        ${timingWidgetHtml(pathway.timing)}
+      </div>`;
+    mountTimingWidget(appEl, pathway.timing);
+    window.scrollTo(0, 0);
   }
 
   function renderRecovery() {
@@ -838,6 +1026,12 @@
     const { path, params } = parseHash();
     const cardMatch = path.match(/^\/card\/([^/]+)(?:\/section\/([^/]+))?$/);
 
+    const rfMatch = path.match(/^\/refresh\/([^/]+)$/);
+    if (rfMatch) {
+      const p = getPathway(rfMatch[1]);
+      if (p && p.refresh) { renderRefresh(p); ping({ page: "refresh", pathway: p.id }); return; }
+    }
+
     if (path === "/recovery") {
       renderRecovery();
       ping({ page: "recovery" });
@@ -863,7 +1057,10 @@
       }
       const unitN = pwMatch[3] ? parseInt(pwMatch[3], 10) : null;
       const track = pathway && (getTrack(pathway, trackId) || (!trackId && pathway.tracks && pathway.tracks[0]));
-      if (pathway && track) {
+      if (pathway && track && pathway.type === "skill") {
+        renderSkill(pathway, track);
+        ping({ page: "pathway", pathway: pathway.id, track: track.id });
+      } else if (pathway && track) {
         renderPathway(pathway, track, unitN);
         ping({ page: "pathway", pathway: pathway.id, track: track.id, unit: unitN });
       } else {

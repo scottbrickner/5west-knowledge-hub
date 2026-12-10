@@ -602,6 +602,287 @@
             }
           ]
         }
+      ],
+      "type": "orientation"
+    },
+    {
+      "id": "iabp",
+      "type": "skill",
+      "layout": "stages",
+      "title": "IABP",
+      "longTitle": "Intra-aortic balloon pump (Cardiosave, fiber-optic)",
+      "unit": "5 West CTICU",
+      "audience": "Skill pathway",
+      "status": "draft",
+      "draftNote": "Draft. Grounded in SCU 10-208 and Appendices A–D; Lippincott content is labeled where Keck policy is silent. The validation watch-for list is pending manager sign-off.",
+      "policy": "SCU 10-208, Intra-Aortic Balloon Pump, with Appendix A (Cardiosave quick reference), B (manual inflation), C (full operating instructions) and D (timing errors)",
+      "intro": "IABP is a post-release skill: nobody starts it during orientation. Only competency-validated RNs run the pump. Nurses don't insert or remove the catheter.",
+      "principles": [
+        "Stages, not dates. Move on when the stage's evidence is there, whenever the next balloon shows up.",
+        "Sim or the trainer console counts for See and Assist. Buddy onto the next live case when you can.",
+        "Validation and revalidation are a return demo on a console, live or in trainer mode, never a click-through.",
+        "Validation dates live in HealthStream. Revalidate every 2 years."
+      ],
+      "refresh": true,
+      "stages": [
+        {
+          "id": "learn",
+          "label": "Learn",
+          "counts": "IABP training program completed.",
+          "where": "Getinge class or clinical specialist, plus the unit class or skills lab.",
+          "concepts": [
+            "iabp_counterpulsation",
+            "iabp_trigger",
+            "iabp_fiberoptic"
+          ],
+          "widget": "waveform"
+        },
+        {
+          "id": "see",
+          "label": "See",
+          "counts": "Watched a validated RN care for a balloon patient through a full check: timing, documentation, limb and site.",
+          "where": "Live case, or the trainer console.",
+          "concepts": [
+            "iabp_limb_site",
+            "iabp_axillary",
+            "iabp_documentation"
+          ]
+        },
+        {
+          "id": "assist",
+          "label": "Assist",
+          "counts": "Did the hourly checks and charting with a validated RN beside them.",
+          "where": "Live case, or sim for alarms and weaning.",
+          "concepts": [
+            "iabp_alarms",
+            "iabp_weaning"
+          ],
+          "box": {
+            "title": "Weaning readiness: Lippincott criteria, not Keck policy",
+            "style": "policy",
+            "items": [
+              {
+                "item": "MAP above 70 on no or minimal pressors"
+              },
+              {
+                "item": "CI above 2.4"
+              },
+              {
+                "item": "PAOP below 18"
+              },
+              {
+                "item": "SvO₂ 60–80%"
+              },
+              {
+                "item": "Urine output above 0.5 mL/kg/h"
+              },
+              {
+                "item": "HR below 110, no unstable arrhythmia"
+              }
+            ],
+            "note": "From the Lippincott IAB management procedure. SCU 10-208 lists no readiness criteria: weaning is per provider order.",
+            "concept": null
+          }
+        },
+        {
+          "id": "do",
+          "label": "Do with a preceptor",
+          "counts": "One 12-hour shift with an IABP-certified RN, with satisfactory performance (SCU 10-208).",
+          "where": "Live case.",
+          "concepts": [
+            "iabp_blood",
+            "iabp_pump_failure",
+            "iabp_arrest",
+            "iabp_removal"
+          ],
+          "watchFor": {
+            "title": "Satisfactory means (draft, pending manager sign-off)",
+            "items": [
+              "Hourly timing check on 1:2, with errors named if present",
+              "Hourly documentation complete: augmentation ratio, ADP, assisted and unassisted pressures, unloading",
+              "Hourly limb and site checks, leg position kept",
+              "Alarms and emergencies (pump failure, blood in the tubing, arrest) talked or simmed through if the shift didn't produce them"
+            ]
+          }
+        },
+        {
+          "id": "validated",
+          "label": "Validated",
+          "counts": "Training program plus the satisfactory shift. Recorded in HealthStream.",
+          "where": "Revalidate every 2 years with a return demo on a console.",
+          "concepts": []
+        }
+      ],
+      "tracks": [
+        {
+          "id": "new",
+          "label": "New to IABP",
+          "longLabel": "New to IABP",
+          "benner": "Novice on IABP (competent ICU nurse, past orientation)",
+          "focus": "Full depth: counterpulsation, timing, the Cardiosave console and SCU 10-208.",
+          "depthLabel": "Enough for new to IABP",
+          "neverSkip": [
+            {
+              "item": "Fiber-optic: don't level or zero the central lumen (patency only, unless the fiber-optic fails)",
+              "concept": "iabp_fiberoptic"
+            },
+            {
+              "item": "No blood draws from the inner lumen without an emergency provider order",
+              "concept": "iabp_fiberoptic"
+            },
+            {
+              "item": "A still balloon clots: never idle more than 30 minutes",
+              "concept": "iabp_pump_failure"
+            },
+            {
+              "item": "Never hand-inflate a balloon you suspect is leaking",
+              "concept": "iabp_blood"
+            },
+            {
+              "item": "Leg straight, head of bed 30° or lower, foot always visible",
+              "concept": "iabp_limb_site"
+            },
+            {
+              "item": "Site, limb and timing checks every hour",
+              "concept": "iabp_limb_site"
+            }
+          ]
+        },
+        {
+          "id": "exp",
+          "label": "Ran IABPs elsewhere",
+          "longLabel": "Ran IABPs elsewhere",
+          "benner": "Competent or proficient on IABP, new to Keck's console and policy",
+          "focus": "Confirm, don't teach: Cardiosave and the fiber-optic catheter, Keck policy, and what other units do differently.",
+          "depthLabel": "Confirm for experienced",
+          "neverSkip": [
+            {
+              "item": "Fiber-optic: don't level or zero the central lumen (patency only, unless the fiber-optic fails)",
+              "concept": "iabp_fiberoptic"
+            },
+            {
+              "item": "No blood draws from the inner lumen without an emergency provider order",
+              "concept": "iabp_fiberoptic"
+            },
+            {
+              "item": "A still balloon clots: never idle more than 30 minutes",
+              "concept": "iabp_pump_failure"
+            },
+            {
+              "item": "Never hand-inflate a balloon you suspect is leaking",
+              "concept": "iabp_blood"
+            },
+            {
+              "item": "Leg straight, head of bed 30° or lower, foot always visible",
+              "concept": "iabp_limb_site"
+            },
+            {
+              "item": "Site, limb and timing checks every hour",
+              "concept": "iabp_limb_site"
+            }
+          ]
+        }
+      ],
+      "references": [
+        "Keck Medicine of USC. SCU 10-208 Intra-Aortic Balloon Pump, with Appendices A–D. (Internal policy; open via PolicyStat/SharePoint.)",
+        "Lippincott Procedures. Intra-aortic balloon management; Intra-aortic balloon insertion, assisting; Intra-aortic balloon, fiber-optic, insertion, assisting. Revised/reviewed November 2026.",
+        "Hanlon-Pena PM, Quaal SJ. Intra-aortic balloon pump timing: review of evidence supporting current practice. Am J Crit Care. 2011;20(4):323-334. doi:10.4037/ajcc2011542",
+        "Thiele H, et al. Intraaortic balloon pump in cardiogenic shock complicating acute myocardial infarction: long-term 6-year outcome of the randomized IABP-SHOCK II trial. Circulation. 2019;139(3):395-403. doi:10.1161/CIRCULATIONAHA.118.038201",
+        "Murks C, Juricek C. Balloon pumps inserted via the subclavian artery: bridging the way to heart transplant. AACN Adv Crit Care. 2016;27(3):301-315. doi:10.4037/aacnacc2016355"
+      ],
+      "evidenceNote": "Why balloons are rarer now: IABP-SHOCK II found no mortality benefit from routine IABP in AMI cardiogenic shock with early revascularization. Axillary care here follows SCU 10-208; the literature is thin.",
+      "timing": {
+        "intro": "Check timing on 1:2, so an assisted beat sits next to an unassisted one. Click through each error.",
+        "modes": [
+          {
+            "id": "normal",
+            "label": "Normal",
+            "see": [
+              "Inflation at the dicrotic notch: a sharp V",
+              "Augmented diastole usually higher than systole",
+              "Assisted end-diastolic pressure lower than unassisted",
+              "Assisted systole lower than unassisted"
+            ],
+            "does": "Coronary perfusion up on inflation; afterload and workload down on deflation.",
+            "fix": "Nothing. Document it."
+          },
+          {
+            "id": "early-inflation",
+            "label": "Early inflation",
+            "see": [
+              "Inflation before the dicrotic notch",
+              "Augmentation runs into systole; the notch disappears"
+            ],
+            "does": "The aortic valve can close early: LVEDV/LVEDP/PCWP may rise, afterload and wall stress go up, aortic regurgitation, more MVO₂ demand.",
+            "fix": "Move inflation later (Semi-Auto). Timing errors are rare on Cardiosave Auto: check the trigger and signal first."
+          },
+          {
+            "id": "late-inflation",
+            "label": "Late inflation",
+            "see": [
+              "The notch shows before inflation starts: a W shape, no sharp V",
+              "Lower augmentation"
+            ],
+            "does": "Less coronary perfusion than the balloon could give.",
+            "fix": "Move inflation earlier (Semi-Auto)."
+          },
+          {
+            "id": "early-deflation",
+            "label": "Early deflation",
+            "see": [
+              "Sharp drop right after augmentation, then a flat stretch: a U shape",
+              "Assisted end-diastolic pressure equal to or lower than unassisted",
+              "Assisted systole may rise"
+            ],
+            "does": "Less coronary perfusion, little afterload reduction, possible retrograde coronary and carotid flow (angina).",
+            "fix": "Move deflation later (Semi-Auto)."
+          },
+          {
+            "id": "late-deflation",
+            "label": "Late deflation",
+            "see": [
+              "No dip before systole; assisted end-diastolic pressure equal to or higher than unassisted",
+              "Assisted systole rises slowly; augmentation looks widened"
+            ],
+            "does": "The ventricle ejects against an inflated balloon: afterload reduction is gone and MVO₂ goes up. This is the dangerous one.",
+            "fix": "Move deflation earlier (Semi-Auto)."
+          }
+        ],
+        "source": "Waveform drawn for teaching, not to scale. Descriptions follow SCU 10-208 Appendix D and Hanlon-Pena & Quaal 2011."
+      },
+      "refreshItems": [
+        {
+          "title": "Timing on 1:2",
+          "text": "Sharp V at the notch, augmentation above systole, assisted EDP and assisted systole both lower. Late deflation is the one that hurts."
+        },
+        {
+          "title": "Trigger order",
+          "text": "ECG first, even when paced. Pressure if ECG fails. Pacer trigger only if 100% paced (Semi-Auto). Internal only if pressure doesn't work."
+        },
+        {
+          "title": "Fiber-optic",
+          "text": "Self-calibrates at start, every 2 hours and with big changes. Don't level or zero the central lumen; never draw from it without an emergency order."
+        },
+        {
+          "title": "Pump fails",
+          "text": "30-minute clock. Get another console; meanwhile hand-inflate every 5 minutes per Appendix B, unless you suspect a leak."
+        },
+        {
+          "title": "Blood in the tubing",
+          "text": "May look brown or flaky. Standby, don't hand-inflate, call the provider, prepare for removal within 30 minutes. Save the balloon; notify Risk Management."
+        },
+        {
+          "title": "Arrest",
+          "text": "Defibrillate with the balloon pumping. During compressions the pump moves to pressure trigger; internal only if pressure fails."
+        },
+        {
+          "title": "Every hour",
+          "text": "Timing, ADP, assisted and unassisted pressures, unloading, limb and site. Leg straight, head of bed 30° or lower."
+        },
+        {
+          "title": "Stuck on an alarm",
+          "text": "Appendix A and C troubleshooting. Getinge support: 1-888-943-8872 (listed in SCU 10-208)."
+        }
       ]
     }
   ]
