@@ -501,7 +501,7 @@
           const shelf = (list) => list.map((p) => `
           <section class="pw-index-block">
             <h2>${esc(p.title)} <span class="pw-unit">${esc(p.longTitle || p.unit || "")}</span></h2>
-            ${p.status === "draft" ? `<span class="pw-flag">Draft</span>` : ""}
+            ${p.status === "draft" ? `<span class="pw-flag">Draft</span>` : ""}${p.goLive === false ? ` <span class="pw-flag pw-flag-ready">Readiness · not live on 5 West</span>` : ""}
             ${p.id === "ct" && RECOVERY ? `<a class="pw-index-recovery" href="#/recovery"><strong>${esc(RECOVERY.title)}</strong><span>The 5 West standard: primary RN and second nurse, what counts, the emergency walkthrough</span></a>` : ""}
             ${p.refresh ? `<a class="pw-index-recovery" href="#/refresh/${esc(p.id)}"><strong>${esc(refreshTitle(p))}</strong><span>${esc(p.refreshBlurb || "5-minute refresh")}</span></a>` : ""}
             <div class="pw-index-tracks">
@@ -837,7 +837,100 @@
     if (name === "crrtcalc" && get("crrtcalc")) return crrtCalcHtml(get("crrtcalc"));
     if (name === "circuit" && get("circuit")) return circuitHtml(get("circuit"));
     if (name === "box" && get("doseBox")) return boxHtml(get("doseBox"));
+    if (name === "positions" && get("positions")) return positionsHtml(get("positions"));
+    if (name === "purgedrill" && get("purgeDrill")) return purgeDrillHtml(get("purgeDrill"));
+    if (name === "devstrip" && get("devStrip")) return devStripHtml(get("devStrip"));
     return "";
+  }
+
+  // ---------- Impella: stylized position patterns ----------
+  function impTrace(kind, W, H) {
+    const pts = [];
+    const beats = 3, per = W / beats;
+    for (let x = 0; x <= W; x += 2) {
+      const ph = (x % per) / per; // 0..1 within beat
+      let v;
+      const sys = ph < 0.35 ? Math.sin(Math.PI * ph / 0.35) : 0; // systolic hump
+      if (kind === "aortic") v = 0.45 + 0.45 * sys - (ph > 0.35 ? 0.12 * (ph - 0.35) : 0) + (ph > 0.36 && ph < 0.42 ? -0.05 : 0);
+      else if (kind === "ventricular") v = 0.05 + 0.85 * sys;
+      else if (kind === "extrapeak") v = 0.45 + 0.4 * sys + (ph > 0.06 && ph < 0.14 ? 0.18 * Math.sin(Math.PI * (ph - 0.06) / 0.08) : 0) - (ph > 0.35 ? 0.12 * (ph - 0.35) : 0);
+      else if (kind === "damped") v = 0.5 + 0.1 * sys;
+      else if (kind === "pulsatile") v = 0.4 + 0.35 * sys;
+      else if (kind === "flat") v = 0.55 + 0.015 * Math.sin(x / 3);
+      else if (kind === "lowpuls") v = 0.5 + 0.08 * sys;
+      pts.push(`${x},${(H - 4 - v * (H - 8)).toFixed(1)}`);
+    }
+    return pts.join(" ");
+  }
+  function positionsHtml(c) {
+    const W = 240, H = 64;
+    return `
+      <div class="iw ip">
+        <div class="iw-head"><span class="pw-week-label">${esc(c.title)}</span><p>${esc(c.intro)}</p></div>
+        <div class="ip-grid">${c.patterns.map((p) => `
+          <div class="ip-card ${p.ok ? "ok" : ""}">
+            <h4>${esc(p.label)}</h4>
+            <div class="ip-pair">
+              <div><span>Placement signal</span><svg viewBox="0 0 ${W} ${H}" class="ip-svg"><polyline points="${impTrace(p.placement, W, H)}" class="ip-l ip-ps"/></svg></div>
+              <div><span>Motor current</span><svg viewBox="0 0 ${W} ${H}" class="ip-svg"><polyline points="${impTrace(p.motor, W, H)}" class="ip-l ip-mc"/></svg></div>
+            </div>
+            <p>${esc(p.text)}</p>
+            ${p.act ? `<p class="ip-act"><strong>Do:</strong> ${esc(p.act)}</p>` : ""}
+          </div>`).join("")}</div>
+        <p class="ip-label">Illustration, not a console capture.</p>
+        <p class="pw-side-note">${esc(c.source)}</p>
+      </div>`;
+  }
+
+  // ---------- Impella: 90-second purge change drill ----------
+  function purgeDrillHtml(d) {
+    return `<div class="iw pd" data-purgedrill="${esc(JSON.stringify(d))}">
+      <div class="iw-head"><span class="pw-week-label">${esc(d.title)}</span><p>${esc(d.intro)}</p></div>
+      <div class="pd-top"><div class="pd-clock" aria-live="polite">90</div><div class="pd-status">Clock starts when you disconnect the luer.</div><button type="button" class="pd-reset">Start over</button></div>
+      <div class="pd-cols"><div><h4>Steps (shuffled)</h4><div class="pd-pool"></div></div><div><h4>Your order</h4><ol class="pd-done"></ol></div></div>
+      <div class="pd-fb" aria-live="polite"></div>
+      <p class="pw-side-note">${esc(d.source)}</p></div>`;
+  }
+  function mountPurgeDrill(root) {
+    root.querySelectorAll("[data-purgedrill]").forEach((box) => {
+      let d; try { d = JSON.parse(box.dataset.purgedrill); } catch (e) { return; }
+      const pool = box.querySelector(".pd-pool"), done = box.querySelector(".pd-done"), fb = box.querySelector(".pd-fb"), clock = box.querySelector(".pd-clock"), status = box.querySelector(".pd-status");
+      let next = 0, timer = null, t0 = 0, misses = 0;
+      const stop = () => { if (timer) { clearInterval(timer); timer = null; } };
+      const reset = () => {
+        stop(); next = 0; misses = 0; done.innerHTML = ""; fb.textContent = ""; clock.textContent = "90"; clock.className = "pd-clock";
+        status.textContent = "Clock starts when you disconnect the luer.";
+        const order = d.steps.map((s, i) => i).sort(() => Math.random() - 0.5);
+        pool.innerHTML = order.map((i) => `<button type="button" data-i="${i}">${esc(d.steps[i].text)}</button>`).join("");
+        pool.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => pick(Number(b.dataset.i), b)));
+      };
+      const left = () => 90 - (Date.now() - t0) / 1000;
+      const pick = (i, btn) => {
+        if (i !== next) { misses++; fb.innerHTML = `<strong>Not yet.</strong> ${esc(d.steps[next].hint || "Think about what the controller asks for next.")}`; btn.classList.add("pd-miss"); setTimeout(() => btn.classList.remove("pd-miss"), 600); return; }
+        fb.textContent = "";
+        btn.remove();
+        const li = document.createElement("li"); li.textContent = d.steps[i].text; done.appendChild(li);
+        if (d.steps[i].startsClock) {
+          t0 = Date.now(); status.textContent = "Luer disconnected: the 90 seconds are running.";
+          timer = setInterval(() => { const l = left(); clock.textContent = Math.max(0, Math.ceil(l)); if (l <= 15) clock.classList.add("warn"); if (l <= 0) { clock.classList.add("over"); stop(); fb.innerHTML = "<strong>Over 90 seconds.</strong> VAD-208: the catheter may be damaged past 90 seconds from luer disconnect. Start over and move faster."; } }, 200);
+        }
+        if (d.steps[i].stopsClock && timer) { const used = Math.round(90 - left()); stop(); status.textContent = `Luer reconnected at ${used} seconds.`; }
+        next++;
+        if (next === d.steps.length) {
+          stop();
+          fb.innerHTML = clock.classList.contains("over") ? "Order right, clock blown. Run it again." : `<strong>Done in order${misses ? ` with ${misses} wrong pick${misses > 1 ? "s" : ""}` : " with no wrong picks"}.</strong> The console demo is where the 90 seconds really count.`;
+        }
+      };
+      box.querySelector(".pd-reset").addEventListener("click", reset);
+      reset();
+    });
+  }
+
+  function devStripHtml(ds) {
+    return `<div class="iw dv"><div class="iw-head"><span class="pw-week-label">${esc(ds.title)}</span></div>
+      <div class="dv-wrap"><table class="dv-t"><thead><tr><th></th>${ds.devices.map((d) => `<th>${esc(d.name)}</th>`).join("")}</tr></thead>
+      <tbody>${ds.rows.map((r) => `<tr><th scope="row">${esc(r.label)}</th>${r.values.map((v) => `<td>${esc(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+      <p class="pw-side-note">${esc(ds.source)}</p></div>`;
   }
 
   function boxHtml(bx) {
@@ -1065,12 +1158,16 @@
   }
 
   function renderSkill(pathway, track, atId) {
+    const allStages = track.stages || pathway.stages || [];
+    const locked = pathway.goLive === false;
+    const visibleStages = locked ? allStages.slice(0, 1) : allStages;
+    const visibleConcepts = new Set(visibleStages.flatMap((st) => st.concepts || []));
     const nsBox = (track.neverSkip || []).length ? `
       <div class="pw-neverskip">
         <span class="pw-week-label">Never skip</span>
         <ul>${track.neverSkip.map((n) => {
           const c = CONCEPTS.get(n.concept);
-          return `<li><strong>${esc(n.item)}</strong>${c ? ` <a href="#/pathway/${esc(pathway.id)}/${esc(track.id)}" data-jump="sk-${esc(c.id)}">${esc(c.title)}</a>` : ""}</li>`;
+          return `<li><strong>${esc(n.item)}</strong>${c && visibleConcepts.has(c.id) ? ` <a href="#/pathway/${esc(pathway.id)}/${esc(track.id)}" data-jump="sk-${esc(c.id)}">${esc(c.title)}</a>` : ""}</li>`;
         }).join("")}</ul>
       </div>` : "";
 
@@ -1082,8 +1179,14 @@
         ${bx.link ? `<a class="pw-label-link sk-boxlink" href="${esc(bx.link.href)}">${esc(bx.link.label)}</a>` : ""}
       </div>` : "";
 
-    const stageList = track.stages || pathway.stages || [];
-    const stages = stageList.map((st, i) => `
+    const stageList = allStages;
+    const lockBar = locked && allStages.length > 1 ? `
+      <section class="sk-stage sk-locked" id="sk-stage-locked">
+        <div class="pw-week-num"><span>Stages</span><strong>2–${allStages.length}</strong><em class="pw-phase-tag">Locked</em></div>
+        <div class="pw-week-body"><div class="pw-held"><strong>Unlocks when 5 West goes live.</strong> ${esc(pathway.goLiveNote || "")}</div>
+        <ul class="sk-locklist">${allStages.slice(1).map((st) => `<li><strong>${esc(st.label)}:</strong> ${esc(st.counts)}</li>`).join("")}</ul></div>
+      </section>` : "";
+    const stages = visibleStages.map((st, i) => `
       <section class="sk-stage" id="sk-stage-${esc(st.id)}">
         <div class="pw-week-num"><span>Stage</span><strong>${i + 1}</strong><em class="pw-phase-tag sk-tag-${esc(st.id)}">${esc(st.label)}</em></div>
         <div class="pw-week-body">
@@ -1099,7 +1202,7 @@
             return c ? `<div id="sk-${esc(c.id)}" class="sk-anchor">${renderConceptBlock(c, track, pathway)}</div>` : "";
           }).join("")}
         </div>
-      </section>`).join("");
+      </section>`).join("") + lockBar;
 
     appEl.innerHTML = `
       <a class="back-to-library" href="#/pathways">&larr; All pathways</a>
@@ -1119,12 +1222,13 @@
           <div><dt>Benner level</dt><dd>${esc(track.benner)}</dd></div>
           <div><dt>Focus</dt><dd>${esc(track.focus)}</dd></div>
           <div><dt>Policy</dt><dd>${esc(pathway.policy)}</dd></div>
+          ${pathway.prereq ? `<div><dt>Prerequisite</dt><dd><a href="${esc(pathway.prereq.href)}">${esc(pathway.prereq.label)}</a></dd></div>` : ""}
         </dl>
       </header>
       ${pathway.status === "draft" ? `<div class="pw-draft"><strong>Draft.</strong> ${esc(pathway.draftNote)}</div>` : ""}
 
       <div class="pw-section-label">Stages ${pathway.refresh ? `<a class="pw-label-link" href="#/refresh/${esc(pathway.id)}">${esc(refreshTitle(pathway))} →</a>` : ""}</div>
-      <div class="sk-spine" style="--n:${stageList.length}">${stageList.map((st, i) => `<a href="#/pathway/${esc(pathway.id)}/${esc(track.id)}" data-jump="sk-stage-${esc(st.id)}" class="sk-step sk-tag-${esc(st.id)}"><span>${i + 1}</span>${esc(st.label)}</a>`).join("")}</div>
+      <div class="sk-spine" style="--n:${stageList.length}">${stageList.map((st, i) => `<a href="#/pathway/${esc(pathway.id)}/${esc(track.id)}" data-jump="${locked && i > 0 ? "sk-stage-locked" : `sk-stage-${esc(st.id)}`}" class="sk-step sk-tag-${esc(st.id)} ${locked && i > 0 ? "sk-step-locked" : ""}"><span>${i + 1}</span>${esc(st.label)}${locked && i > 0 ? " · locked" : ""}</a>`).join("")}</div>
 
       <div class="pw-layout">
         <div class="pw-weeks">${nsBox}${stages}</div>
@@ -1144,6 +1248,7 @@
     mountFemoStop(appEl);
     mountCrrtCalc(appEl);
     mountCircuit(appEl);
+    mountPurgeDrill(appEl);
     const target = atId && document.getElementById(`sk-${atId}`);
     if (target) setTimeout(() => target.scrollIntoView({ block: "start" }), 0);
     else window.scrollTo(0, 0);
@@ -1174,6 +1279,7 @@
     mountFemoStop(appEl);
     mountCrrtCalc(appEl);
     mountCircuit(appEl);
+    mountPurgeDrill(appEl);
     window.scrollTo(0, 0);
   }
 

@@ -928,6 +928,167 @@
       },
       "cue": "Where does the plasmapheresis fluid balance go?",
       "unverified": []
+    },
+    {
+      "id": "imp_device",
+      "pathway": "impella",
+      "title": "What the pump does and how it starts",
+      "slug": null,
+      "slugNote": "Policy: VAD-208",
+      "why": "You can't read the console without knowing what it's moving and from where.",
+      "ask": "Which of the three devices is this, and where are its inlet and outlet?",
+      "listenFor": "CP and 5.5: left ventricle to ascending aorta; RP Flex: IVC to PA. P-levels set flow; the highest is P-9. Start with Flow Control ON (not AUTO unless directed), 1.0 L/min, then up to the ordered P-level. A validated RN may change the P-level unless ordered otherwise, and notifies the provider of every change.",
+      "depth": {
+        "new": "Names the device, the route and what a P-level change requires.",
+        "exp": "Confirm Keck's ON-not-AUTO start and the notify-every-change rule."
+      },
+      "cue": "What happens to flow across the aortic valve if a CP runs too low?",
+      "unverified": [
+        "Lippincott: retrograde flow across the aortic valve if a CP runs below 0.5 L/min; RP Flex at P0 (or possibly P1). Not in VAD-208."
+      ]
+    },
+    {
+      "id": "imp_purge",
+      "pathway": "impella",
+      "title": "The purge",
+      "slug": null,
+      "slugNote": "Policy: VAD-208",
+      "why": "The purge keeps blood out of the motor. Get it wrong and the pump fails.",
+      "ask": "Walk me through a purge bag change.",
+      "listenFor": "Keck standard: D5W 1000 mL with 25 mEq bicarbonate unless ordered. Never saline. Bag every 24 h, cassette every 5 days. Cassette or bag change finished within 90 seconds of disconnecting the luer. Don't clamp the purge line on a bag change. No alcohol on the clear sidearm. Purge pressure 300–1100 mmHg, flow 2–30 mL/h, kept by the AIC. Chart the purge rate under IV drips.",
+      "depth": {
+        "new": "Runs the drill on this page in order inside the clock.",
+        "exp": "Confirm bicarbonate and 90 seconds; both may differ from their last hospital."
+      },
+      "cue": "Why does Keck give you 90 seconds and Lippincott 2 minutes, and which do you follow?",
+      "unverified": [
+        "Abiomed and Lippincott default to a heparin purge (25 or 50 units/mL in D5W); with heparin purge, the purge heparin counts in the patient's total hourly heparin. Keck's standard is bicarbonate unless ordered.",
+        "Lippincott alarm steps (purge pressure low or high, purge system open, air in purge) are labeled Lippincott; use the IFU and on-screen guidance."
+      ]
+    },
+    {
+      "id": "imp_position",
+      "pathway": "impella",
+      "title": "Position: placement signal, motor current, cm mark",
+      "slug": null,
+      "slugNote": "Policy: VAD-208",
+      "why": "A migrated pump looks fine on the monitor until it doesn't.",
+      "ask": "Show me how you'd know this pump has moved.",
+      "listenFor": "Placement screen up. Placement signal should be aortic; motor current should always be pulsatile (flat: notify). cm mark on the shaft: document, and check before and after any turn, move, travel or alarm; any change, notify now. Repositioning unit locked. Repositioning at P-2. Placement signal is never used as an invasive BP.",
+      "depth": {
+        "new": "Names the four patterns on this page.",
+        "exp": "Confirm the cm-mark triggers and P-2 rule."
+      },
+      "cue": "The motor current just went flat after a turn. First three moves?",
+      "unverified": []
+    },
+    {
+      "id": "imp_hourly",
+      "pathway": "impella",
+      "title": "The hourly picture",
+      "slug": null,
+      "slugNote": "Policy: VAD-208",
+      "why": "Hourly is how the next nurse sees a trend instead of a snapshot.",
+      "ask": "What goes in your hourly Impella check?",
+      "listenFor": "Vital signs and hemodynamics. P-level and flow. Pump position (OK, Wrong, Unknown, Aorta, Ventricle). Placement signal, motor current, LVEDP. Purge pressure and purge flow. Catheter type once a shift. Transparent dressing every 7 days, gauze every 48 h.",
+      "depth": {
+        "new": "Names every hourly field.",
+        "exp": "Confirm Keck's fields and dressing intervals."
+      },
+      "cue": "Which hourly number would you call about first?",
+      "unverified": []
+    },
+    {
+      "id": "imp_limb",
+      "pathway": "impella",
+      "title": "Leg, arm and urine",
+      "slug": null,
+      "slugNote": "Policy: VAD-208",
+      "why": "The catheter sits in a big artery; the limb and the kidneys tell you first.",
+      "ask": "Femoral CP. What's different about how you position and dress this leg?",
+      "listenFor": "Never tape the catheter flush to the leg (arterial bleeding risk); support it at its natural 45° on gauze. Leg straight, HOB 30° or lower, logroll q2h, immobilize per order if needed. Femoral checks: q15 ×4, q30 ×2, q1h ×48 h. Axillary: q15 ×4, q30 ×2, q1h ×24 h, q2h ×24 h; arm or shoulder pain or a weaker radial pulse, notify and check every 30 minutes. Dark or blood-colored urine: notify (hemolysis).",
+      "depth": {
+        "new": "Explains the 45° rule and the two schedules.",
+        "exp": "Confirm the 45° rule and Keck's schedules."
+      },
+      "cue": "The urine looks like tea. Concentrated, or something else?",
+      "unverified": [
+        "Hemolysis lab thresholds vary across studies; follow orders."
+      ]
+    },
+    {
+      "id": "imp_alarms",
+      "pathway": "impella",
+      "title": "Suction, position and a stopped pump",
+      "slug": null,
+      "slugNote": "Policy: VAD-208",
+      "why": "The alarm tells you what; you have to know why.",
+      "ask": "Repeated suction alarms. What are you thinking and doing?",
+      "listenFor": "Suction: not enough blood reaching the pump (low volume, wrong position, poor right heart). Lower the P-level, assess volume and RV, check position, try to return to the prior level; notify for repeats. Position wrong: imaging confirms (fluoroscopy best). Pump stops (for example motor current above 1000 mA): Flow Control, P-2, wait 1–2 minutes, back up. Software frozen: hold power 30 s (alarm at 15 s); the controller restarts without stopping the catheter.",
+      "depth": {
+        "new": "Works the suction alarm out loud.",
+        "exp": "Confirm Keck's restart and emergency-shutdown steps."
+      },
+      "cue": "Suction keeps firing and the CVP is climbing. Now what?",
+      "unverified": []
+    },
+    {
+      "id": "imp_aic",
+      "pathway": "impella",
+      "title": "The controller, the backup, transport",
+      "slug": null,
+      "slugNote": "Policy: VAD-208",
+      "why": "A dead controller is a dead pump.",
+      "ask": "Where's the backup, and how would you swap to it?",
+      "listenFor": "Backup AIC and purge cassette on the unit, located every shift. AIC plugged into a red outlet always; battery at least 1 hour; a fully drained AIC needs a long charge to restart. Transfer: power up the backup, open both cassette doors, disconnect and immediately reconnect the yellow luer, move cassette and bag, then the white cable; OK within 10 s to restart at the prior P-level (no prompt in 30 s: Flow Control); then change the purge bag. Transport: 100% battery, Heartstart, emergency med box. Never MRI.",
+      "depth": {
+        "new": "Talks through the AIC-to-AIC transfer.",
+        "exp": "Confirm the transfer steps on Keck's console."
+      },
+      "cue": "You're going to CT and the trip might run long. What do you bring?",
+      "unverified": []
+    },
+    {
+      "id": "imp_code",
+      "pathway": "impella",
+      "title": "Codes with an Impella",
+      "slug": null,
+      "slugNote": "Policy: VAD-208",
+      "why": "The instinct to unplug things in a code is wrong here.",
+      "ask": "Your Impella patient goes into VF. What happens to the pump?",
+      "listenFor": "Shocks and compressions aren't contraindicated. Don't unplug or stop support for cardioversion, pacing or defibrillation, and don't change the P-level for shocks. During CPR, lower the P-level per the MCS provider. Afterward, echo or chest x-ray to confirm position.",
+      "depth": {
+        "new": "Knows: don't unplug, don't change for shocks, lower for CPR per MCS.",
+        "exp": "Confirm Keck's no-change-for-shocks rule."
+      },
+      "cue": "Who tells you how far to drop the P-level during compressions?",
+      "unverified": [
+        "Lippincott says to reduce flow during CPR and return it when cardiac function is restored; VAD-208 specifies 'per MCS provider.'"
+      ],
+      "seeAlsoConcepts": [
+        {
+          "pathway": "iabp",
+          "concept": "iabp_arrest"
+        }
+      ]
+    },
+    {
+      "id": "imp_wean",
+      "pathway": "impella",
+      "title": "Weaning",
+      "slug": null,
+      "slugNote": "Policy: VAD-208",
+      "why": "Weaning is provider-directed; your job is to keep the pump safe while it happens.",
+      "ask": "The team wants to wean. What's your floor?",
+      "listenFor": "Per provider. P-2 minimum while the catheter is in the ventricle.",
+      "depth": {
+        "new": "Knows the P-2 floor.",
+        "exp": "Confirm."
+      },
+      "cue": "Why not take it to P-0 while it's still across the valve?",
+      "unverified": [
+        "Lippincott weaning steps (P-level down in steps of two; RP Flex: about 2 L/min, then P1 with ACT at least 250 if flow stays low) are not in VAD-208."
+      ]
     }
   ]
 }

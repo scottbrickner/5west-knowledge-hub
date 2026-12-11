@@ -2255,6 +2255,446 @@
         "KDIGO Clinical Practice Guideline for Acute Kidney Injury (2012): delivered effluent 20–25 mL/kg/h."
       ],
       "evidenceNote": "Filter life without anticoagulation depends on modality (CVVHDF outlasts CVVH in a 2017 meta-analysis), blood flow, catheter function and downtime. Higher hematocrit and replacement rates shorten circuit life. ECMO training at Keck (VAD-202) requires IABP and CRRT validation first."
+    },
+    {
+      "id": "impella",
+      "type": "skill",
+      "layout": "stages",
+      "title": "Impella",
+      "longTitle": "Impella (CP, 5.5, RP Flex) · readiness",
+      "unit": "5 West CTICU",
+      "audience": "Skill pathway",
+      "status": "draft",
+      "goLive": false,
+      "goLiveNote": "5 West doesn't run Impella yet. See, Assist and Do happen on 4 South and 5 South ICU and in sim; they'll open here at go-live.",
+      "prereq": {
+        "label": "IABP validation",
+        "href": "#/pathway/iabp/new"
+      },
+      "draftNote": "Readiness build. Grounded in VAD-208; Lippincott is labeled where used. Validation steps are the pathway's: VAD-208 doesn't define them. Buddy-shift sign-offs from 4S and 5S need those managers' agreement.",
+      "policy": "VAD-208, Automated Impella Catheter (AIC) p-VAD",
+      "intro": "A post-release skill for IABP-validated nurses, built ahead of 5 West managing temporary Impella. Only competency-validated RNs operate Impella. Teach what's new: the device, the purge, the position signals, and Keck's lines.",
+      "principles": [
+        "Learn now; the rest opens at go-live. Everyone repeats the refresh page before their first 5 West Impella shift.",
+        "Keck's policy wins where it differs from Lippincott or another unit's habit.",
+        "The console return demo is the real test of the 90 seconds.",
+        "Drawn waveforms here are illustrations. The console's Placement screen is the real thing."
+      ],
+      "refresh": true,
+      "refreshTitle": "Before your first Impella shift",
+      "refreshBlurb": "5-minute refresh: purge, position, hourly checks, codes",
+      "refreshLede": "Five minutes before you take an Impella patient.",
+      "refreshSource": "Source: VAD-208.",
+      "refreshItems": [
+        {
+          "title": "Purge",
+          "text": "D5W 1000 mL with 25 mEq bicarbonate unless ordered. Never saline. Bag every 24 h, cassette every 5 days, 90 seconds from luer off to luer on."
+        },
+        {
+          "title": "Start",
+          "text": "Flow Control ON (not AUTO), 1.0 L/min, then the ordered P-level. On arrival: P-2 to P-9, Tuohy finger-tight, repositioning unit locked."
+        },
+        {
+          "title": "Every hour",
+          "text": "P-level and flow, position, placement signal, motor current (pulsatile), LVEDP, purge pressure and flow. Purge rate charted under IV drips."
+        },
+        {
+          "title": "Position",
+          "text": "cm mark before and after every move. Repositioning at P-2. Placement signal is never an invasive BP."
+        },
+        {
+          "title": "Leg or arm",
+          "text": "Femoral: never tape the catheter flush; support at 45°, leg straight, HOB 30° or lower, logroll q2h. Axillary arm pain or weaker radial pulse: notify, check every 30 min."
+        },
+        {
+          "title": "Urine",
+          "text": "Dark or blood-colored: notify. Think hemolysis."
+        },
+        {
+          "title": "Equipment",
+          "text": "Find the backup AIC and cassette. AIC in a red outlet. Battery about 1 hour; 100% before transport."
+        },
+        {
+          "title": "Codes",
+          "text": "Shocks and compressions are fine. Don't unplug or stop. Lower the P-level during CPR per the MCS provider. Imaging after."
+        }
+      ],
+      "positions": {
+        "title": "Position patterns",
+        "intro": "Placement signal and motor current together tell you where the pump is. Imaging confirms: fluoroscopy is best; TEE, TTE or chest x-ray can be used.",
+        "patterns": [
+          {
+            "label": "Position OK",
+            "ok": true,
+            "placement": "aortic",
+            "motor": "pulsatile",
+            "text": "Aortic placement waveform. Motor current pulsatile, because the pressure difference across the cannula changes with each beat.",
+            "act": "Document hourly with the cm mark."
+          },
+          {
+            "label": "Fully in the ventricle",
+            "placement": "ventricular",
+            "motor": "flat",
+            "text": "Placement signal looks ventricular, with a low diastolic pressure. Motor current flattened.",
+            "act": "Notify the provider. Repositioning happens at P-2. Imaging to confirm."
+          },
+          {
+            "label": "Fully in the aorta",
+            "placement": "aortic",
+            "motor": "flat",
+            "text": "Placement signal aortic, normal diastolic pressure. Motor current flattened: both ends of the pump are on the same side of the valve.",
+            "act": "Notify the provider. Check the cm mark against the last one. Imaging to confirm."
+          },
+          {
+            "label": "Outlet on or near the valve",
+            "placement": "extrapeak",
+            "motor": "pulsatile",
+            "text": "Placement signal pulsatile with an extra peak in the upstroke. Motor current still pulsatile. Catheter may be too far into the ventricle.",
+            "act": "Notify the provider. Imaging to confirm."
+          },
+          {
+            "label": "Low native pulsatility",
+            "placement": "damped",
+            "motor": "lowpuls",
+            "text": "Position unknown: the placement signal may stay pulsatile but dampened because the heart isn't generating much pressure.",
+            "act": "Assess the heart: volume, rhythm, right heart function."
+          }
+        ],
+        "source": "Pattern descriptions: VAD-208, Position alarms. Drawings are stylized; see the Impella IFU and the console's Placement screen for real waveforms."
+      },
+      "purgeDrill": {
+        "title": "Purge cassette and bag change: 90-second drill",
+        "intro": "Click the steps in VAD-208's order. The clock starts when you disconnect the luer and stops when you reconnect it. Sequence practice only; the console return demo is the real test.",
+        "steps": [
+          {
+            "text": "PURGE MENU → Change Cassette and Bag"
+          },
+          {
+            "text": "Select START (bolus to the pressure reservoir)",
+            "hint": "The controller has to bolus the pressure reservoir before anything comes apart."
+          },
+          {
+            "text": "When prompted, disconnect the yellow luer from the catheter",
+            "startsClock": true,
+            "hint": "Disconnect only when the controller prompts you, after START."
+          },
+          {
+            "text": "Open the cassette door; remove the old cassette and bag",
+            "hint": "Out with the old before in with the new."
+          },
+          {
+            "text": "Spike the new bag with the new cassette's tubing; NEXT",
+            "hint": "The new cassette and bag get connected before the cassette goes in."
+          },
+          {
+            "text": "Integrated purge filter? Discard the purge extension line",
+            "hint": "Before the cassette goes into the controller."
+          },
+          {
+            "text": "Insert the new cassette; close the door",
+            "hint": "The cassette goes in before priming."
+          },
+          {
+            "text": "Confirm the luer is disconnected; NEXT to prime",
+            "hint": "The controller primes the new cassette next."
+          },
+          {
+            "text": "Confirm or edit the purge fluid information",
+            "hint": "Update the purge fluid details before reconnecting."
+          },
+          {
+            "text": "When prompted, connect the new cassette's luer to the catheter",
+            "stopsClock": true,
+            "hint": "Reconnect when the controller prompts, after the fluid info."
+          },
+          {
+            "text": "DONE to exit the purge screen"
+          }
+        ],
+        "source": "VAD-208, Change both purge cassette and purge fluid bag. 90 seconds from luer disconnect."
+      },
+      "devStrip": {
+        "title": "Three devices, side by side",
+        "devices": [
+          {
+            "name": "Impella CP"
+          },
+          {
+            "name": "Impella 5.5"
+          },
+          {
+            "name": "Impella RP Flex"
+          }
+        ],
+        "rows": [
+          {
+            "label": "Goes in",
+            "values": [
+              "Percutaneous, femoral or axillary artery",
+              "Surgical cut-down, axillary artery",
+              "Percutaneous, internal jugular or femoral vein"
+            ]
+          },
+          {
+            "label": "Supports",
+            "values": [
+              "Left ventricle → ascending aorta",
+              "Left ventricle → ascending aorta",
+              "Inferior vena cava → pulmonary artery"
+            ]
+          },
+          {
+            "label": "Sits",
+            "values": [
+              "Marker band at the aortic valve; inlet 3.5 cm below the annulus",
+              "Cannula bend at the annulus; inlet about 5 cm into the ventricle",
+              "Inlet in the IVC, outlet in the PA"
+            ]
+          },
+          {
+            "label": "Site and limb checks",
+            "values": [
+              "Femoral: q15 ×4, q30 ×2, q1h ×48 h. Axillary: q15 ×4, q30 ×2, q1h ×24 h, q2h ×24 h",
+              "Axillary schedule",
+              "As ordered (VAD-208's table lists arterial sites only)"
+            ]
+          },
+          {
+            "label": "Mobility",
+            "values": [
+              "Femoral: leg straight, HOB 30° or lower, logroll q2h. Axillary: can mobilize on a transport monitor",
+              "Can mobilize on a transport monitor",
+              "Per order"
+            ]
+          },
+          {
+            "label": "Indicated duration",
+            "values": [
+              "Shock: up to 4 days (Lippincott)",
+              "Up to 14 days (Lippincott)",
+              "Up to 14 days (Lippincott)"
+            ]
+          }
+        ],
+        "source": "VAD-208 terminology, start-up and assessment table; indicated durations from Lippincott Impella management (2026)."
+      },
+      "stages": [],
+      "tracks": [
+        {
+          "id": "new",
+          "label": "New to Impella",
+          "longLabel": "New to Impella",
+          "benner": "Novice on Impella; competent 5 West RN, IABP-validated",
+          "focus": "Cross-training: the device, the purge, position signals and Keck's lines. Not shock from scratch.",
+          "depthLabel": "Enough for new to Impella",
+          "neverSkip": [
+            {
+              "item": "Never saline in the purge",
+              "concept": "imp_purge"
+            },
+            {
+              "item": "Purge cassette or bag change done within 90 seconds of disconnecting the luer",
+              "concept": "imp_purge"
+            },
+            {
+              "item": "Motor current must stay pulsatile. Flat: notify",
+              "concept": "imp_position"
+            },
+            {
+              "item": "cm mark before and after every turn, move or alarm. Any change: notify now",
+              "concept": "imp_position"
+            },
+            {
+              "item": "Placement signal is never an invasive BP",
+              "concept": "imp_position"
+            },
+            {
+              "item": "Backup AIC and purge cassette located every shift; AIC in a red outlet",
+              "concept": "imp_aic"
+            },
+            {
+              "item": "Never unplug or stop for shocks; never MRI",
+              "concept": "imp_code"
+            }
+          ],
+          "stages": [
+            {
+              "id": "learn",
+              "label": "Learn",
+              "counts": "Abiomed course or certificate. Worked this page: devices, purge drill, position patterns.",
+              "where": "Abiomed clinical specialist training; this page.",
+              "concepts": [
+                "imp_device",
+                "imp_purge",
+                "imp_position"
+              ],
+              "widget": [
+                "devstrip",
+                "purgedrill",
+                "positions"
+              ]
+            },
+            {
+              "id": "see",
+              "label": "See",
+              "counts": "Buddy shift watching a validated RN care for an Impella patient through the hourly checks.",
+              "where": "4 South ICU or 5 South ICU.",
+              "concepts": [
+                "imp_hourly",
+                "imp_limb"
+              ]
+            },
+            {
+              "id": "assist",
+              "label": "Assist",
+              "counts": "Ran the hourly checks and documentation beside a validated RN.",
+              "where": "4 South ICU or 5 South ICU; sim for alarms.",
+              "concepts": [
+                "imp_alarms",
+                "imp_aic"
+              ]
+            },
+            {
+              "id": "do",
+              "label": "Do with a preceptor",
+              "counts": "Precepted shifts on 4S or 5S, signed off by a validated RN there, plus the console return demo.",
+              "where": "4S or 5S; console in sim or demo mode.",
+              "concepts": [
+                "imp_code",
+                "imp_wean"
+              ],
+              "watchFor": {
+                "title": "Console return demo",
+                "items": [
+                  "Purge cassette and bag change inside 90 seconds",
+                  "AIC-to-AIC transfer",
+                  "Names the position patterns from placement signal plus motor current",
+                  "Suction alarm response",
+                  "cm-mark check after a turn"
+                ]
+              }
+            },
+            {
+              "id": "validated",
+              "label": "Validated",
+              "counts": "Abiomed course, return demo, precepted shifts. IABP validation first.",
+              "where": "Revalidate annually. VAD-208 doesn't define validation: this is the pathway's standard.",
+              "concepts": []
+            }
+          ]
+        },
+        {
+          "id": "exp",
+          "label": "Ran Impella elsewhere",
+          "longLabel": "Ran Impella elsewhere",
+          "benner": "Competent or proficient on Impella, new to Keck's policy",
+          "focus": "Confirm, don't teach: bicarbonate purge, 90 seconds, Flow Control ON not AUTO, P-2 for repositioning, the backup AIC.",
+          "depthLabel": "Confirm for experienced",
+          "neverSkip": [
+            {
+              "item": "Never saline in the purge",
+              "concept": "imp_purge"
+            },
+            {
+              "item": "Purge cassette or bag change done within 90 seconds of disconnecting the luer",
+              "concept": "imp_purge"
+            },
+            {
+              "item": "Motor current must stay pulsatile. Flat: notify",
+              "concept": "imp_position"
+            },
+            {
+              "item": "cm mark before and after every turn, move or alarm. Any change: notify now",
+              "concept": "imp_position"
+            },
+            {
+              "item": "Placement signal is never an invasive BP",
+              "concept": "imp_position"
+            },
+            {
+              "item": "Backup AIC and purge cassette located every shift; AIC in a red outlet",
+              "concept": "imp_aic"
+            },
+            {
+              "item": "Never unplug or stop for shocks; never MRI",
+              "concept": "imp_code"
+            }
+          ],
+          "stages": [
+            {
+              "id": "learn",
+              "label": "Learn",
+              "counts": "Abiomed course current. Confirmed Keck's lines on this page: bicarbonate purge, 90 seconds, ON not AUTO, P-2.",
+              "where": "Abiomed clinical specialist training; this page.",
+              "concepts": [
+                "imp_device",
+                "imp_purge",
+                "imp_position"
+              ],
+              "widget": [
+                "devstrip",
+                "purgedrill",
+                "positions"
+              ]
+            },
+            {
+              "id": "see",
+              "label": "See",
+              "counts": "Buddy shift watching a validated RN care for an Impella patient through the hourly checks.",
+              "where": "4 South ICU or 5 South ICU.",
+              "concepts": [
+                "imp_hourly",
+                "imp_limb"
+              ]
+            },
+            {
+              "id": "assist",
+              "label": "Assist",
+              "counts": "Ran the hourly checks and documentation beside a validated RN.",
+              "where": "4 South ICU or 5 South ICU; sim for alarms.",
+              "concepts": [
+                "imp_alarms",
+                "imp_aic"
+              ]
+            },
+            {
+              "id": "do",
+              "label": "Do with a preceptor",
+              "counts": "Precepted shift on 4S or 5S plus the console return demo.",
+              "where": "4S or 5S; console in sim or demo mode.",
+              "concepts": [
+                "imp_code",
+                "imp_wean"
+              ],
+              "watchFor": {
+                "title": "Console return demo",
+                "items": [
+                  "Purge cassette and bag change inside 90 seconds",
+                  "AIC-to-AIC transfer",
+                  "Names the position patterns from placement signal plus motor current",
+                  "Suction alarm response",
+                  "cm-mark check after a turn"
+                ]
+              }
+            },
+            {
+              "id": "validated",
+              "label": "Validated",
+              "counts": "Abiomed course, return demo, precepted shifts. IABP validation first.",
+              "where": "Revalidate annually. VAD-208 doesn't define validation: this is the pathway's standard.",
+              "concepts": []
+            }
+          ]
+        }
+      ],
+      "references": [
+        "Keck Medicine of USC. VAD-208 Automated Impella Catheter (AIC) Percutaneous Ventricular Assist Device. Revised 07/23/2026. (Internal policy.)",
+        "Keck Medicine of USC. VAD-202 CentriMag / CC-ECMO (training prerequisites context). (Internal policy.)",
+        "Lippincott Procedures. Percutaneous left ventricular assist device (Impella), insertion, assisting; Percutaneous right ventricular assist device (Impella), insertion, assisting; Ventricular assist device (Impella), percutaneous, management. Revised November 2026.",
+        "Abiomed (Johnson & Johnson MedTech). Impella CP with SmartAssist, Impella 5.5 with SmartAssist and Impella RP Flex Instructions for Use. heartrecovery.com/en-us/products-and-services/impella",
+        "Van Edom CJ, et al. Management of bleeding and hemolysis during percutaneous microaxial flow pump support: a practical approach. JACC Cardiovasc Interv. 2023."
+      ],
+      "evidenceNote": "Keck's standard purge is bicarbonate; the FDA approval was for patients who can't take heparin, and one two-center review found no difference in thrombosis, stroke or bleeding when bicarbonate was the default. Bleeding and hemolysis are the most common complications on these pumps; limb checks carry the vascular risk."
     }
   ]
 }
