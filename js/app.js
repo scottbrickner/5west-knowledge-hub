@@ -834,7 +834,166 @@
     if (name === "schedule2" && get("schedule2")) return scheduleHtml(get("schedule2"));
     if (name === "femostop" && get("femostop")) return femoStopHtml(get("femostop"));
     if (name === "deflate" && get("deflate")) return deflateHtml(get("deflate"));
+    if (name === "crrtcalc" && get("crrtcalc")) return crrtCalcHtml(get("crrtcalc"));
+    if (name === "circuit" && get("circuit")) return circuitHtml(get("circuit"));
+    if (name === "box" && get("doseBox")) return boxHtml(get("doseBox"));
     return "";
+  }
+
+  function boxHtml(bx) {
+    return `<div class="pw-neverskip pw-box-${esc(bx.style || "policy")}"><span class="pw-week-label">${esc(bx.title)}</span>
+      <ul>${bx.items.map((i) => `<li><strong>${esc(i.item)}</strong></li>`).join("")}</ul>
+      ${bx.note ? `<p class="pw-side-note">${esc(bx.note)}</p>` : ""}</div>`;
+  }
+
+  // ---------- CRRT practice calculator (KeckCare fields, in order) ----------
+  const CRRT_FIELDS = [
+    ["hourly", "Hourly fluid balance"],
+    ["vni", "Volume not included in calculation"],
+    ["adjusted", "Adjusted hourly balance"],
+    ["lastCont", "Continuous balance from last hour"],
+    ["cont", "Continuous fluid balance"],
+    ["ordRate", "Ordered fluid removal rate"],
+    ["ordBal", "Ordered fluid removal balance"],
+    ["target", "Target removal rate"],
+    ["programmed", "Programmed pump removal rate"]
+  ];
+  function crrtAnswers(sc) {
+    const hourly = Math.round(sc.ioBalance);
+    const vni = sc.vni;
+    const adjusted = hourly - vni;
+    const lastCont = sc.reset ? 0 : sc.lastCont;
+    const cont = adjusted + lastCont;
+    const ordRate = sc.ordRate;
+    const ordBal = (sc.reset ? 0 : sc.ordBalPrev) + ordRate;
+    const target = cont - ordBal;
+    return { hourly, vni, adjusted, lastCont, cont, ordRate, ordBal, target };
+  }
+  function crrtCalcHtml(c) {
+    return `
+      <div class="iw cc" data-crrtcalc="${esc(JSON.stringify(c.scenarios))}">
+        <div class="iw-head"><span class="pw-week-label">${esc(c.title)}</span><p>${esc(c.intro)}</p></div>
+        <div class="iw-modes cc-scen">${c.scenarios.map((sc, i) => `<button type="button" data-scen="${i}">${esc(sc.label)}</button>`).join("")}</div>
+        <div class="cc-body"></div>
+        <p class="pw-side-note">${esc(c.source)}</p>
+      </div>`;
+  }
+  function mountCrrtCalc(root) {
+    root.querySelectorAll("[data-crrtcalc]").forEach((box) => {
+      let scen; try { scen = JSON.parse(box.dataset.crrtcalc); } catch (e) { return; }
+      const body = box.querySelector(".cc-body");
+      const show = (i) => {
+        const sc = scen[i];
+        box.querySelectorAll("[data-scen]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.scen === String(i) ? "true" : "false"));
+        body.innerHTML = `
+          <div class="cc-case">
+            <div class="cc-time">${esc(sc.time)}</div>
+            <div><p class="cc-story">${esc(sc.story)}</p>
+            <ul class="cc-givens">${sc.givens.map((g) => `<li>${esc(g)}</li>`).join("")}</ul></div>
+          </div>
+          <form class="cc-form" autocomplete="off">
+            ${CRRT_FIELDS.map(([k, label], n) => `
+              <div class="cc-row" data-k="${k}">
+                <label for="cc-${k}"><span class="cc-n">${n + 1}</span>${esc(label)}</label>
+                <input id="cc-${k}" name="${k}" type="text" placeholder="mL">
+                <div class="cc-fb" aria-live="polite"></div>
+              </div>`).join("")}
+            <div class="cc-actions"><button type="submit" class="cc-check">Check my hour</button><button type="button" class="cc-show">Show the worked answer</button></div>
+          </form>`;
+        const form = body.querySelector("form");
+        const ans = crrtAnswers(sc);
+        const why = {
+          hourly: `The I/O balance for the previous hour (${sc.ioBalance}), rounded to a whole number.`,
+          vni: sc.vni === 0 ? "Nothing excluded: enter 0. Cerner won't calculate on a blank." : (sc.vni > 0 ? "Excluded intake is entered as a positive number." : "Excluded output is entered as a negative number."),
+          adjusted: `Hourly fluid balance − volume not included: ${ans.hourly} − (${ans.vni}) = ${ans.adjusted}.`,
+          lastCont: sc.reset ? "0700 or a new episode: enter 0." : "Copy last hour's continuous fluid balance.",
+          cont: `Adjusted hourly balance + continuous balance from last hour: ${ans.adjusted} + ${ans.lastCont} = ${ans.cont}.`,
+          ordRate: "The ordered removal rate, entered as a negative number.",
+          ordBal: sc.reset ? `First column of the period: it matches the ordered rate (${ans.ordRate}).` : `Sum of ordered rates since 0700 or the start: ${sc.ordBalPrev} + (${ans.ordRate}) = ${ans.ordBal}.`,
+          target: `Continuous fluid balance − ordered fluid removal balance: ${ans.cont} − (${ans.ordBal}) = ${ans.target}.`
+        };
+        const progRule = () => {
+          if (sc.rule === "0600") return { ok: (v) => v === Math.abs(sc.ordRate), exp: `${Math.abs(sc.ordRate)}`, why: "At 0600, program the ordered rate instead of the target (SCU 10-904)." };
+          if (ans.target === 0) return { ok: (v) => v === 10, exp: "10", why: "Target is 0: program 10 mL/hr (SCU 10-904)." };
+          if (ans.target < 0) return { ok: () => null, exp: "—", why: "Negative target: neither SCU 10-904 nor the KeckCare lesson says what to program. Call nephrology. (Unverified)" };
+          return { ok: (v) => v > 0 && v <= ans.target, exp: `any rate up to ${ans.target}`, why: `Never more than the target (${ans.target}); less when the patient can't tolerate it. Don't chase the goal within the hour.` };
+        };
+        const mark = (reveal) => {
+          let right = 0;
+          CRRT_FIELDS.forEach(([k]) => {
+            const row = form.querySelector(`[data-k="${k}"]`);
+            const inp = row.querySelector("input");
+            const fb = row.querySelector(".cc-fb");
+            const raw = inp.value.trim().replace(/,/g, "");
+            const v = raw === "" ? NaN : Number(raw);
+            let ok, exp, w;
+            if (k === "programmed") { const r = progRule(); ok = Number.isNaN(v) ? false : r.ok(v); exp = r.exp; w = r.why; }
+            else { ok = v === ans[k]; exp = String(ans[k]); w = why[k]; }
+            if (reveal && k !== "programmed") inp.value = exp;
+            row.classList.remove("ok", "no", "na");
+            if (reveal) { row.classList.add("na"); fb.innerHTML = `<strong>${esc(exp)}</strong> ${esc(w)}`; return; }
+            if (ok === null) { row.classList.add("na"); fb.innerHTML = esc(w); return; }
+            row.classList.add(ok ? "ok" : "no");
+            if (ok) right++;
+            fb.innerHTML = ok ? `Right. ${esc(w)}` : `${Number.isNaN(v) ? "Blank." : "Not quite."} Expected <strong>${esc(exp)}</strong>. ${esc(w)}`;
+          });
+          if (!reveal) {
+            let sum = form.querySelector(".cc-sum");
+            if (!sum) { sum = document.createElement("p"); sum.className = "cc-sum"; form.appendChild(sum); }
+            sum.textContent = `${right} of ${CRRT_FIELDS.length} fields right.${sc.note ? " " + sc.note : ""}`;
+          }
+        };
+        form.addEventListener("submit", (e) => { e.preventDefault(); mark(false); });
+        form.querySelector(".cc-show").addEventListener("click", () => mark(true));
+      };
+      box.querySelectorAll("[data-scen]").forEach((b) => b.addEventListener("click", () => show(Number(b.dataset.scen))));
+      show(0);
+    });
+  }
+
+  // ---------- CRRT circuit and pressure map ----------
+  function circuitHtml(c) {
+    const pts = c.points;
+    const svg = `<svg viewBox="0 0 640 200" class="cx-svg" role="img" aria-label="CRRT circuit: access, filter, effluent, return">
+      <rect x="12" y="70" width="90" height="94" class="cx-pt"/><text x="57" y="121" text-anchor="middle" class="cx-t">Patient</text>
+      <path d="M102 85 H210" class="cx-line cx-acc"/><path d="M210 85 V62 H300" class="cx-line cx-acc"/>
+      <rect x="300" y="40" width="120" height="44" rx="20" class="cx-filter"/><text x="360" y="67" text-anchor="middle" class="cx-t">Filter</text>
+      <path d="M380 40 V16 H560" class="cx-line cx-eff"/><text x="566" y="20" class="cx-s">effluent bag</text>
+      <path d="M420 62 H520 V150 H102" class="cx-line cx-ret"/>
+      <circle cx="210" cy="85" r="11" class="cx-pump"/><text x="210" y="89" text-anchor="middle" class="cx-s">BP</text>
+      ${pts.map((p) => `<g class="cx-hot" data-pt="${esc(p.id)}" tabindex="0" role="button" aria-label="${esc(p.label)}"><circle cx="${p.x}" cy="${p.y}" r="14"/><text x="${p.x}" y="${p.y + 4}" text-anchor="middle">${esc(p.short)}</text></g>`).join("")}
+    </svg>`;
+    return `
+      <div class="iw cx" data-circuit="${esc(JSON.stringify(pts.map(({ id, label, where, sign, high, low, act }) => ({ id, label, where, sign, high, low, act }))))}">
+        <div class="iw-head"><span class="pw-week-label">${esc(c.title)}</span><p>${esc(c.intro)}</p></div>
+        <div class="iw-modes">${pts.map((p) => `<button type="button" data-pt="${esc(p.id)}">${esc(p.label)}</button>`).join("")}</div>
+        <div class="iw-fig">${svg}</div>
+        <div class="cx-info"></div>
+        <div class="pw-neverskip pw-box-policy cx-rules"><span class="pw-week-label">Keck rules on top of the screen</span><ul>${c.rules.map((r) => `<li><strong>${esc(r)}</strong></li>`).join("")}</ul></div>
+        <p class="pw-side-note">${esc(c.source)}</p>
+      </div>`;
+  }
+  function mountCircuit(root) {
+    root.querySelectorAll("[data-circuit]").forEach((box) => {
+      let pts; try { pts = JSON.parse(box.dataset.circuit); } catch (e) { return; }
+      const info = box.querySelector(".cx-info");
+      const show = (id) => {
+        const p = pts.find((x) => x.id === id) || pts[0];
+        box.querySelectorAll("button[data-pt]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.pt === p.id ? "true" : "false"));
+        box.querySelectorAll("g[data-pt]").forEach((g) => g.classList.toggle("on", g.dataset.pt === p.id));
+        info.innerHTML = `<dl class="fs-dl">
+          <div><dt>Where</dt><dd>${esc(p.where)}</dd></div>
+          <div><dt>Normally</dt><dd>${esc(p.sign)}</dd></div>
+          <div><dt>Going up</dt><dd>${esc(p.high)}</dd></div>
+          <div><dt>Going down</dt><dd>${esc(p.low)}</dd></div>
+          <div class="fs-clock"><dt>First moves</dt><dd>${esc(p.act)}</dd></div></dl>`;
+      };
+      box.querySelectorAll("[data-pt]").forEach((b) => {
+        b.addEventListener("click", () => show(b.dataset.pt));
+        b.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); show(b.dataset.pt); } });
+      });
+      show(pts[0].id);
+    });
   }
 
   // FemoStop click-through: pressure over time on an example patient, one step at a time
@@ -983,6 +1142,8 @@
     }));
     mountTimingWidget(appEl, pathway.timing);
     mountFemoStop(appEl);
+    mountCrrtCalc(appEl);
+    mountCircuit(appEl);
     const target = atId && document.getElementById(`sk-${atId}`);
     if (target) setTimeout(() => target.scrollIntoView({ block: "start" }), 0);
     else window.scrollTo(0, 0);
@@ -1011,6 +1172,8 @@
       </div>`;
     mountTimingWidget(appEl, pathway.timing);
     mountFemoStop(appEl);
+    mountCrrtCalc(appEl);
+    mountCircuit(appEl);
     window.scrollTo(0, 0);
   }
 

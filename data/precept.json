@@ -766,6 +766,168 @@
       },
       "cue": "Which one do you treat with your hands before you call?",
       "unverified": []
+    },
+    {
+      "id": "crrt_modes",
+      "pathway": "crrt",
+      "title": "Modes, dose and filtration fraction",
+      "slug": null,
+      "slugNote": "Policy: SCU 10-904",
+      "why": "You can't troubleshoot a therapy you can't name.",
+      "ask": "What's the difference between CVVH, CVVHD and CVVHDF, and which one is this patient on?",
+      "listenFor": "SCUF: fluid only. CVVH: convection with replacement fluid. CVVHD: diffusion with dialysate. CVVHDF: both. Effluent dose in mL/kg/hr. Filtration fraction above 25% means the blood is getting too concentrated in the filter: early clotting.",
+      "depth": {
+        "new": "Names each mode and what fluid it uses.",
+        "collab": "Confirm the terms; the HD RN may have handled the prescription talk.",
+        "solo": "Confirm Keck's terms and the dose range on the terminology sheet."
+      },
+      "cue": "Why does a high filtration fraction shorten filter life?",
+      "unverified": [
+        "Keck's terminology sheet gives a dose of 20–35 mL/kg/hr; KDIGO recommends 20–25 delivered. Both are shown, labeled."
+      ]
+    },
+    {
+      "id": "crrt_calc",
+      "pathway": "crrt",
+      "title": "The hourly KeckCare calculation",
+      "slug": null,
+      "slugNote": "Policy: SCU 10-904",
+      "why": "It's the one CRRT skill that's only Keck's, and it fails quietly.",
+      "ask": "Walk me through this hour's numbers out loud.",
+      "listenFor": "I/O section for the previous hour first, then the CRRT section in the current hour. Hourly balance rounded. Excluded volume per order (intake +, output −, else 0). Adjusted, continuous, ordered balance, target. Program no more than the target. 0700 resets; 0600 programs the ordered rate; target 0 programs 10.",
+      "depth": {
+        "new": "Gets every scenario here right, then does it live.",
+        "collab": "Gets every scenario here right; the HD RN usually did this.",
+        "solo": "Gets every scenario here right; Keck's fields are probably new."
+      },
+      "cue": "What happens to the Cerner calculator if you leave the excluded-volume field blank?",
+      "unverified": [
+        "What to program when the target is negative isn't addressed in SCU 10-904 or the documentation lesson.",
+        "Restart under 6 hours: add the uncounted hourly I/O balances into the restart hour's hourly fluid balance (SCU 10-904). How the ordered balance handles the off hours isn't stated."
+      ]
+    },
+    {
+      "id": "crrt_setup",
+      "pathway": "crrt",
+      "title": "Orders, setup and prime",
+      "slug": null,
+      "slugNote": "Policy: SCU 10-904",
+      "why": "Most bad runs start before the patient is connected.",
+      "ask": "Before you connect, what has to be true?",
+      "listenFor": "Signed consent. Nephrologist order with mode, blood flow, fluids and rates, labs, hourly removal, anticoagulation, filter, prime. X-ray confirms IJ or subclavian placement. Catheter sutured, used only for CRRT, HD or plasmapheresis. PrisMax: scan the band and sets; enter weight and Hct. Prime no sooner than 60 minutes before connecting, or re-prime. Tubing straight to the catheter.",
+      "depth": {
+        "new": "Lists the pre-connect checks.",
+        "collab": "Does setup and prime themselves; this was the HD RN's job.",
+        "solo": "Confirm PrisMax steps and the 60-minute prime rule."
+      },
+      "cue": "Connection's delayed 75 minutes. Now what?",
+      "unverified": []
+    },
+    {
+      "id": "crrt_circuit",
+      "pathway": "crrt",
+      "title": "Pressures and alarms",
+      "slug": null,
+      "slugNote": "Policy: SCU 10-904",
+      "why": "Pressures tell you where the problem is before the alarm does.",
+      "ask": "Access just went more negative and the patient is coughing. What are you checking?",
+      "listenFor": "Position, kinks, clamps first; catheter against the wall. Read filter, Δp and TMP together for the filter; return for the return side. Use the on-screen guidance. Same alarm repeating: end treatment.",
+      "depth": {
+        "new": "Points to each pressure on the machine and says what it means.",
+        "collab": "Works one alarm to resolution on shift.",
+        "solo": "Confirm Keck's two stop rules."
+      },
+      "cue": "Which two pressures tell you the filter itself is failing?",
+      "unverified": [
+        "Pressure meanings are vendor training content, not Keck policy. Lippincott notes more than three alarms an hour signals higher clotting risk (not in Keck policy)."
+      ]
+    },
+    {
+      "id": "crrt_running",
+      "pathway": "crrt",
+      "title": "Every hour while it runs",
+      "slug": null,
+      "slugNote": "Policy: SCU 10-904",
+      "why": "The checks are the early warning.",
+      "ask": "What's on your hourly list for a CRRT patient?",
+      "listenFor": "BP at least hourly. Temperature every 2 hours, goal 37 °C; re-check 60 minutes after a warmer change; don't open the integrated warmer. Deaeration chamber level hourly. Pressures and the calculation hourly. Fluids expire 24 hours out of the overwrap. Open the scale to change a bag. Mobility protocol still applies.",
+      "depth": {
+        "new": "Names the hourly list.",
+        "collab": "Confirm the list; add bag changes done alone.",
+        "solo": "Confirm Keck's temperature and bag rules."
+      },
+      "cue": "The goal's slipping and the norepi is going up. Who do you call?",
+      "unverified": []
+    },
+    {
+      "id": "crrt_downtime",
+      "pathway": "crrt",
+      "title": "Downtime and filter life",
+      "slug": null,
+      "slugNote": "Policy: SCU 10-904",
+      "why": "Most 5 West CRRT patients have no anticoagulation, so the filter's clock is short.",
+      "ask": "What can you do this shift to keep the filter alive?",
+      "listenFor": "Answer alarms fast, change bags fast, keep the catheter flowing (position, no kinks), trend TMP and Δp to see a failing filter coming. Know the anticoagulation: heparin per order, or none.",
+      "depth": {
+        "new": "Names the nurse's levers.",
+        "collab": "Owns the filter change.",
+        "solo": "Confirm Keck's anticoagulation options."
+      },
+      "cue": "Why does a 30-minute bag-change delay matter to the dose?",
+      "unverified": [
+        "Higher blood flow and CVVHDF tend to prolong filter life in the literature; both are prescription decisions, not nursing ones."
+      ]
+    },
+    {
+      "id": "crrt_draws",
+      "pathway": "crrt",
+      "title": "Circuit draws and catheter care",
+      "slug": null,
+      "slugNote": "Policy: SCU 10-904",
+      "why": "The wrong port gives the right-looking wrong number.",
+      "ask": "You can't get a peripheral draw. Walk me through drawing from the circuit.",
+      "listenFor": "Red access port closest to the patient, 21 G or smaller straight to a syringe (no vacutainer). Set PBP to 0, wait at least 2 minutes, draw slowly, resume PBP. Blue return port is machine labs only. Dressing and cap changes are the primary RN's. Heparin lock: exact lumen volume. Femoral line removal: provider or validated RN only.",
+      "depth": {
+        "new": "Names the port, gauge and the PBP pause.",
+        "collab": "Confirm; HD RNs may have drawn.",
+        "solo": "Confirm the PBP pause and port colors."
+      },
+      "cue": "Why pause PBP before the draw?",
+      "unverified": []
+    },
+    {
+      "id": "crrt_stop",
+      "pathway": "crrt",
+      "title": "Holds, recirculation, restarts",
+      "slug": null,
+      "slugNote": "Policy: SCU 10-904",
+      "why": "Stopping wrong costs a circuit or a new set of orders.",
+      "ask": "Patient's going to CT for 90 minutes. What are your options?",
+      "listenFor": "Recirculate if the circuit isn't due: saline up to 120 minutes, blood up to 60. Return blood only with no clots. Off under 6 hours: no new orders; add the uncounted I/O at restart. Off over 6 hours, any OR trip, or a procedure without the CRRT RN: new orders, new episode. Pharmacy if held over 4 hours. PrisMax 'same patient' only if off under 12 hours.",
+      "depth": {
+        "new": "Picks recirculation correctly for the time off.",
+        "collab": "Does a termination or recirculation on shift.",
+        "solo": "Confirm Keck's recirculation and new-episode rules."
+      },
+      "cue": "The CT runs long to 2 hours. What changes?",
+      "unverified": []
+    },
+    {
+      "id": "crrt_plasma",
+      "pathway": "crrt",
+      "title": "CRRT with plasmapheresis",
+      "slug": null,
+      "slugNote": "Policy: SCU 10-903",
+      "why": "Two machines, two nurses, one patient.",
+      "ask": "Plasmapheresis is coming tomorrow. What's your part?",
+      "listenFor": "Verify orders, coordinate the schedule with the contracted agency, report to the plasmapheresis RN, act as resource during the run (hypocalcemia, volume shifts), take report after, and record the plasmapheresis fluid balance in I/O.",
+      "depth": {
+        "new": "Knows who does what.",
+        "collab": "Same.",
+        "solo": "Confirm Keck's agency roles."
+      },
+      "cue": "Where does the plasmapheresis fluid balance go?",
+      "unverified": []
     }
   ]
 }

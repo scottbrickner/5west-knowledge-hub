@@ -1678,6 +1678,583 @@
       ],
       "evidenceNote": "Terumo ties how long a TR band stays on to the heparin dose (about 60 minutes at 50 units/kg or less, longer above). Keck uses the provider's date-and-time order. FemoStop: Keck's steps are more specific than Lippincott's, which defers to the manufacturer and the provider.",
       "refreshSource": "Sources: NA 10-132 and NA 10-199."
+    },
+    {
+      "id": "crrt",
+      "type": "skill",
+      "layout": "stages",
+      "title": "CRRT",
+      "longTitle": "Continuous renal replacement therapy (PrisMax; Prismaflex differences noted)",
+      "unit": "5 West CTICU",
+      "audience": "Skill pathway",
+      "status": "draft",
+      "draftNote": "Grounded in SCU 10-904 (PrisMax), SCU 10-901 (Prismaflex), SCU 10-903 and Keck's CRRT documentation lesson (2022). Anticoagulation in scope: heparin or none; citrate is not. Pressure meanings are vendor content, labeled. Validation steps reflect current practice: policy doesn't define them.",
+      "policy": "SCU 10-904, CRRT using PrisMax; SCU 10-901, Prismaflex; SCU 10-903, CRRT with plasmapheresis",
+      "intro": "A post-release skill. Only competency-validated CRRT RNs run it, and they own all of it: setup, prime, start, monitoring, the hourly calculation, troubleshooting, stopping, and cleaning the machine.",
+      "principles": [
+        "Stages, not dates. The shift counts are minimums by track.",
+        "The KeckCare calculation is the gate: a shift doesn't count unless the nurse did every hour unaided.",
+        "The 5 West patient is usually on no anticoagulation. Downtime, alarm response and spotting a failing filter are the nurse's levers.",
+        "Machine mechanics live in the vendor class and on the screen. This page is Keck's rules and judgment."
+      ],
+      "refresh": true,
+      "refreshTitle": "Before your CRRT shift",
+      "refreshBlurb": "5-minute refresh: the hourly calculation, the rules, the pressures",
+      "refreshLede": "Five minutes before you take a CRRT patient.",
+      "refreshSource": "Sources: SCU 10-904 and Keck's CRRT documentation lesson.",
+      "refreshItems": [
+        {
+          "title": "The order",
+          "text": "Nephrologist only; reviewed every 24 hours. New orders if held more than 6 hours, after any OR trip, or after a procedure without the CRRT RN."
+        },
+        {
+          "title": "The math",
+          "text": "Adjusted = hourly − excluded. Continuous = adjusted + last hour. Target = continuous − ordered balance. Program no more than the target."
+        },
+        {
+          "title": "Excluded volume",
+          "text": "Intake positive, output negative, 0 if none. Needs an order. Blank fields break the Cerner calculator."
+        },
+        {
+          "title": "Clock rules",
+          "text": "0700: last-hour balance 0. 0600: program the ordered rate. Target 0: program 10 mL/hr."
+        },
+        {
+          "title": "Every hour",
+          "text": "BP, pressures, deaeration chamber, the calculation. Temperature every 2 hours, goal 37 °C."
+        },
+        {
+          "title": "Stop when",
+          "text": "The same alarm keeps returning. Return blood only if the circuit has no clots."
+        },
+        {
+          "title": "Draws",
+          "text": "Red access port, 21 G or smaller straight to a syringe. Set PBP to 0 and wait 2 minutes. Blue port is machine labs only."
+        },
+        {
+          "title": "Call",
+          "text": "Nephrology: goal not met or pressors rising. Pharmacy: CRRT held more than 4 hours. Service line: troubleshooting fails."
+        }
+      ],
+      "crrtcalc": {
+        "title": "KeckCare hourly calculation: practice",
+        "intro": "Fill the nine fields in KeckCare's order, then check. Practice only: KeckCare is the record, and its auto-calculated fields do the arithmetic at the bedside.",
+        "scenarios": [
+          {
+            "label": "A routine hour",
+            "time": "14:00",
+            "story": "CRRT started at 11:00. Nothing unusual this hour.",
+            "givens": [
+              "I/O balance for 13:00–13:59: −118.7 mL",
+              "Nothing excluded this hour",
+              "Last hour's continuous fluid balance: 770",
+              "Order: remove 100 mL/hr",
+              "Ordered fluid removal balance last hour: −300"
+            ],
+            "ioBalance": -118.7,
+            "vni": 0,
+            "lastCont": 770,
+            "ordRate": -100,
+            "ordBalPrev": -300,
+            "note": "This is the worked example from Keck's CRRT documentation lesson; the programmed rate there was 200."
+          },
+          {
+            "label": "Albumin bolus",
+            "time": "13:00",
+            "story": "Albumin 250 mL went in last hour. The order says boluses are not included in CRRT calculations.",
+            "givens": [
+              "I/O balance for 12:00–12:59: +450.2 mL (includes the albumin)",
+              "Exclude: albumin 250 mL (intake)",
+              "Last hour's continuous fluid balance: 570",
+              "Order: remove 100 mL/hr",
+              "Ordered fluid removal balance last hour: −200"
+            ],
+            "ioBalance": 450.2,
+            "vni": 250,
+            "lastCont": 570,
+            "ordRate": -100,
+            "ordBalPrev": -200
+          },
+          {
+            "label": "Paracentesis",
+            "time": "16:00",
+            "story": "700 mL came off with a paracentesis. Nephrology ordered it excluded.",
+            "givens": [
+              "I/O balance for 15:00–15:59: −118.6 mL (includes the 700 mL)",
+              "Exclude: paracentesis 700 mL (output)",
+              "Last hour's continuous fluid balance: 100",
+              "Order: remove 50 mL/hr",
+              "Ordered fluid removal balance last hour: −150"
+            ],
+            "ioBalance": -118.6,
+            "vni": -700,
+            "lastCont": 100,
+            "ordRate": -50,
+            "ordBalPrev": -150
+          },
+          {
+            "label": "0700 reset",
+            "time": "07:00",
+            "story": "A new 24-hour period starts.",
+            "givens": [
+              "I/O balance for 06:00–06:59: −42.4 mL",
+              "Nothing excluded",
+              "It's 0700: what happens to last hour's continuous balance?",
+              "Order: remove 100 mL/hr"
+            ],
+            "ioBalance": -42.4,
+            "vni": 0,
+            "reset": true,
+            "ordRate": -100,
+            "ordBalPrev": 0
+          },
+          {
+            "label": "0600 rule",
+            "time": "06:00",
+            "story": "The last hour of the 24-hour period.",
+            "givens": [
+              "I/O balance for 05:00–05:59: −90.3 mL",
+              "Nothing excluded",
+              "Last hour's continuous fluid balance: −1,500",
+              "Order: remove 100 mL/hr",
+              "Ordered fluid removal balance last hour: −2,300"
+            ],
+            "ioBalance": -90.3,
+            "vni": 0,
+            "lastCont": -1500,
+            "ordRate": -100,
+            "ordBalPrev": -2300,
+            "rule": "0600"
+          },
+          {
+            "label": "Target of zero",
+            "time": "18:00",
+            "story": "The patient is exactly on goal.",
+            "givens": [
+              "I/O balance for 17:00–17:59: −100.0 mL",
+              "Nothing excluded",
+              "Last hour's continuous fluid balance: −300",
+              "Order: remove 100 mL/hr",
+              "Ordered fluid removal balance last hour: −300"
+            ],
+            "ioBalance": -100.0,
+            "vni": 0,
+            "lastCont": -300,
+            "ordRate": -100,
+            "ordBalPrev": -300
+          }
+        ],
+        "source": "Formulas: Keck CRRT Documentation Changes lesson (2022). Rules: SCU 10-904. A negative target isn't addressed in either source: flagged."
+      },
+      "circuit": {
+        "title": "Circuit and pressures",
+        "intro": "Tap a pressure. Where it's measured and its normal sign are Keck's definitions (SCU 10-904). What a rise or fall usually means is vendor training content, not Keck policy.",
+        "points": [
+          {
+            "id": "access",
+            "label": "Access",
+            "short": "A",
+            "x": 150,
+            "y": 85,
+            "where": "Blood leaving the catheter, entering the set (before the blood pump).",
+            "sign": "Negative (the pump pulls). Positive only with an AV shunt or ECMO circuit.",
+            "high": "Less negative or near zero: access disconnection or open line, or blood flow set low.",
+            "low": "More negative: the pump is pulling harder. Kinked or clamped line, catheter against the vessel wall (position, coughing), clot in the access lumen, or blood flow too high for the catheter.",
+            "act": "Check the patient's position, kinks and clamps first. Treat any disconnection as an emergency. Catheter problems: call the provider (de-clotting is SP #12). Never reverse lumens on your own."
+          },
+          {
+            "id": "filter",
+            "label": "Filter",
+            "short": "F",
+            "x": 262,
+            "y": 62,
+            "where": "In the set immediately before the filter.",
+            "sign": "Always positive.",
+            "high": "Rising: resistance at or after the filter (clotting fibers, or a kink or clot on the return side).",
+            "low": "Falling: less blood reaching the filter, often an access-side problem.",
+            "act": "Read it with Δp and return pressure: high filter with high Δp points to the filter; high filter with high return points downstream."
+          },
+          {
+            "id": "tmp",
+            "label": "TMP",
+            "short": "TMP",
+            "x": 330,
+            "y": 112,
+            "where": "Calculated across the filter membrane (blood side vs fluid side).",
+            "sign": "Always positive.",
+            "high": "Rising steadily: the membrane is clogging (a protein layer builds), so the effluent pump has to pull harder. A high filtration fraction (above 25%) speeds this up.",
+            "low": "Not a usual concern.",
+            "act": "Trend it hourly. Follow the on-screen guidance when it alarms; expect a filter change if it keeps rising."
+          },
+          {
+            "id": "dp",
+            "label": "Pressure drop (Δp)",
+            "short": "Δp",
+            "x": 395,
+            "y": 112,
+            "where": "Filter pressure minus the pressure as blood leaves the filter.",
+            "sign": "Always positive.",
+            "high": "Rising: clotting inside the hollow fibers. Prismaflex: a Δp more than 100 above the reading written on the filter at the start means it's clotting (SCU 10-901).",
+            "low": "Not a usual concern.",
+            "act": "A rising Δp with a falling filter life: get ready for a set change. Return blood only if the circuit has no clots."
+          },
+          {
+            "id": "effluent",
+            "label": "Effluent",
+            "short": "E",
+            "x": 470,
+            "y": 16,
+            "where": "In the effluent line between the filter and the effluent pump.",
+            "sign": "Positive or negative, depending on therapy and filter condition.",
+            "high": "Rising toward positive: less pull needed.",
+            "low": "Becoming more negative: the effluent pump is pulling harder through a clogging membrane (watch TMP with it).",
+            "act": "Read with TMP. Effluent line or bag blood-tinged: stop and follow the screen (blood leak)."
+          },
+          {
+            "id": "return",
+            "label": "Return",
+            "short": "R",
+            "x": 250,
+            "y": 150,
+            "where": "Blood leaving the set, going back to the patient (deaeration chamber).",
+            "sign": "Always positive.",
+            "high": "More positive: kinked or clamped return line, clot in the return lumen or deaeration chamber, catheter position.",
+            "low": "Dropping: a return disconnection is the danger (blood loss). That's why tubing connects straight to the catheter: stopcocks and needleless connectors hide it.",
+            "act": "Look at the connection first. Check kinks, clamps and the deaeration chamber level (hourly per policy)."
+          }
+        ],
+        "rules": [
+          "Use the on-screen guidance for alarms.",
+          "The same alarm keeps coming back: end treatment.",
+          "Return blood only when the circuit has no clots.",
+          "Tubing connects directly to the catheter: no stopcocks or needleless connectors.",
+          "Troubleshooting fails: call the 24-hour service line, then file a repair request naming the alarms and what you tried."
+        ],
+        "source": "Where and sign: SCU 10-904 terminology attachment. Meanings: vendor CRRT training content; confirm against the PrisMax Operator's Manual (the link in SCU 10-904 now redirects to Vantive)."
+      },
+      "doseBox": {
+        "title": "Effluent dose: two ranges",
+        "style": "policy",
+        "items": [
+          {
+            "item": "Keck terminology sheet: delivered dose should be 20–35 mL/kg/hr"
+          },
+          {
+            "item": "KDIGO: deliver 20–25 mL/kg/hr; prescribe higher (about 25 or more) to cover downtime"
+          },
+          {
+            "item": "Every minute the circuit is down lowers the delivered dose"
+          }
+        ],
+        "note": "Dose is the nephrologist's call. The nurse's lever is downtime: bag changes done fast, alarms answered fast, a failing filter caught early. The ranges differ; neither is wrong to show, but ask nephrology which one they're working to."
+      },
+      "stages": [],
+      "tracks": [
+        {
+          "id": "new",
+          "label": "New to CRRT",
+          "longLabel": "New to CRRT",
+          "benner": "Novice on CRRT (competent ICU nurse, past orientation)",
+          "focus": "Full depth: modes, the circuit, the KeckCare calculation, running and stopping safely.",
+          "depthLabel": "Enough for new to CRRT",
+          "neverSkip": [
+            {
+              "item": "Tubing straight to the catheter: no stopcocks or needleless connectors",
+              "concept": "crrt_setup"
+            },
+            {
+              "item": "Prime no sooner than 60 minutes before connecting",
+              "concept": "crrt_setup"
+            },
+            {
+              "item": "Same alarm keeps coming back: end treatment",
+              "concept": "crrt_circuit"
+            },
+            {
+              "item": "Return blood only when the circuit has no clots",
+              "concept": "crrt_stop"
+            },
+            {
+              "item": "Temperature every 2 hours, BP every hour",
+              "concept": "crrt_running"
+            },
+            {
+              "item": "I/O first, then the CRRT section in the current hour. Never chart CRRT while it's off",
+              "concept": "crrt_calc"
+            }
+          ],
+          "stages": [
+            {
+              "id": "learn",
+              "label": "Learn",
+              "counts": "Baxter/vendor CRRT class completed. Walked every calculator scenario here.",
+              "where": "Vendor class; this page.",
+              "concepts": [
+                "crrt_modes",
+                "crrt_calc"
+              ],
+              "widget": [
+                "box",
+                "crrtcalc"
+              ]
+            },
+            {
+              "id": "see",
+              "label": "See",
+              "counts": "Watched a validated CRRT RN through an initiation, setup to connect.",
+              "where": "Live initiation on 5 West.",
+              "concepts": [
+                "crrt_setup",
+                "crrt_circuit"
+              ],
+              "widget": "circuit"
+            },
+            {
+              "id": "assist",
+              "label": "Assist",
+              "counts": "Ran the hourly checks and calculation beside a validated RN; did a bag change with help.",
+              "where": "Live patient.",
+              "concepts": [
+                "crrt_running",
+                "crrt_downtime"
+              ]
+            },
+            {
+              "id": "do",
+              "label": "Do with a preceptor",
+              "counts": "3 precepted shifts, including an initiation and a filter change.",
+              "where": "Live patient, with a validated CRRT RN.",
+              "concepts": [
+                "crrt_draws",
+                "crrt_stop",
+                "crrt_plasma"
+              ],
+              "watchFor": {
+                "title": "A precepted shift counts only if",
+                "items": [
+                  "Every hour's KeckCare calculation done by the nurse, unaided",
+                  "Hourly pressures documented and read as trends",
+                  "Temperature every 2 hours, BP hourly, deaeration chamber hourly",
+                  "Nephrology called when the goal can't be met or pressors go up"
+                ]
+              }
+            },
+            {
+              "id": "validated",
+              "label": "Validated",
+              "counts": "Vendor class, precepted shifts, superuser sign-off.",
+              "where": "Revalidate at least every 2 calendar years (SCU 10-904). What validation consists of isn't defined in policy: this is current practice.",
+              "concepts": []
+            }
+          ]
+        },
+        {
+          "id": "collab",
+          "label": "CRRT with an HD RN",
+          "longLabel": "Experienced: collaborative (HD RN ran the machine)",
+          "benner": "Advanced beginner on CRRT machine ownership; competent at the bedside",
+          "focus": "Everything the HD RN used to own: setup, prime, bag and filter changes, alarms, termination, and Keck's calculation.",
+          "depthLabel": "Enough for collaborative-experienced",
+          "neverSkip": [
+            {
+              "item": "Tubing straight to the catheter: no stopcocks or needleless connectors",
+              "concept": "crrt_setup"
+            },
+            {
+              "item": "Prime no sooner than 60 minutes before connecting",
+              "concept": "crrt_setup"
+            },
+            {
+              "item": "Same alarm keeps coming back: end treatment",
+              "concept": "crrt_circuit"
+            },
+            {
+              "item": "Return blood only when the circuit has no clots",
+              "concept": "crrt_stop"
+            },
+            {
+              "item": "Temperature every 2 hours, BP every hour",
+              "concept": "crrt_running"
+            },
+            {
+              "item": "I/O first, then the CRRT section in the current hour. Never chart CRRT while it's off",
+              "concept": "crrt_calc"
+            }
+          ],
+          "stages": [
+            {
+              "id": "learn",
+              "label": "Learn",
+              "counts": "Baxter/vendor class completed or confirmed. Walked every calculator scenario here.",
+              "where": "Vendor class; this page.",
+              "concepts": [
+                "crrt_modes",
+                "crrt_calc"
+              ],
+              "widget": [
+                "box",
+                "crrtcalc"
+              ]
+            },
+            {
+              "id": "see",
+              "label": "See",
+              "counts": "Watched a Keck PrisMax initiation, setup to connect: the part the HD RN used to own.",
+              "where": "Live initiation on 5 West.",
+              "concepts": [
+                "crrt_setup",
+                "crrt_circuit"
+              ],
+              "widget": "circuit"
+            },
+            {
+              "id": "assist",
+              "label": "Assist",
+              "counts": "Did setup and prime with a validated RN beside them.",
+              "where": "Live patient.",
+              "concepts": [
+                "crrt_running",
+                "crrt_downtime"
+              ]
+            },
+            {
+              "id": "do",
+              "label": "Do with a preceptor",
+              "counts": "2 precepted shifts: an initiation done by the nurse (setup through connect), a filter or bag change, and one alarm worked to resolution.",
+              "where": "Live patient, with a validated CRRT RN.",
+              "concepts": [
+                "crrt_draws",
+                "crrt_stop",
+                "crrt_plasma"
+              ],
+              "watchFor": {
+                "title": "A precepted shift counts only if",
+                "items": [
+                  "Every hour's KeckCare calculation done by the nurse, unaided",
+                  "Hourly pressures documented and read as trends",
+                  "Temperature every 2 hours, BP hourly, deaeration chamber hourly",
+                  "Nephrology called when the goal can't be met or pressors go up"
+                ]
+              }
+            },
+            {
+              "id": "validated",
+              "label": "Validated",
+              "counts": "Vendor class, precepted shifts, superuser sign-off.",
+              "where": "Revalidate at least every 2 calendar years (SCU 10-904). What validation consists of isn't defined in policy: this is current practice.",
+              "concepts": []
+            }
+          ]
+        },
+        {
+          "id": "solo",
+          "label": "CRRT primary, solo",
+          "longLabel": "Experienced: primary, solo CRRT",
+          "benner": "Competent or proficient on CRRT, new to PrisMax and Keck",
+          "focus": "Confirm, don't teach: PrisMax specifics, the KeckCare calculation, Keck policy lines.",
+          "depthLabel": "Confirm for solo-experienced",
+          "neverSkip": [
+            {
+              "item": "Tubing straight to the catheter: no stopcocks or needleless connectors",
+              "concept": "crrt_setup"
+            },
+            {
+              "item": "Prime no sooner than 60 minutes before connecting",
+              "concept": "crrt_setup"
+            },
+            {
+              "item": "Same alarm keeps coming back: end treatment",
+              "concept": "crrt_circuit"
+            },
+            {
+              "item": "Return blood only when the circuit has no clots",
+              "concept": "crrt_stop"
+            },
+            {
+              "item": "Temperature every 2 hours, BP every hour",
+              "concept": "crrt_running"
+            },
+            {
+              "item": "I/O first, then the CRRT section in the current hour. Never chart CRRT while it's off",
+              "concept": "crrt_calc"
+            }
+          ],
+          "stages": [
+            {
+              "id": "learn",
+              "label": "Learn",
+              "counts": "Confirm PrisMax and Keck policy. Walked every calculator scenario here.",
+              "where": "Vendor class; this page.",
+              "concepts": [
+                "crrt_modes",
+                "crrt_calc"
+              ],
+              "widget": [
+                "box",
+                "crrtcalc"
+              ]
+            },
+            {
+              "id": "see",
+              "label": "See",
+              "counts": "If new to PrisMax, watched one Keck setup. Otherwise skip.",
+              "where": "Live initiation on 5 West.",
+              "concepts": [
+                "crrt_setup",
+                "crrt_circuit"
+              ],
+              "widget": "circuit"
+            },
+            {
+              "id": "assist",
+              "label": "Assist",
+              "counts": "Confirmed on PrisMax: setup, prime, a bag change.",
+              "where": "Live patient.",
+              "concepts": [
+                "crrt_running",
+                "crrt_downtime"
+              ]
+            },
+            {
+              "id": "do",
+              "label": "Do with a preceptor",
+              "counts": "1 precepted shift, including an initiation or a filter change.",
+              "where": "Live patient, with a validated CRRT RN.",
+              "concepts": [
+                "crrt_draws",
+                "crrt_stop",
+                "crrt_plasma"
+              ],
+              "watchFor": {
+                "title": "A precepted shift counts only if",
+                "items": [
+                  "Every hour's KeckCare calculation done by the nurse, unaided",
+                  "Hourly pressures documented and read as trends",
+                  "Temperature every 2 hours, BP hourly, deaeration chamber hourly",
+                  "Nephrology called when the goal can't be met or pressors go up"
+                ]
+              }
+            },
+            {
+              "id": "validated",
+              "label": "Validated",
+              "counts": "Vendor class, precepted shifts, superuser sign-off.",
+              "where": "Revalidate at least every 2 calendar years (SCU 10-904). What validation consists of isn't defined in policy: this is current practice.",
+              "concepts": []
+            }
+          ]
+        }
+      ],
+      "references": [
+        "Keck Medicine of USC. SCU 10-904 Continuous Renal Replacement Therapy Using the PrisMax System, with attachments. (Internal policy.)",
+        "Keck Medicine of USC. SCU 10-901 Continuous Renal Replacement Therapy Using the Prismaflex System. (Internal policy.)",
+        "Keck Medicine of USC. SCU 10-903 Concurrent CRRT and Plasmapheresis. (Internal policy.)",
+        "Keck Medical Center of USC. Changes to CRRT Calculations & Documentation (2022 lesson, v7).",
+        "Lippincott Procedures. Continuous kidney replacement therapy (CKRT): pretreatment, priming and flushing, initiating, intratreatment, monitoring and care, replacing bags, terminating, posttreatment, catheter exit site care. Revised 2026.",
+        "Brain M, et al. Non anti-coagulant factors associated with filter life in CRRT: a systematic review and meta-analysis. BMC Nephrol. 2017;18:69. doi:10.1186/s12882-017-0445-5",
+        "KDIGO Clinical Practice Guideline for Acute Kidney Injury (2012): delivered effluent 20–25 mL/kg/h."
+      ],
+      "evidenceNote": "Filter life without anticoagulation depends on modality (CVVHDF outlasts CVVH in a 2017 meta-analysis), blood flow, catheter function and downtime. Higher hematocrit and replacement rates shorten circuit life. ECMO training at Keck (VAD-202) requires IABP and CRRT validation first."
     }
   ]
 }
