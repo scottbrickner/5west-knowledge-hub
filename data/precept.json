@@ -618,6 +618,154 @@
           "concept": "iabp_removal"
         }
       ]
+    },
+    {
+      "id": "fs_contra",
+      "pathway": "devices",
+      "title": "When not to use it",
+      "slug": null,
+      "slugNote": "Policy: NA 10-132",
+      "why": "The device is wrong for some groins, and you find out before you inflate.",
+      "ask": "Who shouldn't get a FemoStop?",
+      "listenFor": "Severe PVD or critical limb ischemia. Skin necrosis or infection over the site. Arterial injury at or above the inguinal ligament. A hematoma too big or pain too severe to compress. Femoral artery or vein graft. Leg edema, femoral nerve compression or arterial obstruction. Infected pseudoaneurysm.",
+      "depth": {
+        "femostop": "Names the graft and limb-ischemia contraindications without prompting."
+      },
+      "cue": "There's a fem-pop graft on that side. Now what?",
+      "unverified": []
+    },
+    {
+      "id": "fs_setup",
+      "pathway": "devices",
+      "title": "Placement",
+      "slug": null,
+      "slugNote": "Policy: NA 10-132",
+      "why": "A dome in the wrong spot compresses skin, not artery.",
+      "ask": "Show me where the dome goes.",
+      "listenFor": "Belt under the hips, pulled up equally, not twisted. Dome center 1–2 cm above where the arterial sheath enters the skin. Arch level and square. Tubing to the pump, connections tight. Pulses marked first.",
+      "depth": {
+        "femostop": "Places it on the manikin and explains the 1–2 cm."
+      },
+      "cue": "Where does the artery go in compared with the skin hole?",
+      "unverified": []
+    },
+    {
+      "id": "fs_steps",
+      "pathway": "devices",
+      "title": "Pressure steps and the three clocks",
+      "slug": null,
+      "slugNote": "Policy: NA 10-132",
+      "why": "Too much for too long risks the limb; too little and it bleeds.",
+      "ask": "Walk me through the pressures from sheath out to device off.",
+      "listenFor": "Venous out at 20–30, arterial at 60–80. Ordered pressure, typically 10–20 above systolic, no more than 3 minutes. Down to pulse-back (about 20 below systolic) for 15 minutes. Step down 10–20 every 2 minutes. 0 for at least 10 minutes, then off. HR and BP every 3 minutes. Total no more than 45 minutes.",
+      "depth": {
+        "femostop": "Says the sequence and names all three clocks."
+      },
+      "cue": "Your timer says 4 minutes above systolic. What's happening in the foot?",
+      "unverified": [
+        "NA 10-132 removes the venous sheath first; CP 3-167, Lippincott and AACN say arterial first. Flagged to the policy owners.",
+        "NA 10-132 reads '10–20 mmHg patient's systolic'; 'above' appears to be missing."
+      ],
+      "seeAlsoConcepts": [
+        {
+          "pathway": "sheath",
+          "concept": "sheath_order"
+        }
+      ]
+    },
+    {
+      "id": "fs_problems",
+      "pathway": "devices",
+      "title": "Bleeding, oozing and the 45-minute wall",
+      "slug": null,
+      "slugNote": "Policy: NA 10-132",
+      "why": "The branches are where nurses improvise, and the policy already decided.",
+      "ask": "You're stepping down and it starts bleeding. Then: it's only oozing. Then: you're at 44 minutes.",
+      "listenFor": "Excessive bleeding: back to 20 above systolic, restart, notify the provider now. Minor oozing: 60 mmHg for 15 minutes with pulses checked, then step down again. Low pressure (0–30) per order is fine, still within 45 minutes total. Can't come off at 45: call the provider.",
+      "depth": {
+        "femostop": "Handles all three without looking."
+      },
+      "cue": "What happens to the clock when you restart?",
+      "unverified": [
+        "Whether a restart resets the 45-minute total isn't stated in NA 10-132. Confirm."
+      ]
+    },
+    {
+      "id": "fs_after",
+      "pathway": "devices",
+      "title": "After removal",
+      "slug": null,
+      "slugNote": "Policy: NA 10-132",
+      "why": "The device is off; the groin isn't done.",
+      "ask": "It's off. What are the next 6 hours?",
+      "listenFor": "Transparent dressing. Site, sensation and circulation every 15 minutes ×4, every 30 minutes ×2, every hour ×4, then every 4 hours and as needed. Bed rest 6 hours, head of bed below 30°, leg straight, logroll every 2 hours.",
+      "depth": {
+        "femostop": "Lays out the schedule and positioning."
+      },
+      "cue": "Can they bend the other leg?",
+      "unverified": []
+    },
+    {
+      "id": "tr_while_on",
+      "pathway": "devices",
+      "title": "While the band is on",
+      "slug": null,
+      "slugNote": "Policy: NA 10-199",
+      "why": "A radial band fails quietly: the hand tells you first.",
+      "ask": "What are you watching while the band is on?",
+      "listenFor": "Hand circulation, sensation and movement every 15 minutes ×4, every 30 minutes ×2, then hourly. Radial and ulnar pulses, cap refill under 3 seconds, no cyanosis, numbness or pain. Thumb pulse ox with a waveform and SpO₂ above 90%. No BP, draws or new IVs in that arm; wrist straight.",
+      "depth": {
+        "trband": "Names the checks and the arm restrictions."
+      },
+      "cue": "The thumb waveform just went flat. What do you check?",
+      "unverified": []
+    },
+    {
+      "id": "tr_deflate",
+      "pathway": "devices",
+      "title": "Deflation",
+      "slug": null,
+      "slugNote": "Policy: NA 10-199",
+      "why": "Pace matters: too fast and it re-bleeds.",
+      "ask": "The order says it's time. Walk me through it.",
+      "listenFor": "Confirm the order and date-time. Pulse ox on the thumb or index finger. Release 3–5 mL every 10–15 minutes. Bleeds: add air until it stops, wait 15–30 minutes, resume. Clean 5 minutes after the last air: band off, 2×2 and transparent dressing.",
+      "depth": {
+        "trband": "Describes the loop, including the re-inflate step."
+      },
+      "cue": "How much air goes back in if it bleeds?",
+      "unverified": [
+        "NA 10-199 writes 'radial decompression device' in the removal step; it means the compression device."
+      ]
+    },
+    {
+      "id": "tr_after",
+      "pathway": "devices",
+      "title": "After it's off",
+      "slug": null,
+      "slugNote": "Policy: NA 10-199",
+      "why": "The artery is still healing for two days.",
+      "ask": "Band's off. What now, and what do you tell the patient?",
+      "listenFor": "Site every 15 minutes ×4, every 30 minutes ×2, every hour ×2. Limit movement for 6 hours. No lifting or pushing with that arm for 48 hours.",
+      "depth": {
+        "trband": "Gives the schedule and the 48-hour teaching."
+      },
+      "cue": "They want to push themselves up in bed with that hand. What do you say?",
+      "unverified": []
+    },
+    {
+      "id": "tr_call",
+      "pathway": "devices",
+      "title": "When to call",
+      "slug": null,
+      "slugNote": "Policy: NA 10-199",
+      "why": "Two problems: it bleeds, or the hand doesn't get enough blood.",
+      "ask": "What makes you call?",
+      "listenFor": "Bleeding or hematoma: pressure immediately, then notify the provider. Absent radial or ulnar pulse, cap refill over 3 seconds, cyanosis, numbness or pain: notify the procedural provider or their coverage.",
+      "depth": {
+        "trband": "Separates bleeding from ischemia and knows the first move for each."
+      },
+      "cue": "Which one do you treat with your hands before you call?",
+      "unverified": []
     }
   ]
 }

@@ -899,7 +899,7 @@
       "status": "draft",
       "draftNote": "Grounded in CP 3-167, with NA 10-132 for FemoStop and Lippincott where Keck policy is silent. The \"successful removal\" definition is pending manager sign-off. Policy conflicts sit in each concept's Unverified drawer.",
       "policy": "CP 3-167, Arterial and Venous Sheath Removal; NA 10-132, FemoStop; SCU 10-208 after an IABP pull",
-      "intro": "A post-release skill: nobody starts it during orientation. RNs pull femoral arterial sheaths 8 Fr or smaller and femoral venous sheaths, and hold pressure after the provider removes an IABP or Impella. Radial TR bands are out of scope.",
+      "intro": "A post-release skill: nobody starts it during orientation. RNs pull femoral arterial sheaths 8 Fr or smaller and femoral venous sheaths, and hold pressure after the provider removes an IABP or Impella. Radial TR bands are on the compression devices pathway.",
       "principles": [
         "Stages, not dates. Move on when the stage's evidence is there, whenever the next pull shows up.",
         "The task trainer teaches hand position, pressure location and endurance. It can't teach a pulse under your fingers or a vagal drop: those need a live case or a talk-through.",
@@ -1061,7 +1061,11 @@
               }
             ],
             "note": "NA 10-132. FemoStop is a separate validation; this box is a reminder, not training.",
-            "concept": null
+            "concept": null,
+            "link": {
+              "href": "#/pathway/devices/femostop",
+              "label": "FemoStop track →"
+            }
           }
         },
         {
@@ -1201,7 +1205,479 @@
           "title": "Call for",
           "text": "Hematoma, bleeding you can't control, chest pain, limb pain, numbness or tingling, a lost distal pulse."
         }
-      ]
+      ],
+      "introLink": {
+        "href": "#/pathway/devices/trband",
+        "label": "TR band →"
+      }
+    },
+    {
+      "id": "devices",
+      "type": "skill",
+      "layout": "stages",
+      "title": "Compression devices",
+      "longTitle": "Compression devices (FemoStop, TR band)",
+      "unit": "5 West CTICU",
+      "audience": "Skill pathway",
+      "status": "draft",
+      "draftNote": "Grounded in NA 10-132 (FemoStop) and NA 10-199 (radial compression device). Terumo content is labeled where Keck policy is silent. FemoStop's validation bar (manikin demo plus one live) is the hub's: NA 10-132 requires validation but sets no count.",
+      "policy": "NA 10-132, FemoStop; NA 10-199, Radial Compression Devices",
+      "intro": "Two devices, two tracks. FemoStop is a validated skill (NA 10-132). The TR band is reference: NA 10-199 sets no competency requirement. Manual femoral sheath removal lives on its own pathway.",
+      "introLink": {
+        "href": "#/pathway/sheath/new",
+        "label": "Sheath removal →"
+      },
+      "principles": [
+        "Low volume, high stakes. Read the track before the case, not during.",
+        "FemoStop is three clocks running at once. Rehearse them on the manikin before the first live one.",
+        "TR band risk is slow: a quiet hand, a deflation that goes too fast, a re-bleed after it's off.",
+        "Policy first. Manufacturer content is labeled when Keck policy is silent."
+      ],
+      "refresh": true,
+      "refreshTitle": "Before the device",
+      "refreshBlurb": "5-minute refresh: FemoStop pressure steps, TR band deflation",
+      "refreshLede": "Five minutes before you run a FemoStop or deflate a TR band.",
+      "stages": [],
+      "tracks": [
+        {
+          "id": "femostop",
+          "label": "FemoStop",
+          "longLabel": "FemoStop",
+          "benner": "Novice on FemoStop (competent ICU nurse, past orientation)",
+          "focus": "The pressure sequence, the three clocks, the problem branches, contraindications.",
+          "depthLabel": "Enough for FemoStop",
+          "neverSkip": [
+            {
+              "item": "Suprasystolic no more than 3 minutes",
+              "concept": "fs_steps"
+            },
+            {
+              "item": "HR and BP every 3 minutes for the whole run",
+              "concept": "fs_steps"
+            },
+            {
+              "item": "Total compression no more than 45 minutes. Can't come off: call the provider",
+              "concept": "fs_problems"
+            },
+            {
+              "item": "Find the pedal pulse before you hold",
+              "concept": "fs_steps"
+            },
+            {
+              "item": "Check contraindications first: grafts, severe PVD, limb ischemia",
+              "concept": "fs_contra"
+            }
+          ],
+          "femostop": {
+            "title": "FemoStop pressure steps",
+            "intro": "Click through each step. Example patient, SBP 120; your patient's numbers will differ.",
+            "sbp": 120,
+            "ceiling": 45,
+            "steps": [
+              {
+                "id": "setup",
+                "label": "Set up",
+                "p": [
+                  0
+                ],
+                "dur": 2,
+                "pressure": "0 mmHg",
+                "time": "Before the sheath moves",
+                "check": "Order, patent IV, on ECG. Baseline vital signs, pain and neurovascular check; distal pulses marked. Belt level under the hips, not twisted. Dome center 1–2 cm above where the arterial sheath enters the skin; arch level and square."
+              },
+              {
+                "id": "venous",
+                "label": "Venous out",
+                "p": [
+                  25
+                ],
+                "dur": 2,
+                "pressure": "20–30 mmHg",
+                "time": "During venous withdrawal",
+                "check": "If there's a venous sheath. Keep pressure low so you don't milk thrombus into the vessel; a little bleeding is fine. NA 10-132 sequence: CP 3-167 says arterial first (see Unverified)."
+              },
+              {
+                "id": "arterial",
+                "label": "Arterial out",
+                "p": [
+                  70
+                ],
+                "dur": 2,
+                "pressure": "60–80 mmHg",
+                "time": "During arterial withdrawal",
+                "check": "Withdraw the arterial sheath at 60–80 mmHg."
+              },
+              {
+                "id": "supra",
+                "label": "Above systolic",
+                "p": [
+                  135
+                ],
+                "dur": 3,
+                "pressure": "Ordered pressure, typically 10–20 mmHg above systolic",
+                "time": "About 1–3 minutes",
+                "check": "HR and BP every 3 minutes for the whole run. Distal flow is blocked at this pressure.",
+                "clock": "Suprasystolic no more than 3 minutes"
+              },
+              {
+                "id": "hold",
+                "label": "Pulse back, hold",
+                "p": [
+                  100
+                ],
+                "dur": 15,
+                "pressure": "Lowered until the pedal pulse returns (usually about 20 below systolic)",
+                "time": "15 minutes",
+                "check": "Pedal pulse by palpation or Doppler. Site dry.",
+                "clock": "15-minute hold"
+              },
+              {
+                "id": "stepdown",
+                "label": "Step down",
+                "p": [
+                  100,
+                  0
+                ],
+                "dur": 10,
+                "pressure": "Down 10–20 mmHg every 2 minutes",
+                "time": "Until 0 mmHg",
+                "check": "Watch the site at each step. Bleeding or oozing: see the branches below."
+              },
+              {
+                "id": "zero",
+                "label": "Zero, then off",
+                "p": [
+                  0
+                ],
+                "dur": 10,
+                "pressure": "0 mmHg",
+                "time": "At least 10 minutes",
+                "check": "Site dry at 0: loosen the straps and roll the device off. Transparent dressing. Check the catheter tip is intact.",
+                "clock": "Total compression no more than 45 minutes"
+              }
+            ],
+            "branches": [
+              {
+                "label": "Excessive bleeding while stepping down",
+                "text": "Back to 20 mmHg above systolic, start the sequence again, notify the provider now."
+              },
+              {
+                "label": "Minor oozing",
+                "text": "60 mmHg for 15 minutes with distal pulses checked, then step down 10–20 every 2 minutes again."
+              },
+              {
+                "label": "Low pressure per order",
+                "text": "0–30 mmHg allowed (30 mmHg equals a 10-lb sandbag), still within 45 minutes total."
+              },
+              {
+                "label": "Call the provider",
+                "text": "Bleeding or hematoma (mark it), SBP above 150 or below 100, HR below 50, infection signs, excessive discomfort, change in pulse, circulation, sensation or motion."
+              }
+            ],
+            "source": "NA 10-132. Example values are illustrative, not orders."
+          },
+          "schedule": {
+            "title": "Checks after FemoStop removal",
+            "start": "Off",
+            "blocks": [
+              {
+                "label": "Every 15 min ×4",
+                "sub": "first hour",
+                "every": 15,
+                "times": 4
+              },
+              {
+                "label": "Every 30 min ×2",
+                "sub": "second hour",
+                "every": 30,
+                "times": 2
+              },
+              {
+                "label": "Every hour ×4",
+                "sub": "hours 3–6",
+                "every": 60,
+                "times": 4
+              }
+            ],
+            "end": "then every 4 h and as needed",
+            "checks": "Site for hematoma, sensation and circulation distal to it. Bed rest 6 hours, head of bed below 30°, leg straight; logroll every 2 hours.",
+            "note": "NA 10-132."
+          },
+          "stages": [
+            {
+              "id": "learn",
+              "label": "Learn",
+              "counts": "Read NA 10-132 and walked the pressure steps on this page.",
+              "where": "Policy, plus the click-through.",
+              "concepts": [
+                "fs_contra",
+                "fs_setup"
+              ],
+              "widget": "femostop"
+            },
+            {
+              "id": "see",
+              "label": "See",
+              "counts": "Watched a validated RN run a FemoStop from setup to removal.",
+              "where": "Live case, or sim on the manikin.",
+              "concepts": [
+                "fs_steps"
+              ]
+            },
+            {
+              "id": "assist",
+              "label": "Return demo",
+              "counts": "Return demo on the manikin: placement, the full sequence, the three clocks, both problem branches talked through.",
+              "where": "Task trainer or sim manikin, with a validated RN.",
+              "concepts": [
+                "fs_problems"
+              ]
+            },
+            {
+              "id": "do",
+              "label": "Do with a preceptor",
+              "counts": "One supervised live FemoStop application.",
+              "where": "Live case. Buddy onto the next one.",
+              "concepts": [
+                "fs_after"
+              ],
+              "widget": "schedule"
+            },
+            {
+              "id": "validated",
+              "label": "Validated",
+              "counts": "Return demo plus one supervised live application.",
+              "where": "Where it's recorded and how often you revalidate aren't stated in NA 10-132: confirm.",
+              "concepts": []
+            }
+          ],
+          "refreshItems": [
+            {
+              "title": "First",
+              "text": "Order, IV, ECG, baseline neurovascular check, pulses marked. Contraindications ruled out."
+            },
+            {
+              "title": "Place it",
+              "text": "Belt level, not twisted. Dome 1–2 cm above the arterial skin entry. Arch level and square."
+            },
+            {
+              "title": "Sheaths out",
+              "text": "Venous at 20–30 (NA 10-132 order), arterial at 60–80."
+            },
+            {
+              "title": "Three clocks",
+              "text": "Suprasystolic no more than 3 minutes. 15-minute hold at pulse-back pressure. 45 minutes total."
+            },
+            {
+              "title": "Every 3 minutes",
+              "text": "HR and BP for the whole run."
+            },
+            {
+              "title": "Off",
+              "text": "Step down 10–20 every 2 minutes, 0 for at least 10 minutes, then roll it off."
+            }
+          ],
+          "refreshWidgets": [
+            "femostop"
+          ]
+        },
+        {
+          "id": "trband",
+          "label": "TR band",
+          "longLabel": "TR band (radial)",
+          "benner": "Competent ICU nurse; reference only, no sign-off (NA 10-199 sets no competency)",
+          "focus": "The hand checks while it's on, the deflation loop, and when to call.",
+          "intro": "TR bands arrive on cath lab transfers. NA 10-199 sets no competency requirement, so this track is reference and teaching: no validation stage.",
+          "depthLabel": "Enough for the TR band",
+          "neverSkip": [
+            {
+              "item": "No BP, blood draws or new IVs in that arm",
+              "concept": "tr_while_on"
+            },
+            {
+              "item": "Pulse ox on the thumb: waveform and SpO₂ above 90%",
+              "concept": "tr_while_on"
+            },
+            {
+              "item": "Deflate only on the provider's date-and-time order",
+              "concept": "tr_deflate"
+            },
+            {
+              "item": "Bleeding or hematoma: pressure now, then call",
+              "concept": "tr_call"
+            }
+          ],
+          "deflate": {
+            "title": "Deflation (NA 10-199)",
+            "steps": [
+              {
+                "label": "Confirm",
+                "text": "Provider order for the date and time. Pulse ox on the thumb or index finger of that hand."
+              },
+              {
+                "label": "Release",
+                "text": "3–5 mL of air."
+              },
+              {
+                "label": "Wait",
+                "text": "10–15 minutes, then release again."
+              },
+              {
+                "label": "Bleeds?",
+                "text": "Add enough air to stop it, confirm the waveform, wait 15–30 minutes, then go back to Release.",
+                "loop": true
+              },
+              {
+                "label": "All air out",
+                "text": "Site free of bleeding or hematoma for 5 minutes."
+              },
+              {
+                "label": "Off",
+                "text": "Open the Velcro, remove the band. Sterile 2×2 under a transparent occlusive dressing."
+              }
+            ],
+            "source": "NA 10-199. Matches Terumo's removal guideline (3–5 mL every 10–15 minutes; re-inflate and wait 15–30 minutes on bleeding)."
+          },
+          "schedule": {
+            "title": "While the band is on",
+            "start": "Band on",
+            "blocks": [
+              {
+                "label": "Every 15 min ×4",
+                "sub": "first hour",
+                "every": 15,
+                "times": 4
+              },
+              {
+                "label": "Every 30 min ×2",
+                "sub": "second hour",
+                "every": 30,
+                "times": 2
+              },
+              {
+                "label": "Then hourly",
+                "sub": "until it's off",
+                "every": 60,
+                "times": 2
+              }
+            ],
+            "end": "until removal",
+            "checks": "Circulation, sensation and movement of the hand. Radial and ulnar pulses, cap refill, color, numbness, pain. Wrist straight; no lifting or pushing.",
+            "note": "NA 10-199."
+          },
+          "schedule2": {
+            "title": "After it's off",
+            "start": "Off",
+            "blocks": [
+              {
+                "label": "Every 15 min ×4",
+                "sub": "first hour",
+                "every": 15,
+                "times": 4
+              },
+              {
+                "label": "Every 30 min ×2",
+                "sub": "second hour",
+                "every": 30,
+                "times": 2
+              },
+              {
+                "label": "Every hour ×2",
+                "sub": "hours 3–4",
+                "every": 60,
+                "times": 2
+              }
+            ],
+            "checks": "Site for bleeding. Limit movement of that arm for 6 hours; no lifting or pushing with it for 48 hours.",
+            "note": "NA 10-199."
+          },
+          "stages": [
+            {
+              "id": "learn",
+              "label": "Learn",
+              "counts": "Read NA 10-199; can walk through the hand checks and the deflation loop.",
+              "where": "Policy, plus this page.",
+              "concepts": [
+                "tr_while_on",
+                "tr_deflate"
+              ],
+              "widget": [
+                "schedule",
+                "deflate"
+              ],
+              "box": {
+                "title": "Patency check: Terumo, not Keck policy",
+                "style": "policy",
+                "items": [
+                  {
+                    "item": "Pulse ox on the thumb or index finger, waveform showing"
+                  },
+                  {
+                    "item": "Compress the ulnar artery at the wrist"
+                  },
+                  {
+                    "item": "Waveform holds: the radial artery is still open (patent hemostasis)"
+                  },
+                  {
+                    "item": "Waveform gone: the band is occluding the radial artery"
+                  }
+                ],
+                "note": "Terumo's reverse Barbeau test. NA 10-199 asks only for a thumb waveform with SpO₂ above 90%; flagged for the policy review. Keeping the artery open while it heals is the main defense against radial artery occlusion.",
+                "concept": null
+              }
+            },
+            {
+              "id": "see",
+              "label": "See",
+              "counts": "Watched or did a band deflation alongside an experienced RN.",
+              "where": "Live case: cath lab transfers.",
+              "concepts": [
+                "tr_after",
+                "tr_call"
+              ],
+              "widget": "schedule2"
+            }
+          ],
+          "refreshItems": [
+            {
+              "title": "That arm",
+              "text": "No BP, no draws, no new IVs. Existing IVs can stay."
+            },
+            {
+              "title": "While on",
+              "text": "Hand checks every 15 min ×4, every 30 min ×2, then hourly. Thumb waveform, SpO₂ above 90%."
+            },
+            {
+              "title": "Deflate",
+              "text": "Only on the ordered date and time. 3–5 mL every 10–15 minutes."
+            },
+            {
+              "title": "Bleeds",
+              "text": "Air back in until it stops, wait 15–30 minutes, resume."
+            },
+            {
+              "title": "Off",
+              "text": "Clean 5 minutes after the last air: band off, 2×2 and transparent dressing."
+            },
+            {
+              "title": "After",
+              "text": "Every 15 min ×4, 30 min ×2, hour ×2. No lifting or pushing for 48 hours."
+            }
+          ],
+          "refreshWidgets": [
+            "deflate"
+          ]
+        }
+      ],
+      "references": [
+        "Keck Medicine of USC. NA 10-132 FemoStop. (Internal policy; open via PolicyStat/SharePoint.)",
+        "Keck Medicine of USC. NA 10-199 Radial Compression Devices. (Internal policy.)",
+        "Lippincott Procedures. Femoral compression device use. Revised November 2026.",
+        "Terumo. TR Band removal guidelines (poster). terumois.com.",
+        "Terumo. TR Band application and removal guidelines (reverse Barbeau / patent hemostasis). terumois.com."
+      ],
+      "evidenceNote": "Terumo ties how long a TR band stays on to the heparin dose (about 60 minutes at 50 units/kg or less, longer above). Keck uses the provider's date-and-time order. FemoStop: Keck's steps are more specific than Lippincott's, which defers to the manufacturer and the provider.",
+      "refreshSource": "Sources: NA 10-132 and NA 10-199."
     }
   ]
 }

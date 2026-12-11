@@ -809,7 +809,7 @@ input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; a
 
 /* skill pathways */
 .pw-shelf-label { margin-top: 28px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
-.sk-spine { max-width: 1240px; margin: 8px auto 0; padding: 0 20px; display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 6px; }
+.sk-spine { max-width: 1240px; margin: 8px auto 0; padding: 0 20px; display: grid; grid-template-columns: repeat(var(--n, 5), minmax(0,1fr)); gap: 6px; }
 .sk-step { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-left: 3px solid currentColor; font-size: 13.5px; font-weight: 700; color: var(--ink); }
 .sk-step span { font-family: var(--font-accent); font-weight: 800; font-size: 18px; }
 .sk-step:hover { text-decoration: none; filter: brightness(0.97); }
@@ -895,4 +895,53 @@ input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; a
   .lad-row { grid-template-columns: 1fr; gap: 4px; }
   .sch-strip { flex-direction: column; }
   .sch-block { flex: none !important; }
+}
+
+/* ---------- compression devices: FemoStop click-through, TR band deflation ---------- */
+.fs-steps button span { font-family: var(--font-accent); font-weight: 800; margin-right: 2px; }
+.fs-svg { width: 100%; max-width: 720px; height: auto; display: block; }
+.fs-grid { stroke: var(--hairline); stroke-width: 1; }
+.fs-axis { font-size: 10px; fill: var(--dim); font-family: var(--font-primary); }
+.fs-lbl { font-size: 10px; fill: var(--dim); font-family: var(--font-primary); }
+.fs-ceil-lbl { fill: var(--tint-danger-ink); font-weight: 700; }
+.fs-sbp { stroke: var(--dim); stroke-width: 1; stroke-dasharray: 4 3; }
+.fs-ceiling { stroke: var(--tint-danger-ink); stroke-width: 1.5; stroke-dasharray: 5 3; }
+.fs-band { fill: transparent; }
+.fs-band.on { fill: var(--tint-caution-bg); }
+.fs-line { fill: none; stroke: var(--primary); stroke-width: 2.5; stroke-linejoin: round; }
+.fs-dl { margin: 6px 0 0; }
+.fs-dl div { display: grid; grid-template-columns: 110px 1fr; gap: 10px; padding: 6px 0; border-top: 1px solid var(--hairline); }
+.fs-dl dt { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--dim); padding-top: 2px; }
+.fs-dl dd { margin: 0; font-size: 14px; color: var(--ink); }
+.fs-clock dt, .fs-clock dd { color: var(--tint-danger-ink); font-weight: 700; }
+.fs-branches { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; margin-top: 12px; }
+.fs-branches div { border-top: 2px solid var(--tint-caution-ink); padding-top: 6px; }
+.fs-branches strong { font-size: 14px; color: var(--ink); }
+.fs-branches p { margin: 2px 0 0; font-size: 13.5px; }
+.dfl-chain { list-style: none; counter-reset: dfl; margin: 10px 0 0; padding: 0; }
+.dfl-chain li { counter-increment: dfl; display: grid; grid-template-columns: 30px 180px 1fr; gap: 10px; padding: 7px 0; border-top: 1px solid var(--hairline); font-size: 14px; }
+.dfl-chain li::before { content: counter(dfl); font-family: var(--font-accent); font-weight: 800; color: var(--primary); }
+.dfl-chain li strong { color: var(--ink); }
+.dfl-chain li.loop { background: var(--tint-caution-bg); padding-left: 6px; }
+.dfl-chain li.loop::before { content: "↺"; color: var(--tint-caution-ink); }
+.sk-boxlink { display: inline-block; margin-top: 8px; }
+.jt-section { margin-top: 24px; border-top: 3px solid var(--ink); padding-top: 10px; }
+.jt-h2 { font-size: 20px; margin: 0 0 6px; color: var(--ink); display: flex; align-items: baseline; gap: 12px; }
+@media (max-width: 760px) {
+  .fs-branches { grid-template-columns: 1fr; }
+  .dfl-chain li { grid-template-columns: 26px 1fr; }
+  .dfl-chain li span { grid-column: 2; }
+}
+
+@media (max-width: 760px) {
+  .fs .iw-fig { overflow-x: auto; }
+  .fs-svg { min-width: 560px; }
+}
+@media (max-width: 760px) {
+  .sk-stage { grid-template-columns: minmax(0, 1fr); }
+  .sk-stage > *, .pw-weeks, .pw-layout > * { min-width: 0; }
+}
+@media (max-width: 760px) {
+  .pw-neverskip li { flex-direction: column; gap: 2px; }
+  .pw-neverskip li a { white-space: normal; }
 }
