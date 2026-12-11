@@ -883,6 +883,324 @@
           "title": "Stuck on an alarm",
           "text": "Appendix A and C troubleshooting. Getinge support: 1-888-943-8872 (listed in SCU 10-208)."
         }
+      ],
+      "refreshTitle": "Before your next balloon",
+      "refreshBlurb": "5-minute refresh: timing, never-skip items, pump failure",
+      "refreshLede": "Five minutes before you take a balloon patient."
+    },
+    {
+      "id": "sheath",
+      "type": "skill",
+      "layout": "stages",
+      "title": "Sheath removal",
+      "longTitle": "Femoral sheath removal (arterial and venous)",
+      "unit": "5 West CTICU",
+      "audience": "Skill pathway",
+      "status": "draft",
+      "draftNote": "Grounded in CP 3-167, with NA 10-132 for FemoStop and Lippincott where Keck policy is silent. The \"successful removal\" definition is pending manager sign-off. Policy conflicts sit in each concept's Unverified drawer.",
+      "policy": "CP 3-167, Arterial and Venous Sheath Removal; NA 10-132, FemoStop; SCU 10-208 after an IABP pull",
+      "intro": "A post-release skill: nobody starts it during orientation. RNs pull femoral arterial sheaths 8 Fr or smaller and femoral venous sheaths, and hold pressure after the provider removes an IABP or Impella. Radial TR bands are out of scope.",
+      "principles": [
+        "Stages, not dates. Move on when the stage's evidence is there, whenever the next pull shows up.",
+        "The task trainer teaches hand position, pressure location and endurance. It can't teach a pulse under your fingers or a vagal drop: those need a live case or a talk-through.",
+        "Only femoral arterial removals count toward the three. Venous pulls and MCS hemostasis are taught alongside.",
+        "FemoStop is its own validation (NA 10-132). This page carries its key numbers for validated users only."
+      ],
+      "refresh": true,
+      "refreshTitle": "Before you pull",
+      "refreshBlurb": "5-minute refresh: go/no-go, pressure times, check schedule",
+      "refreshLede": "Five minutes before you pull a femoral sheath.",
+      "goNoGo": {
+        "title": "Go / no-go",
+        "note": "All boxes, every pull.",
+        "groups": [
+          {
+            "label": "Order and people",
+            "items": [
+              "Provider order",
+              "Provider immediately available in-house",
+              "Two staff present, or a second RN within calling distance",
+              "Arterial sheath 8 Fr or smaller"
+            ]
+          },
+          {
+            "label": "Patient",
+            "items": [
+              "Stable vital signs, SBP below 180",
+              "ACT 170 or under",
+              "Platelets above 50,000",
+              "Pedal pulses palpable or by Doppler",
+              "No hematoma",
+              "No active bleeding disorder"
+            ]
+          },
+          {
+            "label": "At the bedside",
+            "items": [
+              "Patent IV",
+              "ECG monitoring",
+              "Atropine 1 mg",
+              "500 mL NS"
+            ]
+          }
+        ],
+        "stop": "Don't pull. Call the provider.",
+        "source": "CP 3-167. The numbers are Keck's own; not checked against outside sources."
+      },
+      "ladder": {
+        "title": "Manual pressure: minimum times",
+        "intro": "Firm pressure, pedal pulse kept.",
+        "rungs": [
+          {
+            "label": "Venous",
+            "sub": "any femoral venous sheath",
+            "min": 10,
+            "text": "10+ min",
+            "tone": "ven"
+          },
+          {
+            "label": "Arterial, diagnostic",
+            "sub": "cath only",
+            "min": 20,
+            "text": "15–20+ min",
+            "tone": "art"
+          },
+          {
+            "label": "Arterial, interventional",
+            "sub": "PCI, more anticoagulation",
+            "min": 30,
+            "text": "30+ min",
+            "tone": "art"
+          },
+          {
+            "label": "IABP or large-bore",
+            "sub": "after the provider pulls",
+            "min": 45,
+            "text": "45+ min",
+            "tone": "art"
+          }
+        ],
+        "foot": "Still bleeding when you release? Another 20 minutes. Avoid prolonged venous compression (thrombosis risk).",
+        "source": "Times: CP 3-167. Venous compression caution: Lippincott."
+      },
+      "schedule": {
+        "title": "Checks after removal",
+        "blocks": [
+          {
+            "label": "Every 15 min ×4",
+            "sub": "first hour",
+            "every": 15,
+            "times": 4
+          },
+          {
+            "label": "Every 30 min ×2",
+            "sub": "second hour",
+            "every": 30,
+            "times": 2
+          },
+          {
+            "label": "Every hour ×4",
+            "sub": "hours 3–6",
+            "every": 60,
+            "times": 4
+          }
+        ],
+        "checks": "Site, distal pulses and circulation, vital signs. Leg straight 4–6 hours or per order.",
+        "note": "CP 3-167. NA 10-132 adds every 4 hours after that. Before walking and before discharge: re-check for bleeding, hematoma, a bruit or lost pulses."
+      },
+      "stages": [
+        {
+          "id": "learn",
+          "label": "Learn",
+          "counts": "Read CP 3-167 and talked through go/no-go, technique and pressure times with a validated RN.",
+          "where": "Policy, plus the task trainer for hand position and endurance.",
+          "concepts": [
+            "sheath_gonogo",
+            "sheath_technique"
+          ],
+          "widget": [
+            "gonogo",
+            "ladder"
+          ]
+        },
+        {
+          "id": "see",
+          "label": "See",
+          "counts": "Watched a validated RN pull a femoral sheath start to finish, through the first set of checks.",
+          "where": "Live case. Sim or a talk-through if none comes up.",
+          "concepts": [
+            "sheath_order",
+            "sheath_vasovagal"
+          ]
+        },
+        {
+          "id": "assist",
+          "label": "Assist",
+          "counts": "Held pressure, or ran the checks and charting, on a pull a validated RN led.",
+          "where": "Live case; task trainer for pressure.",
+          "concepts": [
+            "sheath_after",
+            "sheath_complications"
+          ],
+          "widget": "schedule",
+          "box": {
+            "title": "FemoStop key numbers: validated users only",
+            "style": "policy",
+            "items": [
+              {
+                "item": "Withdraw the sheath at 60–80 mmHg"
+              },
+              {
+                "item": "Suprasystolic pressure no more than 3 minutes"
+              },
+              {
+                "item": "45 minutes maximum total"
+              },
+              {
+                "item": "Call the provider: SBP above 150 or below 100, HR below 50"
+              }
+            ],
+            "note": "NA 10-132. FemoStop is a separate validation; this box is a reminder, not training.",
+            "concept": null
+          }
+        },
+        {
+          "id": "do",
+          "label": "Do with a preceptor",
+          "counts": "Three successful femoral arterial sheath removals outside the cath lab (CP 3-167).",
+          "where": "Live cases. Buddy onto the next pull.",
+          "concepts": [
+            "sheath_mcs_hemostasis"
+          ],
+          "watchFor": {
+            "title": "Successful means (draft, pending manager sign-off)",
+            "items": [
+              "Go/no-go met and documented before the pull",
+              "Hemostasis within the expected time, without the provider taking over",
+              "No hematoma at the 1-hour check",
+              "Full documentation: pre-pull criteria, times, checks, any events"
+            ]
+          }
+        },
+        {
+          "id": "validated",
+          "label": "Validated",
+          "counts": "Three successful arterial removals documented and signed off.",
+          "where": "Where it's recorded and how often you revalidate aren't stated in CP 3-167: confirm.",
+          "concepts": []
+        }
+      ],
+      "tracks": [
+        {
+          "id": "new",
+          "label": "New to sheath removal",
+          "longLabel": "New to sheath removal",
+          "benner": "Novice on sheath removal (competent ICU nurse, past orientation)",
+          "focus": "Full depth: go/no-go, technique, pressure times, order, vagal response, the check schedule.",
+          "depthLabel": "Enough for new to sheath removal",
+          "neverSkip": [
+            {
+              "item": "Every go/no-go box checked before you touch the sheath",
+              "concept": "sheath_gonogo"
+            },
+            {
+              "item": "Atropine 1 mg and 500 mL NS at the bedside, IV patent, on the monitor",
+              "concept": "sheath_gonogo"
+            },
+            {
+              "item": "Arterial sheath larger than 8 Fr: the provider pulls it",
+              "concept": "sheath_gonogo"
+            },
+            {
+              "item": "Resistance on withdrawal: stop and call the provider",
+              "concept": "sheath_technique"
+            },
+            {
+              "item": "Pressure times are minimums. Keep the pedal pulse while you hold",
+              "concept": "sheath_technique"
+            },
+            {
+              "item": "Leg straight and checks on schedule after the pull",
+              "concept": "sheath_after"
+            }
+          ]
+        },
+        {
+          "id": "exp",
+          "label": "Pulled sheaths elsewhere",
+          "longLabel": "Pulled sheaths elsewhere",
+          "benner": "Competent or proficient on sheath removal, new to Keck policy",
+          "focus": "Confirm, don't teach: Keck's go/no-go numbers, pressure times, the order step and the check schedule.",
+          "depthLabel": "Confirm for experienced",
+          "neverSkip": [
+            {
+              "item": "Every go/no-go box checked before you touch the sheath",
+              "concept": "sheath_gonogo"
+            },
+            {
+              "item": "Atropine 1 mg and 500 mL NS at the bedside, IV patent, on the monitor",
+              "concept": "sheath_gonogo"
+            },
+            {
+              "item": "Arterial sheath larger than 8 Fr: the provider pulls it",
+              "concept": "sheath_gonogo"
+            },
+            {
+              "item": "Resistance on withdrawal: stop and call the provider",
+              "concept": "sheath_technique"
+            },
+            {
+              "item": "Pressure times are minimums. Keep the pedal pulse while you hold",
+              "concept": "sheath_technique"
+            },
+            {
+              "item": "Leg straight and checks on schedule after the pull",
+              "concept": "sheath_after"
+            }
+          ]
+        }
+      ],
+      "references": [
+        "Keck Medicine of USC. CP 3-167 Arterial and Venous Sheath Removal (reviewed 07/22/2025). (Internal policy; open via PolicyStat/SharePoint.)",
+        "Keck Medicine of USC. NA 10-132 FemoStop. (Internal policy.)",
+        "Keck Medicine of USC. SCU 10-208 Intra-Aortic Balloon Pump. (Internal policy.)",
+        "Lippincott Procedures. Arterial and venous sheath removal; Femoral compression device use. Revised November 2026.",
+        "Wang et al. 2024 meta-analysis on early ambulation after transfemoral catheterization, as cited in the Lippincott sheath removal procedure."
+      ],
+      "evidenceNote": "Arterial-first is convention, not trial evidence: nothing compares the two orders, so the page cites CP 3-167 only. Early-ambulation evidence (Wang 2024) suggests shorter bed rest after femoral cath is safe; Keck's 4–6 hours stands. CP 3-167 cites the AACN 7th edition; Lippincott now cites the 8th.",
+      "refreshItems": [
+        {
+          "title": "Go/no-go",
+          "text": "Every box on the card above. Any box empty: don't pull, call the provider."
+        },
+        {
+          "title": "Order",
+          "text": "Arterial out first, venous 5–10 minutes later, then 10 more minutes of pressure on both (per CP 3-167)."
+        },
+        {
+          "title": "Hands",
+          "text": "Aspirate and flush. Three fingers 1–2 cm above the skin puncture. Withdraw on exhale, let a small spurt clear any clot, then firm pressure with the pedal pulse kept."
+        },
+        {
+          "title": "Resistance",
+          "text": "Stop. Don't force it. Call the provider."
+        },
+        {
+          "title": "Vagal",
+          "text": "Bradycardia and hypotension. Keep holding, call for help and the provider, atropine and fluids per order."
+        },
+        {
+          "title": "Protamine",
+          "text": "Only if ordered. Over at least 5 minutes; caution with patients on NPH insulin."
+        },
+        {
+          "title": "After",
+          "text": "Every 15 min ×4, every 30 min ×2, every hour ×4. Leg straight 4–6 hours or per order."
+        },
+        {
+          "title": "Call for",
+          "text": "Hematoma, bleeding you can't control, chest pain, limb pain, numbness or tingling, a lost distal pulse."
+        }
       ]
     }
   ]

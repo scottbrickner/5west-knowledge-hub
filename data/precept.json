@@ -476,10 +476,148 @@
       "listenFor": "Provider removes it. Heparin off at least 2 hours before, per order; PTT or ACT checked. After: site and pulses every 15 minutes ×4, then every 30 minutes ×2; head of bed 30° or lower and leg immobilized about 4–6 hours; heparin restart per order.",
       "depth": {
         "new": "Lists the pre-removal checks and the post-removal schedule.",
-        "exp": "Confirm Keck's post-removal check schedule and hemostasis device."
+        "exp": "Confirm Keck's post-removal check schedule and who holds pressure."
       },
       "cue": "What are you watching for in the first hour after it's out?",
+      "unverified": [],
+      "seeAlsoConcepts": [
+        {
+          "pathway": "sheath",
+          "concept": "sheath_mcs_hemostasis"
+        }
+      ]
+    },
+    {
+      "id": "sheath_gonogo",
+      "pathway": "sheath",
+      "title": "Go/no-go and setup",
+      "slug": null,
+      "slugNote": "Policy: CP 3-167",
+      "why": "Most bad pulls go wrong before the sheath moves: wrong patient, wrong numbers, nothing at the bedside.",
+      "ask": "Walk me through what has to be true before you touch the sheath.",
+      "listenFor": "Order, provider in-house, second person close. SBP below 180, ACT 170 or under, platelets above 50,000, pulses present, no hematoma, no bleeding disorder. IV patent, on the monitor, atropine 1 mg and 500 mL NS at the bedside. Arterial over 8 Fr is the provider's.",
+      "depth": {
+        "new": "Names every criterion and where each number comes from.",
+        "exp": "Confirm Keck's thresholds and the 8 Fr limit against what they used before."
+      },
+      "cue": "If the vagal hits at minute two, what do you reach for?",
+      "unverified": [
+        "The go/no-go numbers are Keck-specific (CP 3-167); not checked against outside sources."
+      ]
+    },
+    {
+      "id": "sheath_technique",
+      "pathway": "sheath",
+      "title": "Technique and pressure",
+      "slug": null,
+      "slugNote": "Policy: CP 3-167",
+      "why": "Pressure in the wrong spot looks like pressure and still bleeds.",
+      "ask": "Show me where your fingers go and how long you hold.",
+      "listenFor": "Aspirate and flush first. Three fingers 1–2 cm above the skin puncture, over the arterial entry. Withdraw on exhale without crushing the sheath, small spurt, then firm pressure with the pedal pulse kept. Minimums: venous 10, diagnostic 15–20, interventional 30, IABP or large-bore 45. Still bleeding: another 20. Resistance: stop and call.",
+      "depth": {
+        "new": "Demonstrates on the task trainer and names the times by sheath type.",
+        "exp": "Confirm the times and the protamine rule; watch one hold."
+      },
+      "cue": "Where is the artery actually entered compared with the skin puncture?",
+      "unverified": [
+        "Protamine, if ordered: over at least 5 minutes; caution with NPH insulin (CP 3-167)."
+      ]
+    },
+    {
+      "id": "sheath_order",
+      "pathway": "sheath",
+      "title": "Which sheath first",
+      "slug": null,
+      "slugNote": "Policy: CP 3-167",
+      "why": "Two Keck documents disagree. The hub follows CP 3-167.",
+      "ask": "You've got an arterial and a venous sheath. What's the sequence?",
+      "listenFor": "Arterial out first. Venous out 5–10 minutes later. Then 10 more minutes of pressure on both sites (per CP 3-167).",
+      "depth": {
+        "new": "States the sequence and the timing.",
+        "exp": "Confirm it, especially if their last hospital pulled venous first."
+      },
+      "cue": "Which site needs the longer hold?",
+      "unverified": [
+        "NA 10-132 (FemoStop) says venous out first; CP 3-167, Lippincott and AACN say arterial first. Flagged to the policy owners.",
+        "No trial compares the two orders; arterial-first is practice convention."
+      ]
+    },
+    {
+      "id": "sheath_vasovagal",
+      "pathway": "sheath",
+      "title": "Vasovagal response",
+      "slug": null,
+      "slugNote": "Policy: CP 3-167",
+      "why": "It's the emergency you're most likely to see, and it starts while your hands are busy.",
+      "ask": "Heart rate drops to the 40s and the pressure follows. What now?",
+      "listenFor": "Recognize it: bradycardia and hypotension, often with nausea, sweating, pallor. Keep holding pressure, call for help and the provider, atropine and fluids per order. That's why they're at the bedside.",
+      "depth": {
+        "new": "Names the signs and the first moves.",
+        "exp": "Confirm Keck's bedside setup and who gives what."
+      },
+      "cue": "Your hands are on the groin. Who's pushing the atropine?",
       "unverified": []
+    },
+    {
+      "id": "sheath_after",
+      "pathway": "sheath",
+      "title": "After the pull",
+      "slug": null,
+      "slugNote": "Policy: CP 3-167",
+      "why": "The pull takes 20 minutes; the next 6 hours are where complications show up.",
+      "ask": "It's out and holding. What does the next 6 hours look like?",
+      "listenFor": "Site, distal pulses, circulation and vital signs every 15 minutes ×4, every 30 minutes ×2, every hour ×4. Leg straight 4–6 hours or per order. Before walking: re-check for bleeding, hematoma, bruit, pulses.",
+      "depth": {
+        "new": "Lays out the schedule and the activity rules.",
+        "exp": "Confirm the schedule and bed-rest length; they vary by hospital."
+      },
+      "cue": "When does the patient first get to bend that leg?",
+      "unverified": [
+        "Bed rest: CP 3-167 says 4–6 hours or per order; NA 10-132 says 6 hours with head of bed below 30°.",
+        "After an IABP pull, SCU 10-208 lists every 15 minutes ×4 then every 30 minutes ×2; CP 3-167 adds every hour ×4. The hub shows the CP 3-167 schedule until they're reconciled."
+      ]
+    },
+    {
+      "id": "sheath_complications",
+      "pathway": "sheath",
+      "title": "When to call",
+      "slug": null,
+      "slugNote": "Policy: CP 3-167",
+      "why": "Groin complications can be quiet: a bleed can go backward instead of out.",
+      "ask": "What would make you call the provider in the first 6 hours?",
+      "listenFor": "Any go/no-go criterion not met, hematoma, bleeding you can't control, a vagal reaction, chest pain, limb pain, numbness or tingling, a lost distal pulse, a new bruit (pseudoaneurysm or AV fistula).",
+      "depth": {
+        "new": "Names the call criteria and what a bruit means.",
+        "exp": "Confirm the call list; ask how they've caught a hidden bleed."
+      },
+      "cue": "Pressure's dropping and the groin looks clean. What are you thinking?",
+      "unverified": [
+        "Retroperitoneal bleed (back or flank pain, falling pressure with a clean site) is general practice, not CP 3-167 wording. Confirm."
+      ]
+    },
+    {
+      "id": "sheath_mcs_hemostasis",
+      "pathway": "sheath",
+      "title": "Hemostasis after IABP or Impella",
+      "slug": null,
+      "slugNote": "Policy: CP 3-167",
+      "why": "The provider pulls the device; the hold and the hours after are the nurse's.",
+      "ask": "The balloon's coming out. What's your part?",
+      "listenFor": "Provider removes the device. Hold manual pressure at least 45 minutes, pulse kept, then the post-removal checks and leg rules. FemoStop only if you're validated on it (NA 10-132).",
+      "depth": {
+        "new": "Knows the 45-minute minimum and the post-removal schedule.",
+        "exp": "Confirm Keck's minimum and who pulls what."
+      },
+      "cue": "Why does a large-bore site need twice the time of a diagnostic one?",
+      "unverified": [
+        "Post-IABP check schedule differs between SCU 10-208 and CP 3-167; see After the pull."
+      ],
+      "seeAlsoConcepts": [
+        {
+          "pathway": "iabp",
+          "concept": "iabp_removal"
+        }
+      ]
     }
   ]
 }

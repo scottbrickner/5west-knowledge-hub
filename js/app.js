@@ -503,7 +503,7 @@
             <h2>${esc(p.title)} <span class="pw-unit">${esc(p.longTitle || p.unit || "")}</span></h2>
             ${p.status === "draft" ? `<span class="pw-flag">Draft</span>` : ""}
             ${p.id === "ct" && RECOVERY ? `<a class="pw-index-recovery" href="#/recovery"><strong>${esc(RECOVERY.title)}</strong><span>The 5 West standard: primary RN and second nurse, what counts, the emergency walkthrough</span></a>` : ""}
-            ${p.refresh ? `<a class="pw-index-recovery" href="#/refresh/${esc(p.id)}"><strong>Before your next balloon</strong><span>5-minute refresh: timing, never-skip items, pump failure</span></a>` : ""}
+            ${p.refresh ? `<a class="pw-index-recovery" href="#/refresh/${esc(p.id)}"><strong>${esc(refreshTitle(p))}</strong><span>${esc(p.refreshBlurb || "5-minute refresh")}</span></a>` : ""}
             <div class="pw-index-tracks">
               ${(p.tracks || []).map((t) => `
                 <a class="pw-index-track" href="${trackLink(p, t)}">
@@ -528,6 +528,13 @@
     const cardHref = card ? `#/card/${esc(card.slug)}?from=${esc(track.id)}` : null;
     const also = (concept.alsoSee || []).map((s) => CARDS_BY_SLUG.get(s)).filter(Boolean);
     const depth = concept.depth && concept.depth[track.id];
+    const xlinks = (concept.seeAlsoConcepts || []).map((x) => {
+      const xp = getPathway(x.pathway);
+      const xc = CONCEPTS.get(x.concept);
+      if (!xp || !xc) return "";
+      const xt = getTrack(xp, track.id) || xp.tracks[0];
+      return `<a href="#/pathway/${esc(xp.id)}/${esc(xt.id)}?at=${esc(xc.id)}">${esc(xp.title)}: ${esc(xc.title)}</a>`;
+    }).filter(Boolean);
     return `
       <article class="pw-concept">
         <header class="pw-concept-head">
@@ -542,6 +549,7 @@
           ${depth ? `<div class="pw-depth"><dt>${esc(track.depthLabel || `Enough for ${track.label.toLowerCase()}`)}</dt><dd>${esc(depth)}</dd></div>` : ""}
           <div><dt>If stuck, cue</dt><dd>${esc(concept.cue)}</dd></div>
         </dl>
+        ${xlinks.length ? `<div class="pw-also">Related skill: ${xlinks.join(" · ")}</div>` : ""}
         ${also.length ? `<div class="pw-also">Also see: ${also.map((c) => `<a href="#/card/${esc(c.slug)}?from=${esc(track.id)}">${esc(c.title)}</a>`).join(" · ")}</div>` : ""}
         ${(concept.unverified || []).length ? `
           <details class="pw-unverified">
@@ -766,7 +774,66 @@
       </div>`;
   }
 
-  function renderSkill(pathway, track) {
+  function refreshTitle(p) { return p.refreshTitle || "Before the next case"; }
+
+  // go/no-go card: every item must be yes before the pull
+  function goNoGoHtml(g) {
+    return `
+      <div class="gg">
+        <div class="gg-head"><span class="pw-week-label">${esc(g.title)}</span>${g.note ? `<p>${esc(g.note)}</p>` : ""}</div>
+        <div class="gg-cols">${g.groups.map((gr) => `
+          <div class="gg-col"><h4>${esc(gr.label)}</h4><ul>${gr.items.map((i) => `<li><span class="gg-box" aria-hidden="true"></span>${esc(i)}</li>`).join("")}</ul></div>`).join("")}
+        </div>
+        ${g.stop ? `<p class="gg-stop"><strong>Any box empty?</strong> ${esc(g.stop)}</p>` : ""}
+        ${g.source ? `<p class="pw-side-note">${esc(g.source)}</p>` : ""}
+      </div>`;
+  }
+
+  // pressure-time ladder: minimum manual pressure by sheath type
+  function ladderHtml(l) {
+    const max = Math.max(...l.rungs.map((r) => r.min));
+    return `
+      <div class="lad">
+        <span class="pw-week-label">${esc(l.title)}</span>
+        ${l.intro ? `<p class="lad-intro">${esc(l.intro)}</p>` : ""}
+        <div class="lad-rows">${l.rungs.map((r) => `
+          <div class="lad-row">
+            <div class="lad-label"><strong>${esc(r.label)}</strong>${r.sub ? `<span>${esc(r.sub)}</span>` : ""}</div>
+            <div class="lad-track"><div class="lad-bar lad-${esc(r.tone || "art")}" style="width:${(r.min / max) * 100}%"><span>${esc(r.text)}</span></div></div>
+          </div>`).join("")}
+        </div>
+        ${l.foot ? `<p class="lad-foot">${esc(l.foot)}</p>` : ""}
+        ${l.source ? `<p class="pw-side-note">${esc(l.source)}</p>` : ""}
+      </div>`;
+  }
+
+  // check-schedule strip: blocks sized by elapsed time
+  function scheduleHtml(sc) {
+    const total = sc.blocks.reduce((a, b) => a + b.every * b.times, 0);
+    return `
+      <div class="sch">
+        <span class="pw-week-label">${esc(sc.title)}</span>
+        <div class="sch-strip">${sc.blocks.map((b) => `
+          <div class="sch-block" style="flex:${b.every * b.times}">
+            <div class="sch-ticks">${Array.from({ length: b.times }, () => `<i></i>`).join("")}</div>
+            <strong>${esc(b.label)}</strong><span>${esc(b.sub || "")}</span>
+          </div>`).join("")}
+        </div>
+        <div class="sch-axis"><span>Pull</span><span>~${Math.round(total / 60)} h</span></div>
+        ${sc.checks ? `<p class="sch-checks"><strong>Each check:</strong> ${esc(sc.checks)}</p>` : ""}
+        ${sc.note ? `<p class="pw-side-note">${esc(sc.note)}</p>` : ""}
+      </div>`;
+  }
+
+  function stageWidget(name, pathway) {
+    if (name === "waveform") return timingWidgetHtml(pathway.timing);
+    if (name === "gonogo" && pathway.goNoGo) return goNoGoHtml(pathway.goNoGo);
+    if (name === "ladder" && pathway.ladder) return ladderHtml(pathway.ladder);
+    if (name === "schedule" && pathway.schedule) return scheduleHtml(pathway.schedule);
+    return "";
+  }
+
+  function renderSkill(pathway, track, atId) {
     const nsBox = (track.neverSkip || []).length ? `
       <div class="pw-neverskip">
         <span class="pw-week-label">Never skip</span>
@@ -777,7 +844,7 @@
       </div>` : "";
 
     const stageBox = (bx) => bx ? `
-      <div class="pw-neverskip pw-box-policy">
+      <div class="pw-neverskip pw-box-${esc(bx.style || "policy")}">
         <span class="pw-week-label">${esc(bx.title)}</span>
         <ul>${bx.items.map((i) => `<li><strong>${esc(i.item)}</strong></li>`).join("")}</ul>
         ${bx.note ? `<p class="pw-side-note">${esc(bx.note)}</p>` : ""}
@@ -791,7 +858,7 @@
             <div><dt>Counts when</dt><dd>${esc(st.counts)}</dd></div>
             <div><dt>Where</dt><dd>${esc(st.where)}</dd></div>
           </dl>
-          ${st.widget === "waveform" ? timingWidgetHtml(pathway.timing) : ""}
+          ${[].concat(st.widget || []).map((w) => stageWidget(w, pathway)).join("")}
           ${st.watchFor ? `<div class="pw-neverskip pw-box-draft"><span class="pw-week-label">${esc(st.watchFor.title)}</span><ul>${st.watchFor.items.map((x) => `<li><strong>${esc(x)}</strong></li>`).join("")}</ul></div>` : ""}
           ${stageBox(st.box)}
           ${(st.concepts || []).map((id) => {
@@ -823,7 +890,7 @@
       </header>
       ${pathway.status === "draft" ? `<div class="pw-draft"><strong>Draft.</strong> ${esc(pathway.draftNote)}</div>` : ""}
 
-      <div class="pw-section-label">Stages ${pathway.refresh ? `<a class="pw-label-link" href="#/refresh/${esc(pathway.id)}">Before your next balloon →</a>` : ""}</div>
+      <div class="pw-section-label">Stages ${pathway.refresh ? `<a class="pw-label-link" href="#/refresh/${esc(pathway.id)}">${esc(refreshTitle(pathway))} →</a>` : ""}</div>
       <div class="sk-spine">${pathway.stages.map((st, i) => `<a href="#/pathway/${esc(pathway.id)}/${esc(track.id)}" data-jump="sk-stage-${esc(st.id)}" class="sk-step sk-tag-${esc(st.id)}"><span>${i + 1}</span>${esc(st.label)}</a>`).join("")}</div>
 
       <div class="pw-layout">
@@ -841,7 +908,9 @@
       if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
     }));
     mountTimingWidget(appEl, pathway.timing);
-    window.scrollTo(0, 0);
+    const target = atId && document.getElementById(`sk-${atId}`);
+    if (target) setTimeout(() => target.scrollIntoView({ block: "start" }), 0);
+    else window.scrollTo(0, 0);
   }
 
   function renderRefresh(pathway) {
@@ -849,11 +918,14 @@
       <a class="back-to-library" href="${trackLink(pathway, pathway.tracks[0])}">&larr; ${esc(pathway.title)} pathway</a>
       <div class="pw-index">
         <span class="pw-eyebrow">Just in time · ${esc(pathway.title)}</span>
-        <h1 class="pw-title">Before your next balloon</h1>
-        <p class="pw-lede">Five minutes before you take a balloon patient. ${esc(pathway.policy.split(",")[0])} is the source.</p>
+        <h1 class="pw-title">${esc(refreshTitle(pathway))}</h1>
+        <p class="pw-lede">${esc(pathway.refreshLede || "Five minutes before the next case.")} ${esc(pathway.policy.split(",")[0])} is the source.</p>
+        ${pathway.goNoGo ? goNoGoHtml(pathway.goNoGo) : ""}
         <div class="jt-grid">${(pathway.refreshItems || []).map((r, i) => `
           <div class="jt-item"><span class="rc-num">${i + 1}</span><div><h3>${esc(r.title)}</h3><p>${esc(r.text)}</p></div></div>`).join("")}</div>
         ${timingWidgetHtml(pathway.timing)}
+        ${pathway.ladder ? ladderHtml(pathway.ladder) : ""}
+        ${pathway.schedule ? scheduleHtml(pathway.schedule) : ""}
       </div>`;
     mountTimingWidget(appEl, pathway.timing);
     window.scrollTo(0, 0);
@@ -1058,7 +1130,7 @@
       const unitN = pwMatch[3] ? parseInt(pwMatch[3], 10) : null;
       const track = pathway && (getTrack(pathway, trackId) || (!trackId && pathway.tracks && pathway.tracks[0]));
       if (pathway && track && pathway.type === "skill") {
-        renderSkill(pathway, track);
+        renderSkill(pathway, track, params.get("at"));
         ping({ page: "pathway", pathway: pathway.id, track: track.id });
       } else if (pathway && track) {
         renderPathway(pathway, track, unitN);
